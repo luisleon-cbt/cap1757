@@ -1,0 +1,1201 @@
+ticket_id,opened_date,weekday,opened_hour,client,site,device,category,priority,technician,minutes,sla_minutes,missed_sla,rating
+T-1001,2026-08-31,Monday,8,Palmar Dental Group,Hialeah,Laptop,Password,Medium,Marcus Hill,15,240,No,5
+T-1002,2026-08-31,Monday,9,Doral Freight Partners,Doral,Desktop,Password,Low,Yolanda Cruz,248,480,No,4
+T-1003,2026-08-31,Monday,9,Hialeah Family Clinic,Hialeah,Printer,Printer,Low,Marcus Hill,,480,No,4
+T-1004,2026-08-31,Monday,9,Palmar Dental Group,Hialeah,Printer,Printer,Low,Marcus Hill,126,480,No,
+T-1005,2026-08-31,Monday,9,Doral Freight Partners,Doral,Router,Network,Medium,Ana Perez,73,240,No,5
+T-1006,2026-08-31,Monday,10,Palmar Dental Group,Hialeah,Router,Network,High,Yolanda Cruz,103,60,Yes,
+T-1007,2026-08-31,Monday,10,Kendall Learning Center,Kendall,Laptop,Hardware,Medium,Devon Price,148,240,No,5
+T-1008,2026-08-31,Monday,11,Doral Freight Partners,Doral,Laptop,Email,Low,Devon Price,184,480,No,5
+T-1009,2026-08-31,Monday,11,Doral Freight Partners,Doral,Printer,Printer,Low,Yolanda Cruz,63,480,No,4
+T-1010,2026-08-31,Monday,11,Kendall Learning Center,Kendall,Laptop,Email,Low,Marcus Hill,123,480,No,
+T-1011,2026-08-31,Monday,11,Palmar Dental Group,Hialeah,Access point,Network,High,Devon Price,122,60,Yes,1
+T-1012,2026-08-31,Monday,11,Sunset Tax Office,Kendall,Printer,Printer,Low,Yolanda Cruz,80,480,No,5
+T-1013,2026-08-31,Monday,12,Sunset Tax Office,Kendall,Phone,Email,Medium,Yolanda Cruz,391,240,Yes,
+T-1014,2026-08-31,Monday,12,Redland Plant Nursery,Homestead,Laptop,Software,Medium,Yolanda Cruz,77,240,No,4
+T-1015,2026-08-31,Monday,13,Kendall Learning Center,Kendall,Phone,Email,Low,Ana Perez,104,480,No,5
+T-1016,2026-08-31,Monday,13,Kendall Learning Center,Kendall,Laptop,Email,Low,Marcus Hill,246,480,No,4
+T-1017,2026-08-31,Monday,14,Doral Freight Partners,Doral,Printer,Printer,Medium,Marcus Hill,23,240,No,5
+T-1018,2026-08-31,Monday,14,Redland Plant Nursery,Homestead,Laptop,Hardware,Medium,Yolanda Cruz,54,240,No,
+T-1019,2026-08-31,Monday,14,Doral Freight Partners,Doral,Printer,Printer,Medium,Marcus Hill,150,240,No,4
+T-1020,2026-08-31,Monday,14,Kendall Learning Center,Kendall,Desktop,Hardware,Medium,Devon Price,341,240,Yes,4
+T-1021,2026-08-31,Monday,14,Kendall Learning Center,Kendall,Printer,Printer,Low,Ana Perez,227,480,No,4
+T-1022,2026-08-31,Monday,14,Palmar Dental Group,Hialeah,Printer,Printer,Low,Devon Price,246,480,No,4
+T-1023,2026-08-31,Monday,14,Costa Verde Imports,Doral,Laptop,Email,Medium,Ana Perez,405,240,Yes,1
+T-1024,2026-08-31,Monday,14,Kendall Learning Center,Kendall,Laptop,Hardware,Medium,Devon Price,109,240,No,5
+T-1025,2026-08-31,Monday,15,Palmar Dental Group,Hialeah,Laptop,Hardware,Low,Ana Perez,566,480,Yes,3
+T-1026,2026-08-31,Monday,15,Doral Freight Partners,Doral,Desktop,Hardware,Low,Yolanda Cruz,556,480,Yes,1
+T-1027,2026-08-31,Monday,15,Kendall Learning Center,Kendall,Router,Network,Medium,Devon Price,265,240,Yes,
+T-1028,2026-08-31,Monday,16,Costa Verde Imports,Doral,Desktop,Software,Low,Yolanda Cruz,226,480,No,5
+T-1029,2026-08-31,Monday,16,Redland Plant Nursery,Homestead,Laptop,Hardware,Low,Marcus Hill,272,480,No,
+T-1030,2026-08-31,Monday,16,Kendall Learning Center,Kendall,Phone,Email,Low,Marcus Hill,85,480,No,4
+T-1031,2026-08-31,Monday,16,Palmar Dental Group,Hialeah,Printer,Printer,Medium,Devon Price,182,240,No,
+T-1032,2026-08-31,Monday,17,Hialeah Family Clinic,Hialeah,Switch,Network,High,Yolanda Cruz,84,60,Yes,4
+T-1033,2026-08-31,Monday,17,Redland Plant Nursery,Homestead,Laptop,Hardware,High,Marcus Hill,35,60,No,5
+T-1034,2026-09-01,Tuesday,8,Kendall Learning Center,Kendall,Laptop,Software,High,Yolanda Cruz,7,60,No,3
+T-1035,2026-09-01,Tuesday,8,Kendall Learning Center,Kendall,Desktop,Hardware,Medium,Marcus Hill,38,240,No,5
+T-1036,2026-09-01,Tuesday,8,Gardens Auto Supply,Miami Gardens,Desktop,Password,Medium,Ana Perez,178,240,No,
+T-1037,2026-09-01,Tuesday,9,Gardens Auto Supply,Miami Gardens,Printer,Printer,Medium,Marcus Hill,35,240,No,5
+T-1038,2026-09-01,Tuesday,10,Palmar Dental Group,Hialeah,Laptop,Software,Low,Marcus Hill,111,480,No,
+T-1039,2026-09-01,Tuesday,12,Gardens Auto Supply,Miami Gardens,Printer,Printer,Low,Ana Perez,124,480,No,4
+T-1040,2026-09-01,Tuesday,13,Sunset Tax Office,Kendall,Laptop,Email,Medium,Marcus Hill,66,240,No,
+T-1041,2026-09-01,Tuesday,16,Sunset Tax Office,Kendall,Phone,Email,Low,Yolanda Cruz,238,480,No,5
+T-1042,2026-09-01,Tuesday,17,Sunset Tax Office,Kendall,Printer,Printer,Low,Ana Perez,569,480,Yes,1
+T-1043,2026-09-02,Wednesday,9,Doral Freight Partners,Doral,Laptop,Software,Medium,Marcus Hill,75,240,No,4
+T-1044,2026-09-02,Wednesday,9,Palmar Dental Group,Hialeah,Laptop,Software,High,Devon Price,25,60,No,4
+T-1045,2026-09-02,Wednesday,10,Costa Verde Imports,Doral,Printer,Printer,Low,Yolanda Cruz,43,480,No,
+T-1046,2026-09-02,Wednesday,11,Palmar Dental Group,Hialeah,Laptop,Hardware,Low,Devon Price,350,480,No,4
+T-1047,2026-09-02,Wednesday,11,Hialeah Family Clinic,Hialeah,Phone,Email,Low,Marcus Hill,219,480,No,5
+T-1048,2026-09-02,Wednesday,11,Redland Plant Nursery,Homestead,Switch,Network,High,Yolanda Cruz,52,60,No,4
+T-1049,2026-09-02,Wednesday,11,Kendall Learning Center,Kendall,Laptop,Hardware,Medium,Devon Price,82,240,No,
+T-1050,2026-09-02,Wednesday,12,Redland Plant Nursery,Homestead,Phone,Email,Low,Ana Perez,174,480,No,
+T-1051,2026-09-02,Wednesday,12,Sunset Tax Office,Kendall,Laptop,Email,High,Devon Price,19,60,No,3
+T-1052,2026-09-02,Wednesday,12,Kendall Learning Center,Kendall,Laptop,Password,Medium,Devon Price,85,240,No,5
+T-1053,2026-09-02,Wednesday,12,Sunset Tax Office,Kendall,Phone,Email,Medium,Ana Perez,24,240,No,
+T-1054,2026-09-02,Wednesday,14,Sunset Tax Office,Kendall,Printer,Printer,Medium,Marcus Hill,173,240,No,4
+T-1055,2026-09-02,Wednesday,16,Hialeah Family Clinic,Hialeah,Switch,Network,High,Devon Price,65,60,Yes,3
+T-1056,2026-09-02,Wednesday,16,Hialeah Family Clinic,Hialeah,Desktop,Software,Low,Ana Perez,6285,480,Yes,
+T-1057,2026-09-02,Wednesday,16,Hialeah Family Clinic,Hialeah,Desktop,Software,Low,Yolanda Cruz,50,480,No,5
+T-1058,2026-09-02,Wednesday,17,Palmar Dental Group,Hialeah,Desktop,Software,Medium,Marcus Hill,171,240,No,4
+T-1059,2026-09-03,Thursday,8,Hialeah Family Clinic,Hialeah,Desktop,Hardware,Medium,Yolanda Cruz,82,240,No,
+T-1060,2026-09-03,Thursday,8,Redland Plant Nursery,Homestead,Desktop,Hardware,High,Devon Price,23,60,No,
+T-1061,2026-09-03,Thursday,8,Redland Plant Nursery,Homestead,Router,Network,High,Ana Perez,89,60,Yes,3
+T-1062,2026-09-03,Thursday,9,Doral Freight Partners,Doral,Printer,Printer,High,Devon Price,5,60,No,5
+T-1063,2026-09-03,Thursday,9,Costa Verde Imports,Doral,Printer,Printer,Medium,Marcus Hill,136,240,No,
+T-1064,2026-09-03,Thursday,10,Redland Plant Nursery,Homestead,Printer,Printer,Medium,Yolanda Cruz,488,240,Yes,1
+T-1065,2026-09-03,Thursday,11,Palmar Dental Group,Hialeah,Desktop,Hardware,Low,Ana Perez,460,480,No,3
+T-1066,2026-09-03,Thursday,13,Sunset Tax Office,Kendall,Printer,Printer,Medium,Marcus Hill,133,240,No,4
+T-1067,2026-09-03,Thursday,13,Redland Plant Nursery,Homestead,Laptop,Email,Low,Marcus Hill,250,480,No,
+T-1068,2026-09-03,Thursday,14,Kendall Learning Center,Kendall,Desktop,Password,Low,Marcus Hill,94,480,No,5
+T-1069,2026-09-03,Thursday,15,Gardens Auto Supply,Miami Gardens,Desktop,Hardware,Low,Yolanda Cruz,142,480,No,
+T-1070,2026-09-03,Thursday,15,Redland Plant Nursery,Homestead,Printer,Printer,Medium,Devon Price,15,240,No,5
+T-1071,2026-09-03,Thursday,15,Palmar Dental Group,Hialeah,Printer,Printer,Medium,Marcus Hill,298,240,Yes,3
+T-1072,2026-09-03,Thursday,15,Sunset Tax Office,Kendall,Printer,Printer,Low,Ana Perez,346,480,No,3
+T-1073,2026-09-03,Thursday,15,Gardens Auto Supply,Miami Gardens,Laptop,Software,Low,Yolanda Cruz,172,480,No,5
+T-1074,2026-09-03,Thursday,15,Hialeah Family Clinic,Hialeah,Printer,Printer,High,Marcus Hill,,60,No,5
+T-1075,2026-09-04,Friday,9,Doral Freight Partners,Doral,Router,Network,Low,Marcus Hill,529,480,Yes,
+T-1076,2026-09-04,Friday,9,Redland Plant Nursery,Homestead,Desktop,Password,Low,Devon Price,93,480,No,
+T-1077,2026-09-04,Friday,11,Doral Freight Partners,Doral,Access point,Network,High,Devon Price,44,60,No,5
+T-1078,2026-09-04,Friday,13,Doral Freight Partners,Doral,Desktop,Password,Low,Ana Perez,120,480,No,5
+T-1079,2026-09-04,Friday,14,Costa Verde Imports,Doral,Desktop,Password,High,Ana Perez,40,60,No,4
+T-1080,2026-09-04,Friday,14,Gardens Auto Supply,Miami Gardens,Desktop,Hardware,Medium,Yolanda Cruz,88,240,No,5
+T-1081,2026-09-04,Friday,14,Doral Freight Partners,Doral,Desktop,Software,Low,Yolanda Cruz,297,480,No,4
+T-1082,2026-09-04,Friday,15,Palmar Dental Group,Hialeah,Switch,Network,Medium,Yolanda Cruz,398,240,Yes,3
+T-1083,2026-09-04,Friday,17,Kendall Learning Center,Kendall,Access point,Network,Medium,Yolanda Cruz,391,240,Yes,
+T-1084,2026-09-04,Friday,17,Costa Verde Imports,Doral,Laptop,Software,Medium,Marcus Hill,71,240,No,5
+T-1085,2026-09-04,Friday,17,Gardens Auto Supply,Miami Gardens,Switch,Network,Low,Ana Perez,635,480,Yes,1
+T-1086,2026-09-07,Monday,8,Palmar Dental Group,Hialeah,Printer,Printer,High,Marcus Hill,,60,No,
+T-1087,2026-09-07,Monday,9,Redland Plant Nursery,Homestead,Printer,Printer,Medium,Yolanda Cruz,44,240,No,4
+T-1088,2026-09-07,Monday,10,Palmar Dental Group,Hialeah,Router,Network,Low,Yolanda Cruz,185,480,No,
+T-1089,2026-09-07,Monday,10,Hialeah Family Clinic,Hialeah,Switch,Network,High,Devon Price,23,60,No,5
+T-1090,2026-09-07,Monday,10,Kendall Learning Center,Kendall,Switch,Network,Medium,Devon Price,74,240,No,3
+T-1091,2026-09-07,Monday,10,Hialeah Family Clinic,Hialeah,Laptop,Hardware,Medium,Devon Price,98,240,No,3
+T-1092,2026-09-07,Monday,10,Hialeah Family Clinic,Hialeah,Printer,Printer,Medium,Ana Perez,94,240,No,4
+T-1093,2026-09-07,Monday,10,Redland Plant Nursery,Homestead,Laptop,Password,High,Yolanda Cruz,13,60,No,4
+T-1094,2026-09-07,Monday,11,Kendall Learning Center,Kendall,Printer,Printer,Medium,Yolanda Cruz,32,240,No,
+T-1095,2026-09-07,Monday,11,Hialeah Family Clinic,Hialeah,Printer,Printer,Medium,Marcus Hill,131,240,No,4
+T-1096,2026-09-07,Monday,11,Doral Freight Partners,Doral,Laptop,Software,Low,Ana Perez,140,480,No,
+T-1097,2026-09-07,Monday,11,Kendall Learning Center,Kendall,Laptop,Software,High,Yolanda Cruz,39,60,No,
+T-1098,2026-09-07,Monday,11,Sunset Tax Office,Kendall,Printer,Printer,Medium,Devon Price,172,240,No,4
+T-1099,2026-09-07,Monday,11,Hialeah Family Clinic,Hialeah,Access point,Network,High,Devon Price,17,60,No,
+T-1100,2026-09-07,Monday,12,Kendall Learning Center,Kendall,Laptop,Software,High,Marcus Hill,18,60,No,5
+T-1101,2026-09-07,Monday,12,Kendall Learning Center,Kendall,Desktop,Software,Medium,Yolanda Cruz,55,240,No,4
+T-1102,2026-09-07,Monday,14,Gardens Auto Supply,Miami Gardens,Laptop,Password,Low,Devon Price,93,480,No,
+T-1103,2026-09-07,Monday,14,Redland Plant Nursery,Homestead,Laptop,Software,Low,Yolanda Cruz,63,480,No,
+T-1104,2026-09-07,Monday,14,Doral Freight Partners,Doral,Printer,Printer,High,Marcus Hill,70,60,Yes,3
+T-1105,2026-09-07,Monday,14,Redland Plant Nursery,Homestead,Printer,Printer,Medium,Devon Price,53,240,No,5
+T-1106,2026-09-07,Monday,15,Gardens Auto Supply,Miami Gardens,Laptop,Email,Low,Marcus Hill,890,480,Yes,
+T-1107,2026-09-07,Monday,15,Costa Verde Imports,Doral,Phone,Email,Low,Marcus Hill,369,480,No,5
+T-1108,2026-09-07,Monday,15,Sunset Tax Office,Kendall,Printer,Printer,High,Ana Perez,27,60,No,
+T-1109,2026-09-07,Monday,15,Hialeah Family Clinic,Hialeah,Access point,Network,High,Devon Price,124,60,Yes,
+T-1110,2026-09-07,Monday,16,Doral Freight Partners,Doral,Printer,Printer,Low,Devon Price,153,480,No,4
+T-1111,2026-09-07,Monday,16,Kendall Learning Center,Kendall,Printer,Printer,Low,Ana Perez,149,480,No,
+T-1112,2026-09-07,Monday,16,Kendall Learning Center,Kendall,Desktop,Software,Medium,Marcus Hill,128,240,No,4
+T-1113,2026-09-07,Monday,16,Palmar Dental Group,Hialeah,Access point,Network,High,Yolanda Cruz,122,60,Yes,
+T-1114,2026-09-07,Monday,17,Palmar Dental Group,Hialeah,Printer,Printer,Medium,Marcus Hill,294,240,Yes,2
+T-1115,2026-09-07,Monday,17,Sunset Tax Office,Kendall,Desktop,Password,Low,Ana Perez,270,480,No,4
+T-1116,2026-09-08,Tuesday,8,Gardens Auto Supply,Miami Gardens,Laptop,Software,Medium,Yolanda Cruz,134,240,No,5
+T-1117,2026-09-08,Tuesday,8,Hialeah Family Clinic,Hialeah,Access point,Network,High,Marcus Hill,121,60,Yes,3
+T-1118,2026-09-08,Tuesday,8,Doral Freight Partners,Doral,Phone,Email,Low,Marcus Hill,88,480,No,
+T-1119,2026-09-08,Tuesday,9,Sunset Tax Office,Kendall,Desktop,Password,Low,Yolanda Cruz,29,480,No,
+T-1120,2026-09-08,Tuesday,10,Sunset Tax Office,Kendall,Laptop,Software,Medium,Yolanda Cruz,144,240,No,
+T-1121,2026-09-08,Tuesday,10,Kendall Learning Center,Kendall,Laptop,Hardware,Medium,Ana Perez,291,240,Yes,2
+T-1122,2026-09-08,Tuesday,10,Doral Freight Partners,Doral,Switch,Network,Low,Yolanda Cruz,312,480,No,5
+T-1123,2026-09-08,Tuesday,11,Kendall Learning Center,Kendall,Desktop,Hardware,Low,Devon Price,270,480,No,3
+T-1124,2026-09-08,Tuesday,11,Doral Freight Partners,Doral,Switch,Network,Medium,Ana Perez,166,240,No,5
+T-1125,2026-09-08,Tuesday,11,Hialeah Family Clinic,Hialeah,Laptop,Password,Medium,Ana Perez,139,240,No,5
+T-1126,2026-09-08,Tuesday,13,Costa Verde Imports,Doral,Laptop,Software,Low,Devon Price,310,480,No,
+T-1127,2026-09-08,Tuesday,13,Kendall Learning Center,Kendall,Laptop,Software,Low,Marcus Hill,295,480,No,
+T-1128,2026-09-08,Tuesday,13,Redland Plant Nursery,Homestead,Desktop,Software,Medium,Ana Perez,73,240,No,5
+T-1129,2026-09-08,Tuesday,13,Kendall Learning Center,Kendall,Printer,Printer,Low,Ana Perez,328,480,No,4
+T-1130,2026-09-08,Tuesday,13,Palmar Dental Group,Hialeah,Laptop,Hardware,High,Devon Price,72,60,Yes,2
+T-1131,2026-09-08,Tuesday,15,Hialeah Family Clinic,Hialeah,Router,Network,Medium,Devon Price,396,240,Yes,2
+T-1132,2026-09-08,Tuesday,15,Doral Freight Partners,Doral,Printer,Printer,Medium,Marcus Hill,114,240,No,5
+T-1133,2026-09-08,Tuesday,15,Palmar Dental Group,Hialeah,Printer,Printer,Low,Yolanda Cruz,209,480,No,4
+T-1134,2026-09-08,Tuesday,16,Palmar Dental Group,Hialeah,Desktop,Software,Low,Ana Perez,162,480,No,5
+T-1135,2026-09-08,Tuesday,17,Kendall Learning Center,Kendall,Access point,Network,High,Ana Perez,65,60,Yes,
+T-1136,2026-09-09,Wednesday,10,Gardens Auto Supply,Miami Gardens,Printer,Printer,Low,Ana Perez,89,480,No,4
+T-1137,2026-09-09,Wednesday,11,Palmar Dental Group,Hialeah,Printer,Printer,Medium,Ana Perez,140,240,No,4
+T-1138,2026-09-09,Wednesday,13,Gardens Auto Supply,Miami Gardens,Phone,Email,Low,Marcus Hill,303,480,No,4
+T-1139,2026-09-09,Wednesday,13,Redland Plant Nursery,Homestead,Phone,Email,Medium,Devon Price,194,240,No,5
+T-1140,2026-09-09,Wednesday,14,Hialeah Family Clinic,Hialeah,Laptop,Email,Low,Devon Price,62,480,No,5
+T-1141,2026-09-09,Wednesday,16,Hialeah Family Clinic,Hialeah,Router,Network,High,Ana Perez,114,60,Yes,1
+T-1142,2026-09-09,Wednesday,16,Kendall Learning Center,Kendall,Phone,Email,Low,Devon Price,287,480,No,5
+T-1143,2026-09-10,Thursday,8,Redland Plant Nursery,Homestead,Desktop,Password,High,Marcus Hill,18,60,No,4
+T-1144,2026-09-10,Thursday,8,Sunset Tax Office,Kendall,Laptop,Email,Low,Ana Perez,107,480,No,3
+T-1145,2026-09-10,Thursday,10,Sunset Tax Office,Kendall,Desktop,Password,Medium,Devon Price,13,240,No,5
+T-1146,2026-09-10,Thursday,11,Costa Verde Imports,Doral,Access point,Network,High,Yolanda Cruz,25,60,No,5
+T-1147,2026-09-10,Thursday,11,Costa Verde Imports,Doral,Printer,Printer,Medium,Devon Price,73,240,No,
+T-1148,2026-09-10,Thursday,12,Sunset Tax Office,Kendall,Desktop,Password,Low,Devon Price,120,480,No,
+T-1149,2026-09-10,Thursday,12,Gardens Auto Supply,Miami Gardens,Laptop,Software,Medium,Ana Perez,123,240,No,5
+T-1150,2026-09-10,Thursday,13,Palmar Dental Group,Hialeah,Phone,Email,High,Ana Perez,34,60,No,
+T-1151,2026-09-10,Thursday,13,Kendall Learning Center,Kendall,Laptop,Hardware,Medium,Marcus Hill,152,240,No,5
+T-1152,2026-09-10,Thursday,13,Palmar Dental Group,Hialeah,Access point,Network,Medium,Marcus Hill,123,240,No,4
+T-1153,2026-09-10,Thursday,14,Costa Verde Imports,Doral,Printer,Printer,Medium,Devon Price,137,240,No,
+T-1154,2026-09-10,Thursday,15,Kendall Learning Center,Kendall,Printer,Printer,High,Devon Price,39,60,No,3
+T-1155,2026-09-10,Thursday,15,Sunset Tax Office,Kendall,Desktop,Software,Medium,Marcus Hill,211,240,No,
+T-1156,2026-09-10,Thursday,15,Sunset Tax Office,Kendall,Phone,Email,Low,Ana Perez,79,480,No,5
+T-1157,2026-09-10,Thursday,16,Kendall Learning Center,Kendall,Desktop,Hardware,Low,Devon Price,145,480,No,5
+T-1158,2026-09-10,Thursday,16,Doral Freight Partners,Doral,Desktop,Software,Low,Devon Price,99,480,No,5
+T-1159,2026-09-11,Friday,8,Kendall Learning Center,Kendall,Desktop,Password,Medium,Yolanda Cruz,91,240,No,
+T-1160,2026-09-11,Friday,8,Kendall Learning Center,Kendall,Desktop,Password,Medium,Devon Price,46,240,No,3
+T-1161,2026-09-11,Friday,8,Hialeah Family Clinic,Hialeah,Desktop,Software,High,Devon Price,86,60,Yes,3
+T-1162,2026-09-11,Friday,8,Redland Plant Nursery,Homestead,Desktop,Hardware,High,Devon Price,27,60,No,4
+T-1163,2026-09-11,Friday,11,Palmar Dental Group,Hialeah,Laptop,Email,Low,Marcus Hill,215,480,No,4
+T-1164,2026-09-11,Friday,11,Doral Freight Partners,Doral,Switch,Network,High,Marcus Hill,19,60,No,4
+T-1165,2026-09-11,Friday,12,Hialeah Family Clinic,Hialeah,Desktop,Hardware,Medium,Yolanda Cruz,453,240,Yes,4
+T-1166,2026-09-11,Friday,13,Palmar Dental Group,Hialeah,Printer,Printer,Low,Devon Price,406,480,No,4
+T-1167,2026-09-11,Friday,17,Hialeah Family Clinic,Hialeah,Printer,Printer,Medium,Devon Price,96,240,No,
+T-1168,2026-09-11,Friday,17,Palmar Dental Group,Hialeah,Desktop,Hardware,Medium,Yolanda Cruz,330,240,Yes,2
+T-1169,2026-09-11,Friday,17,Kendall Learning Center,Kendall,Laptop,Email,Low,Ana Perez,325,480,No,4
+T-1170,2026-09-14,Monday,8,Palmar Dental Group,Hialeah,Printer,Printer,Low,Devon Price,145,480,No,4
+T-1171,2026-09-14,Monday,8,Palmar Dental Group,Hialeah,Laptop,Hardware,Medium,Devon Price,105,240,No,
+T-1172,2026-09-14,Monday,8,Redland Plant Nursery,Homestead,Laptop,Software,Low,Devon Price,219,480,No,5
+T-1173,2026-09-14,Monday,9,Gardens Auto Supply,Miami Gardens,Laptop,Hardware,Low,Yolanda Cruz,148,480,No,4
+T-1174,2026-09-14,Monday,9,Sunset Tax Office,Kendall,Desktop,Password,Low,Devon Price,283,480,No,4
+T-1175,2026-09-14,Monday,10,Palmar Dental Group,Hialeah,Printer,Printer,High,Devon Price,30,60,No,
+T-1176,2026-09-14,Monday,10,Gardens Auto Supply,Miami Gardens,Switch,Network,High,Ana Perez,51,60,No,
+T-1177,2026-09-14,Monday,10,Doral Freight Partners,Doral,Router,Network,High,Devon Price,8,60,No,4
+T-1178,2026-09-14,Monday,10,Hialeah Family Clinic,Hialeah,Laptop,Hardware,Medium,Devon Price,99,240,No,4
+T-1179,2026-09-14,Monday,10,Doral Freight Partners,Doral,Phone,Email,Medium,Devon Price,68,240,No,5
+T-1180,2026-09-14,Monday,10,Sunset Tax Office,Kendall,Printer,Printer,Medium,Ana Perez,35,240,No,
+T-1181,2026-09-14,Monday,10,Costa Verde Imports,Doral,Printer,Printer,Low,Marcus Hill,84,480,No,
+T-1182,2026-09-14,Monday,11,Kendall Learning Center,Kendall,Desktop,Password,High,Devon Price,27,60,No,4
+T-1183,2026-09-14,Monday,11,Redland Plant Nursery,Homestead,Printer,Printer,Medium,Ana Perez,85,240,No,5
+T-1184,2026-09-14,Monday,11,Doral Freight Partners,Doral,Access point,Network,Low,Ana Perez,285,480,No,4
+T-1185,2026-09-14,Monday,11,Gardens Auto Supply,Miami Gardens,Desktop,Hardware,Medium,Devon Price,119,240,No,5
+T-1186,2026-09-14,Monday,11,Palmar Dental Group,Hialeah,Phone,Email,Medium,Ana Perez,59,240,No,5
+T-1187,2026-09-14,Monday,12,Palmar Dental Group,Hialeah,Printer,Printer,Medium,Devon Price,28,240,No,5
+T-1188,2026-09-14,Monday,12,Doral Freight Partners,Doral,Printer,Printer,Medium,Marcus Hill,386,240,Yes,
+T-1189,2026-09-14,Monday,13,Palmar Dental Group,Hialeah,Access point,Network,Medium,Yolanda Cruz,117,240,No,3
+T-1190,2026-09-14,Monday,13,Palmar Dental Group,Hialeah,Access point,Network,High,Devon Price,27,60,No,4
+T-1191,2026-09-14,Monday,13,Gardens Auto Supply,Miami Gardens,Printer,Printer,High,Yolanda Cruz,111,60,Yes,2
+T-1192,2026-09-14,Monday,14,Doral Freight Partners,Doral,Desktop,Hardware,Low,Marcus Hill,140,480,No,5
+T-1193,2026-09-14,Monday,14,Costa Verde Imports,Doral,Switch,Network,Medium,Yolanda Cruz,27,240,No,
+T-1194,2026-09-14,Monday,14,Kendall Learning Center,Kendall,Printer,Printer,Medium,Marcus Hill,48,240,No,
+T-1195,2026-09-14,Monday,14,Gardens Auto Supply,Miami Gardens,Printer,Printer,Medium,Marcus Hill,93,240,No,
+T-1196,2026-09-14,Monday,15,Costa Verde Imports,Doral,Desktop,Software,Low,Yolanda Cruz,251,480,No,
+T-1197,2026-09-14,Monday,15,Doral Freight Partners,Doral,Laptop,Software,Low,Ana Perez,147,480,No,3
+T-1198,2026-09-14,Monday,16,Doral Freight Partners,Doral,Desktop,Software,Low,Yolanda Cruz,91,480,No,5
+T-1199,2026-09-14,Monday,16,Doral Freight Partners,Doral,Printer,Printer,Low,Yolanda Cruz,636,480,Yes,2
+T-1200,2026-09-14,Monday,17,Hialeah Family Clinic,Hialeah,Phone,Email,Low,Marcus Hill,47,480,No,
+T-1201,2026-09-14,Monday,17,Palmar Dental Group,Hialeah,Printer,Printer,Low,Yolanda Cruz,56,480,No,4
+T-1202,2026-09-15,Tuesday,8,Redland Plant Nursery,Homestead,Desktop,Software,High,Marcus Hill,22,60,No,3
+T-1203,2026-09-15,Tuesday,9,Palmar Dental Group,Hialeah,Printer,Printer,Medium,Devon Price,49,240,No,
+T-1204,2026-09-15,Tuesday,9,Doral Freight Partners,Doral,Laptop,Password,High,Marcus Hill,8,60,No,5
+T-1205,2026-09-15,Tuesday,10,Sunset Tax Office,Kendall,Desktop,Software,High,Ana Perez,31,60,No,5
+T-1206,2026-09-15,Tuesday,10,Gardens Auto Supply,Miami Gardens,Switch,Network,High,Devon Price,18,60,No,
+T-1207,2026-09-15,Tuesday,11,Gardens Auto Supply,Miami Gardens,Laptop,Software,Medium,Marcus Hill,63,240,No,4
+T-1208,2026-09-15,Tuesday,11,Kendall Learning Center,Kendall,Printer,Printer,Low,Ana Perez,65,480,No,3
+T-1209,2026-09-15,Tuesday,11,Costa Verde Imports,Doral,Phone,Email,Medium,Ana Perez,131,240,No,5
+T-1210,2026-09-15,Tuesday,11,Hialeah Family Clinic,Hialeah,Desktop,Software,Medium,Yolanda Cruz,215,240,No,
+T-1211,2026-09-15,Tuesday,11,Sunset Tax Office,Kendall,Phone,Email,Medium,Ana Perez,78,240,No,4
+T-1212,2026-09-15,Tuesday,13,Costa Verde Imports,Doral,Desktop,Software,Medium,Ana Perez,414,240,Yes,3
+T-1213,2026-09-15,Tuesday,14,Redland Plant Nursery,Homestead,Laptop,Hardware,Medium,Ana Perez,30,240,No,5
+T-1214,2026-09-15,Tuesday,14,Redland Plant Nursery,Homestead,Router,Network,Medium,Devon Price,65,240,No,5
+T-1215,2026-09-15,Tuesday,14,Doral Freight Partners,Doral,Desktop,Password,Medium,Marcus Hill,174,240,No,
+T-1216,2026-09-15,Tuesday,15,Kendall Learning Center,Kendall,Router,Network,Medium,Marcus Hill,83,240,No,
+T-1217,2026-09-15,Tuesday,16,Doral Freight Partners,Doral,Desktop,Software,Medium,Devon Price,167,240,No,3
+T-1218,2026-09-15,Tuesday,16,Doral Freight Partners,Doral,Laptop,Software,Low,Devon Price,767,480,Yes,2
+T-1219,2026-09-16,Wednesday,8,Kendall Learning Center,Kendall,Phone,Email,Medium,Yolanda Cruz,196,240,No,
+T-1220,2026-09-16,Wednesday,9,Hialeah Family Clinic,Hialeah,Printer,Printer,Medium,Yolanda Cruz,54,240,No,5
+T-1221,2026-09-16,Wednesday,9,Doral Freight Partners,Doral,Router,Network,Low,Yolanda Cruz,793,480,Yes,3
+T-1222,2026-09-16,Wednesday,9,Costa Verde Imports,Doral,Desktop,Hardware,Medium,Marcus Hill,149,240,No,3
+T-1223,2026-09-16,Wednesday,9,Doral Freight Partners,Doral,Printer,Printer,Low,Devon Price,408,480,No,4
+T-1224,2026-09-16,Wednesday,10,Redland Plant Nursery,Homestead,Desktop,Hardware,Medium,Yolanda Cruz,82,240,No,5
+T-1225,2026-09-16,Wednesday,12,Gardens Auto Supply,Miami Gardens,Printer,Printer,Low,Marcus Hill,244,480,No,
+T-1226,2026-09-16,Wednesday,13,Costa Verde Imports,Doral,Laptop,Password,Medium,Devon Price,40,240,No,5
+T-1227,2026-09-16,Wednesday,13,Redland Plant Nursery,Homestead,Switch,Network,Low,Devon Price,159,480,No,5
+T-1228,2026-09-16,Wednesday,13,Doral Freight Partners,Doral,Desktop,Password,High,Ana Perez,19,60,No,5
+T-1229,2026-09-16,Wednesday,13,Doral Freight Partners,Doral,Laptop,Software,High,Yolanda Cruz,29,60,No,5
+T-1230,2026-09-16,Wednesday,13,Doral Freight Partners,Doral,Access point,Network,Medium,Ana Perez,151,240,No,3
+T-1231,2026-09-16,Wednesday,14,Costa Verde Imports,Doral,Phone,Email,Medium,Ana Perez,144,240,No,5
+T-1232,2026-09-16,Wednesday,15,Gardens Auto Supply,Miami Gardens,Router,Network,Low,Yolanda Cruz,691,480,Yes,1
+T-1233,2026-09-16,Wednesday,15,Costa Verde Imports,Doral,Printer,Printer,Medium,Marcus Hill,84,240,No,5
+T-1234,2026-09-16,Wednesday,15,Hialeah Family Clinic,Hialeah,Router,Network,Medium,Ana Perez,495,240,Yes,2
+T-1235,2026-09-17,Thursday,8,Costa Verde Imports,Doral,Printer,Printer,Low,Devon Price,756,480,Yes,1
+T-1236,2026-09-17,Thursday,8,Hialeah Family Clinic,Hialeah,Router,Network,Medium,Ana Perez,434,240,Yes,
+T-1237,2026-09-17,Thursday,8,Gardens Auto Supply,Miami Gardens,Laptop,Password,Medium,Devon Price,166,240,No,5
+T-1238,2026-09-17,Thursday,9,Costa Verde Imports,Doral,Laptop,Password,Low,Yolanda Cruz,122,480,No,
+T-1239,2026-09-17,Thursday,9,Palmar Dental Group,Hialeah,Desktop,Software,Medium,Devon Price,163,240,No,5
+T-1240,2026-09-17,Thursday,10,Doral Freight Partners,Doral,Desktop,Software,High,Ana Perez,93,60,Yes,
+T-1241,2026-09-17,Thursday,10,Palmar Dental Group,Hialeah,Switch,Network,Medium,Marcus Hill,162,240,No,
+T-1242,2026-09-17,Thursday,10,Doral Freight Partners,Doral,Laptop,Password,Low,Devon Price,82,480,No,4
+T-1243,2026-09-17,Thursday,10,Palmar Dental Group,Hialeah,Printer,Printer,Medium,Ana Perez,179,240,No,4
+T-1244,2026-09-17,Thursday,10,Kendall Learning Center,Kendall,Desktop,Hardware,Medium,Ana Perez,183,240,No,
+T-1245,2026-09-17,Thursday,12,Hialeah Family Clinic,Hialeah,Desktop,Software,Medium,Ana Perez,,240,Yes,
+T-1246,2026-09-17,Thursday,13,Palmar Dental Group,Hialeah,Laptop,Software,Medium,Devon Price,79,240,No,5
+T-1247,2026-09-17,Thursday,13,Sunset Tax Office,Kendall,Switch,Network,Low,Ana Perez,237,480,No,5
+T-1248,2026-09-17,Thursday,15,Sunset Tax Office,Kendall,Desktop,Hardware,Medium,Marcus Hill,213,240,No,
+T-1249,2026-09-17,Thursday,15,Kendall Learning Center,Kendall,Access point,Network,High,Devon Price,116,60,Yes,
+T-1250,2026-09-17,Thursday,16,Redland Plant Nursery,Homestead,Laptop,Software,Medium,Marcus Hill,156,240,No,4
+T-1251,2026-09-18,Friday,8,Costa Verde Imports,Doral,Laptop,Email,Medium,Marcus Hill,404,240,Yes,3
+T-1252,2026-09-18,Friday,8,Gardens Auto Supply,Miami Gardens,Printer,Printer,Medium,Devon Price,27,240,No,3
+T-1253,2026-09-18,Friday,9,Redland Plant Nursery,Homestead,Desktop,Software,Medium,Marcus Hill,86,240,No,4
+T-1254,2026-09-18,Friday,10,Hialeah Family Clinic,Hialeah,Laptop,Password,High,Ana Perez,8,60,No,
+T-1255,2026-09-18,Friday,10,Palmar Dental Group,Hialeah,Router,Network,High,Ana Perez,26,60,No,
+T-1256,2026-09-18,Friday,10,Palmar Dental Group,Hialeah,Phone,Email,Medium,Marcus Hill,181,240,No,5
+T-1257,2026-09-18,Friday,11,Sunset Tax Office,Kendall,Laptop,Email,Low,Devon Price,230,480,No,3
+T-1258,2026-09-18,Friday,11,Hialeah Family Clinic,Hialeah,Printer,Printer,Low,Devon Price,362,480,No,
+T-1259,2026-09-18,Friday,12,Doral Freight Partners,Doral,Printer,Printer,High,Devon Price,19,60,No,5
+T-1260,2026-09-18,Friday,12,Hialeah Family Clinic,Hialeah,Switch,Network,Medium,Marcus Hill,150,240,No,
+T-1261,2026-09-18,Friday,14,Costa Verde Imports,Doral,Desktop,Password,Medium,Yolanda Cruz,124,240,No,5
+T-1262,2026-09-18,Friday,15,Sunset Tax Office,Kendall,Laptop,Software,Medium,Ana Perez,490,240,Yes,
+T-1263,2026-09-18,Friday,16,Hialeah Family Clinic,Hialeah,Laptop,Email,Medium,Yolanda Cruz,54,240,No,4
+T-1264,2026-09-18,Friday,16,Gardens Auto Supply,Miami Gardens,Laptop,Software,High,Devon Price,25,60,No,
+T-1265,2026-09-18,Friday,17,Costa Verde Imports,Doral,Printer,Printer,Medium,Ana Perez,42,240,No,4
+T-1266,2026-09-18,Friday,17,Gardens Auto Supply,Miami Gardens,Laptop,Software,Low,Marcus Hill,147,480,No,5
+T-1267,2026-09-21,Monday,8,Doral Freight Partners,Doral,Printer,Printer,Medium,Devon Price,171,240,No,4
+T-1268,2026-09-21,Monday,8,Hialeah Family Clinic,Hialeah,Access point,Network,High,Yolanda Cruz,101,60,Yes,1
+T-1269,2026-09-21,Monday,8,Doral Freight Partners,Doral,Desktop,Software,Medium,Ana Perez,105,240,No,5
+T-1270,2026-09-21,Monday,9,Costa Verde Imports,Doral,Router,Network,High,Ana Perez,124,60,Yes,
+T-1271,2026-09-21,Monday,9,Doral Freight Partners,Doral,Phone,Email,Low,Devon Price,101,480,No,5
+T-1272,2026-09-21,Monday,10,Palmar Dental Group,Hialeah,Laptop,Software,Medium,Ana Perez,355,240,Yes,2
+T-1273,2026-09-21,Monday,10,Sunset Tax Office,Kendall,Printer,Printer,Medium,Marcus Hill,280,240,Yes,3
+T-1274,2026-09-21,Monday,10,Redland Plant Nursery,Homestead,Laptop,Email,Low,Ana Perez,151,480,No,4
+T-1275,2026-09-21,Monday,10,Palmar Dental Group,Hialeah,Printer,Printer,Medium,Ana Perez,197,240,No,5
+T-1276,2026-09-21,Monday,10,Palmar Dental Group,Hialeah,Printer,Printer,Medium,Devon Price,30,240,No,
+T-1277,2026-09-21,Monday,11,Doral Freight Partners,Doral,Laptop,Password,Medium,Yolanda Cruz,37,240,No,
+T-1278,2026-09-21,Monday,12,Palmar Dental Group,Hialeah,Switch,Network,High,Ana Perez,76,60,Yes,2
+T-1279,2026-09-21,Monday,12,Sunset Tax Office,Kendall,Desktop,Software,High,Ana Perez,13,60,No,4
+T-1280,2026-09-21,Monday,13,Kendall Learning Center,Kendall,Switch,Network,Low,Marcus Hill,362,480,No,5
+T-1281,2026-09-21,Monday,14,Costa Verde Imports,Doral,Laptop,Software,Medium,Marcus Hill,56,240,No,
+T-1282,2026-09-21,Monday,16,Costa Verde Imports,Doral,Laptop,Hardware,Medium,Ana Perez,342,240,Yes,2
+T-1283,2026-09-21,Monday,16,Gardens Auto Supply,Miami Gardens,Laptop,Email,Medium,Marcus Hill,45,240,No,5
+T-1284,2026-09-21,Monday,16,Kendall Learning Center,Kendall,Phone,Email,Low,Marcus Hill,125,480,No,
+T-1285,2026-09-21,Monday,16,Palmar Dental Group,Hialeah,Printer,Printer,Medium,Yolanda Cruz,174,240,No,4
+T-1286,2026-09-21,Monday,17,Doral Freight Partners,Doral,Desktop,Password,Low,Ana Perez,161,480,No,5
+T-1287,2026-09-21,Monday,17,Palmar Dental Group,Hialeah,Access point,Network,Low,Devon Price,709,480,Yes,4
+T-1288,2026-09-21,Monday,17,Doral Freight Partners,Doral,Laptop,Password,Medium,Marcus Hill,138,240,No,5
+T-1289,2026-09-22,Tuesday,9,Redland Plant Nursery,Homestead,Laptop,Hardware,Low,Ana Perez,900,480,Yes,3
+T-1290,2026-09-22,Tuesday,10,Sunset Tax Office,Kendall,Access point,Network,High,Devon Price,31,60,No,3
+T-1291,2026-09-22,Tuesday,10,Hialeah Family Clinic,Hialeah,Laptop,Software,High,Marcus Hill,10,60,No,
+T-1292,2026-09-22,Tuesday,10,Costa Verde Imports,Doral,Router,Network,High,Marcus Hill,18,60,No,4
+T-1293,2026-09-22,Tuesday,11,Kendall Learning Center,Kendall,Printer,Printer,Medium,Ana Perez,182,240,No,5
+T-1294,2026-09-22,Tuesday,12,Costa Verde Imports,Doral,Printer,Printer,Medium,Ana Perez,355,240,Yes,3
+T-1295,2026-09-22,Tuesday,12,Kendall Learning Center,Kendall,Printer,Printer,Low,Yolanda Cruz,118,480,No,5
+T-1296,2026-09-22,Tuesday,13,Gardens Auto Supply,Miami Gardens,Router,Network,Low,Yolanda Cruz,234,480,No,4
+T-1297,2026-09-22,Tuesday,13,Costa Verde Imports,Doral,Laptop,Email,Medium,Yolanda Cruz,98,240,No,5
+T-1298,2026-09-22,Tuesday,13,Palmar Dental Group,Hialeah,Switch,Network,High,Marcus Hill,89,60,Yes,2
+T-1299,2026-09-22,Tuesday,13,Palmar Dental Group,Hialeah,Phone,Email,Low,Devon Price,88,480,No,
+T-1300,2026-09-22,Tuesday,13,Kendall Learning Center,Kendall,Desktop,Password,Medium,Ana Perez,176,240,No,4
+T-1301,2026-09-22,Tuesday,13,Palmar Dental Group,Hialeah,Switch,Network,High,Marcus Hill,45,60,No,
+T-1302,2026-09-22,Tuesday,15,Costa Verde Imports,Doral,Phone,Email,Medium,Devon Price,165,240,No,
+T-1303,2026-09-22,Tuesday,15,Gardens Auto Supply,Miami Gardens,Printer,Printer,Medium,Yolanda Cruz,79,240,No,3
+T-1304,2026-09-22,Tuesday,16,Palmar Dental Group,Hialeah,Laptop,Password,High,Yolanda Cruz,26,60,No,
+T-1305,2026-09-22,Tuesday,16,Kendall Learning Center,Kendall,Laptop,Software,Low,Ana Perez,362,480,No,
+T-1306,2026-09-23,Wednesday,8,Hialeah Family Clinic,Hialeah,Desktop,Software,Medium,Ana Perez,104,240,No,4
+T-1307,2026-09-23,Wednesday,9,Gardens Auto Supply,Miami Gardens,Laptop,Email,Low,Ana Perez,144,480,No,4
+T-1308,2026-09-23,Wednesday,9,Kendall Learning Center,Kendall,Printer,Printer,High,Ana Perez,10,60,No,5
+T-1309,2026-09-23,Wednesday,10,Palmar Dental Group,Hialeah,Printer,Printer,High,Marcus Hill,15,60,No,3
+T-1310,2026-09-23,Wednesday,10,Palmar Dental Group,Hialeah,Laptop,Software,Medium,Devon Price,73,240,No,5
+T-1311,2026-09-23,Wednesday,10,Hialeah Family Clinic,Hialeah,Laptop,Hardware,Medium,Marcus Hill,182,240,No,5
+T-1312,2026-09-23,Wednesday,10,Hialeah Family Clinic,Hialeah,Printer,Printer,Low,Marcus Hill,57,480,No,
+T-1313,2026-09-23,Wednesday,11,Redland Plant Nursery,Homestead,Printer,Printer,Low,Marcus Hill,221,480,No,4
+T-1314,2026-09-23,Wednesday,12,Sunset Tax Office,Kendall,Access point,Network,Medium,Ana Perez,127,240,No,
+T-1315,2026-09-23,Wednesday,13,Doral Freight Partners,Doral,Laptop,Software,Medium,Yolanda Cruz,95,240,No,
+T-1316,2026-09-23,Wednesday,13,Gardens Auto Supply,Miami Gardens,Printer,Printer,Medium,Ana Perez,144,240,No,5
+T-1317,2026-09-23,Wednesday,13,Sunset Tax Office,Kendall,Printer,Printer,Low,Marcus Hill,287,480,No,3
+T-1318,2026-09-23,Wednesday,14,Palmar Dental Group,Hialeah,Laptop,Email,Medium,Ana Perez,79,240,No,5
+T-1319,2026-09-23,Wednesday,15,Doral Freight Partners,Doral,Switch,Network,Low,Ana Perez,567,480,Yes,
+T-1320,2026-09-23,Wednesday,16,Doral Freight Partners,Doral,Desktop,Software,Low,Devon Price,56,480,No,5
+T-1321,2026-09-23,Wednesday,16,Palmar Dental Group,Hialeah,Router,Network,Low,Devon Price,690,480,Yes,2
+T-1322,2026-09-23,Wednesday,16,Gardens Auto Supply,Miami Gardens,Laptop,Password,Low,Yolanda Cruz,294,480,No,3
+T-1323,2026-09-23,Wednesday,16,Palmar Dental Group,Hialeah,Switch,Network,High,Devon Price,18,60,No,
+T-1324,2026-09-23,Wednesday,17,Gardens Auto Supply,Miami Gardens,Laptop,Email,High,Yolanda Cruz,9,60,No,3
+T-1325,2026-09-23,Wednesday,17,Palmar Dental Group,Hialeah,Switch,Network,Medium,Yolanda Cruz,259,240,Yes,3
+T-1326,2026-09-24,Thursday,8,Doral Freight Partners,Doral,Desktop,Hardware,High,Ana Perez,45,60,No,4
+T-1327,2026-09-24,Thursday,8,Doral Freight Partners,Doral,Phone,Email,Low,Yolanda Cruz,100,480,No,
+T-1328,2026-09-24,Thursday,9,Costa Verde Imports,Doral,Laptop,Hardware,Medium,Devon Price,182,240,No,4
+T-1329,2026-09-24,Thursday,10,Doral Freight Partners,Doral,Desktop,Password,Low,Marcus Hill,183,480,No,5
+T-1330,2026-09-24,Thursday,10,Costa Verde Imports,Doral,Laptop,Email,Medium,Devon Price,104,240,No,
+T-1331,2026-09-24,Thursday,10,Redland Plant Nursery,Homestead,Laptop,Hardware,Medium,Yolanda Cruz,197,240,No,4
+T-1332,2026-09-24,Thursday,11,Sunset Tax Office,Kendall,Desktop,Password,Medium,Marcus Hill,17,240,No,5
+T-1333,2026-09-24,Thursday,11,Gardens Auto Supply,Miami Gardens,Laptop,Hardware,Low,Marcus Hill,,480,No,3
+T-1334,2026-09-24,Thursday,11,Doral Freight Partners,Doral,Laptop,Software,Low,Devon Price,332,480,No,3
+T-1335,2026-09-24,Thursday,11,Hialeah Family Clinic,Hialeah,Switch,Network,Medium,Marcus Hill,104,240,No,4
+T-1336,2026-09-24,Thursday,12,Hialeah Family Clinic,Hialeah,Laptop,Hardware,Low,Ana Perez,36,480,No,
+T-1337,2026-09-24,Thursday,14,Palmar Dental Group,Hialeah,Laptop,Software,Medium,Yolanda Cruz,70,240,No,
+T-1338,2026-09-24,Thursday,14,Kendall Learning Center,Kendall,Laptop,Software,Medium,Yolanda Cruz,21,240,No,
+T-1339,2026-09-24,Thursday,14,Costa Verde Imports,Doral,Access point,Network,High,Devon Price,30,60,No,4
+T-1340,2026-09-24,Thursday,14,Costa Verde Imports,Doral,Switch,Network,Low,Devon Price,429,480,No,
+T-1341,2026-09-24,Thursday,15,Gardens Auto Supply,Miami Gardens,Printer,Printer,High,Devon Price,25,60,No,4
+T-1342,2026-09-24,Thursday,15,Sunset Tax Office,Kendall,Laptop,Hardware,High,Marcus Hill,107,60,Yes,3
+T-1343,2026-09-24,Thursday,16,Costa Verde Imports,Doral,Access point,Network,Medium,Yolanda Cruz,338,240,Yes,
+T-1344,2026-09-24,Thursday,17,Doral Freight Partners,Doral,Desktop,Hardware,Medium,Ana Perez,100,240,No,4
+T-1345,2026-09-24,Thursday,17,Palmar Dental Group,Hialeah,Laptop,Email,Medium,Ana Perez,74,240,No,5
+T-1346,2026-09-25,Friday,8,Doral Freight Partners,Doral,Desktop,Password,Medium,Ana Perez,127,240,No,5
+T-1347,2026-09-25,Friday,9,Gardens Auto Supply,Miami Gardens,Desktop,Password,Medium,Devon Price,,240,No,
+T-1348,2026-09-25,Friday,9,Kendall Learning Center,Kendall,Printer,Printer,Low,Ana Perez,287,480,No,
+T-1349,2026-09-25,Friday,9,Gardens Auto Supply,Miami Gardens,Laptop,Email,Medium,Yolanda Cruz,177,240,No,5
+T-1350,2026-09-25,Friday,10,Gardens Auto Supply,Miami Gardens,Laptop,Email,Medium,Ana Perez,90,240,No,5
+T-1351,2026-09-25,Friday,13,Gardens Auto Supply,Miami Gardens,Printer,Printer,Medium,Marcus Hill,119,240,No,3
+T-1352,2026-09-25,Friday,13,Gardens Auto Supply,Miami Gardens,Switch,Network,High,Ana Perez,27,60,No,4
+T-1353,2026-09-25,Friday,14,Gardens Auto Supply,Miami Gardens,Printer,Printer,Medium,Marcus Hill,136,240,No,5
+T-1354,2026-09-25,Friday,14,Kendall Learning Center,Kendall,Laptop,Software,Medium,Devon Price,144,240,No,
+T-1355,2026-09-25,Friday,15,Palmar Dental Group,Hialeah,Laptop,Hardware,Low,Yolanda Cruz,138,480,No,
+T-1356,2026-09-25,Friday,15,Costa Verde Imports,Doral,Laptop,Password,Low,Yolanda Cruz,60,480,No,5
+T-1357,2026-09-25,Friday,16,Costa Verde Imports,Doral,Laptop,Email,Medium,Marcus Hill,85,240,No,4
+T-1358,2026-09-25,Friday,16,Costa Verde Imports,Doral,Printer,Printer,Low,Devon Price,101,480,No,3
+T-1359,2026-09-25,Friday,17,Redland Plant Nursery,Homestead,Printer,Printer,Medium,Devon Price,132,240,No,4
+T-1360,2026-09-25,Friday,17,Redland Plant Nursery,Homestead,Laptop,Software,Medium,Yolanda Cruz,414,240,Yes,1
+T-1361,2026-09-25,Friday,17,Gardens Auto Supply,Miami Gardens,Laptop,Email,Medium,Devon Price,98,240,No,5
+T-1362,2026-09-25,Friday,17,Sunset Tax Office,Kendall,Access point,Network,High,Ana Perez,124,60,Yes,3
+T-1363,2026-09-28,Monday,8,Kendall Learning Center,Kendall,Desktop,Hardware,Medium,Devon Price,182,240,No,5
+T-1364,2026-09-28,Monday,8,Gardens Auto Supply,Miami Gardens,Phone,Email,Medium,Marcus Hill,62,240,No,
+T-1365,2026-09-28,Monday,8,Costa Verde Imports,Doral,Switch,Network,Medium,Devon Price,60,240,No,4
+T-1366,2026-09-28,Monday,8,Costa Verde Imports,Doral,Desktop,Hardware,Low,Marcus Hill,765,480,Yes,3
+T-1367,2026-09-28,Monday,8,Kendall Learning Center,Kendall,Desktop,Password,Low,Devon Price,69,480,No,4
+T-1368,2026-09-28,Monday,9,Kendall Learning Center,Kendall,Printer,Printer,Medium,Ana Perez,319,240,Yes,3
+T-1369,2026-09-28,Monday,9,Kendall Learning Center,Kendall,Laptop,Software,Medium,Marcus Hill,375,240,Yes,1
+T-1370,2026-09-28,Monday,9,Costa Verde Imports,Doral,Desktop,Password,Medium,Yolanda Cruz,29,240,No,5
+T-1371,2026-09-28,Monday,9,Kendall Learning Center,Kendall,Desktop,Password,Medium,Devon Price,107,240,No,5
+T-1372,2026-09-28,Monday,9,Gardens Auto Supply,Miami Gardens,Router,Network,High,Ana Perez,121,60,Yes,
+T-1373,2026-09-28,Monday,10,Palmar Dental Group,Hialeah,Desktop,Password,Low,Yolanda Cruz,140,480,No,3
+T-1374,2026-09-28,Monday,10,Palmar Dental Group,Hialeah,Desktop,Password,Medium,Marcus Hill,29,240,No,3
+T-1375,2026-09-28,Monday,11,Kendall Learning Center,Kendall,Access point,Network,High,Devon Price,71,60,Yes,3
+T-1376,2026-09-28,Monday,11,Kendall Learning Center,Kendall,Desktop,Hardware,Medium,Yolanda Cruz,113,240,No,5
+T-1377,2026-09-28,Monday,11,Hialeah Family Clinic,Hialeah,Desktop,Hardware,Medium,Ana Perez,98,240,No,5
+T-1378,2026-09-28,Monday,11,Kendall Learning Center,Kendall,Laptop,Hardware,Medium,Marcus Hill,114,240,No,5
+T-1379,2026-09-28,Monday,11,Gardens Auto Supply,Miami Gardens,Desktop,Hardware,Low,Ana Perez,192,480,No,5
+T-1380,2026-09-28,Monday,12,Kendall Learning Center,Kendall,Phone,Email,Low,Yolanda Cruz,141,480,No,
+T-1381,2026-09-28,Monday,12,Palmar Dental Group,Hialeah,Laptop,Hardware,Medium,Ana Perez,460,240,Yes,
+T-1382,2026-09-28,Monday,12,Palmar Dental Group,Hialeah,Desktop,Password,Medium,Marcus Hill,37,240,No,
+T-1383,2026-09-28,Monday,13,Palmar Dental Group,Hialeah,Phone,Email,Medium,Ana Perez,141,240,No,4
+T-1384,2026-09-28,Monday,13,Redland Plant Nursery,Homestead,Printer,Printer,Medium,Devon Price,207,240,No,
+T-1385,2026-09-28,Monday,14,Doral Freight Partners,Doral,Printer,Printer,Medium,Yolanda Cruz,191,240,No,
+T-1386,2026-09-28,Monday,14,Kendall Learning Center,Kendall,Printer,Printer,Medium,Ana Perez,34,240,No,
+T-1387,2026-09-28,Monday,14,Palmar Dental Group,Hialeah,Laptop,Software,Medium,Ana Perez,19,240,No,
+T-1388,2026-09-28,Monday,15,Palmar Dental Group,Hialeah,Printer,Printer,Low,Yolanda Cruz,131,480,No,5
+T-1389,2026-09-28,Monday,15,Sunset Tax Office,Kendall,Printer,Printer,Medium,Yolanda Cruz,390,240,Yes,1
+T-1390,2026-09-28,Monday,16,Palmar Dental Group,Hialeah,Desktop,Software,Medium,Devon Price,123,240,No,3
+T-1391,2026-09-28,Monday,16,Hialeah Family Clinic,Hialeah,Access point,Network,Medium,Devon Price,414,240,Yes,2
+T-1392,2026-09-28,Monday,16,Redland Plant Nursery,Homestead,Desktop,Password,Medium,Devon Price,18,240,No,
+T-1393,2026-09-28,Monday,17,Costa Verde Imports,Doral,Desktop,Software,High,Ana Perez,28,60,No,4
+T-1394,2026-09-28,Monday,17,Palmar Dental Group,Hialeah,Printer,Printer,Low,Ana Perez,117,480,No,5
+T-1395,2026-09-29,Tuesday,8,Doral Freight Partners,Doral,Printer,Printer,Medium,Devon Price,33,240,No,4
+T-1396,2026-09-29,Tuesday,9,Costa Verde Imports,Doral,Access point,Network,High,Devon Price,21,60,No,4
+T-1397,2026-09-29,Tuesday,10,Costa Verde Imports,Doral,Printer,Printer,Low,Yolanda Cruz,257,480,No,
+T-1398,2026-09-29,Tuesday,12,Gardens Auto Supply,Miami Gardens,Laptop,Password,Low,Ana Perez,246,480,No,3
+T-1399,2026-09-29,Tuesday,14,Hialeah Family Clinic,Hialeah,Printer,Printer,Low,Devon Price,127,480,No,3
+T-1400,2026-09-29,Tuesday,15,Doral Freight Partners,Doral,Switch,Network,High,Devon Price,68,60,Yes,4
+T-1401,2026-09-29,Tuesday,15,Sunset Tax Office,Kendall,Desktop,Hardware,Low,Devon Price,425,480,No,5
+T-1402,2026-09-30,Wednesday,8,Hialeah Family Clinic,Hialeah,Laptop,Hardware,Medium,Ana Perez,165,240,No,4
+T-1403,2026-09-30,Wednesday,9,Kendall Learning Center,Kendall,Router,Network,High,Yolanda Cruz,73,60,Yes,2
+T-1404,2026-09-30,Wednesday,10,Kendall Learning Center,Kendall,Desktop,Password,Low,Yolanda Cruz,55,480,No,5
+T-1405,2026-09-30,Wednesday,10,Hialeah Family Clinic,Hialeah,Desktop,Password,High,Marcus Hill,4,60,No,
+T-1406,2026-09-30,Wednesday,11,Redland Plant Nursery,Homestead,Desktop,Hardware,Low,Ana Perez,239,480,No,4
+T-1407,2026-09-30,Wednesday,11,Doral Freight Partners,Doral,Desktop,Software,Medium,Yolanda Cruz,346,240,Yes,2
+T-1408,2026-09-30,Wednesday,12,Palmar Dental Group,Hialeah,Printer,Printer,Medium,Devon Price,137,240,No,
+T-1409,2026-09-30,Wednesday,12,Hialeah Family Clinic,Hialeah,Switch,Network,Low,Marcus Hill,371,480,No,3
+T-1410,2026-09-30,Wednesday,12,Palmar Dental Group,Hialeah,Desktop,Password,Low,Ana Perez,62,480,No,4
+T-1411,2026-09-30,Wednesday,12,Doral Freight Partners,Doral,Desktop,Hardware,High,Marcus Hill,25,60,No,4
+T-1412,2026-09-30,Wednesday,13,Doral Freight Partners,Doral,Printer,Printer,Medium,Marcus Hill,87,240,No,
+T-1413,2026-09-30,Wednesday,13,Costa Verde Imports,Doral,Printer,Printer,Low,Devon Price,290,480,No,5
+T-1414,2026-09-30,Wednesday,14,Costa Verde Imports,Doral,Laptop,Email,Medium,Ana Perez,115,240,No,5
+T-1415,2026-09-30,Wednesday,16,Sunset Tax Office,Kendall,Desktop,Software,Medium,Yolanda Cruz,60,240,No,5
+T-1416,2026-09-30,Wednesday,17,Kendall Learning Center,Kendall,Phone,Email,Medium,Marcus Hill,61,240,No,4
+T-1417,2026-10-01,Thursday,9,Costa Verde Imports,Doral,Desktop,Password,Medium,Yolanda Cruz,123,240,No,3
+T-1418,2026-10-01,Thursday,9,Kendall Learning Center,Kendall,Access point,Network,Low,Devon Price,835,480,Yes,4
+T-1419,2026-10-01,Thursday,10,Kendall Learning Center,Kendall,Router,Network,Medium,Marcus Hill,147,240,No,5
+T-1420,2026-10-01,Thursday,10,Kendall Learning Center,Kendall,Desktop,Password,Medium,Marcus Hill,27,240,No,4
+T-1421,2026-10-01,Thursday,11,Hialeah Family Clinic,Hialeah,Router,Network,Low,Marcus Hill,647,480,Yes,3
+T-1422,2026-10-01,Thursday,12,Redland Plant Nursery,Homestead,Desktop,Password,Low,Devon Price,333,480,No,
+T-1423,2026-10-01,Thursday,14,Sunset Tax Office,Kendall,Printer,Printer,Low,Ana Perez,223,480,No,4
+T-1424,2026-10-01,Thursday,14,Hialeah Family Clinic,Hialeah,Laptop,Software,Medium,Yolanda Cruz,159,240,No,3
+T-1425,2026-10-01,Thursday,14,Redland Plant Nursery,Homestead,Laptop,Software,Medium,Devon Price,85,240,No,
+T-1426,2026-10-01,Thursday,14,Costa Verde Imports,Doral,Printer,Printer,Medium,Yolanda Cruz,57,240,No,4
+T-1427,2026-10-01,Thursday,14,Doral Freight Partners,Doral,Printer,Printer,Low,Devon Price,560,480,Yes,
+T-1428,2026-10-01,Thursday,14,Palmar Dental Group,Hialeah,Desktop,Software,Low,Marcus Hill,168,480,No,
+T-1429,2026-10-01,Thursday,15,Gardens Auto Supply,Miami Gardens,Laptop,Password,Medium,Marcus Hill,129,240,No,3
+T-1430,2026-10-01,Thursday,15,Kendall Learning Center,Kendall,Laptop,Hardware,Medium,Devon Price,99,240,No,4
+T-1431,2026-10-01,Thursday,17,Palmar Dental Group,Hialeah,Access point,Network,High,Marcus Hill,87,60,Yes,2
+T-1432,2026-10-01,Thursday,17,Hialeah Family Clinic,Hialeah,Laptop,Software,Medium,Marcus Hill,106,240,No,3
+T-1433,2026-10-02,Friday,8,Hialeah Family Clinic,Hialeah,Desktop,Software,Medium,Ana Perez,153,240,No,4
+T-1434,2026-10-02,Friday,8,Kendall Learning Center,Kendall,Switch,Network,High,Devon Price,111,60,Yes,2
+T-1435,2026-10-02,Friday,8,Doral Freight Partners,Doral,Printer,Printer,Low,Marcus Hill,160,480,No,4
+T-1436,2026-10-02,Friday,9,Costa Verde Imports,Doral,Laptop,Email,Medium,Marcus Hill,57,240,No,
+T-1437,2026-10-02,Friday,9,Redland Plant Nursery,Homestead,Desktop,Password,Low,Devon Price,59,480,No,
+T-1438,2026-10-02,Friday,9,Sunset Tax Office,Kendall,Router,Network,Medium,Ana Perez,226,240,No,
+T-1439,2026-10-02,Friday,10,Hialeah Family Clinic,Hialeah,Desktop,Hardware,Low,Devon Price,155,480,No,5
+T-1440,2026-10-02,Friday,12,Doral Freight Partners,Doral,Access point,Network,High,Ana Perez,25,60,No,4
+T-1441,2026-10-02,Friday,13,Doral Freight Partners,Doral,Laptop,Hardware,Low,Yolanda Cruz,218,480,No,3
+T-1442,2026-10-02,Friday,15,Costa Verde Imports,Doral,Access point,Network,Medium,Devon Price,445,240,Yes,2
+T-1443,2026-10-02,Friday,15,Gardens Auto Supply,Miami Gardens,Phone,Email,Medium,Yolanda Cruz,108,240,No,
+T-1444,2026-10-02,Friday,17,Palmar Dental Group,Hialeah,Desktop,Software,Low,Devon Price,327,480,No,5
+T-1445,2026-10-05,Monday,8,Kendall Learning Center,Kendall,Desktop,Hardware,Medium,Devon Price,340,240,Yes,
+T-1446,2026-10-05,Monday,8,Sunset Tax Office,Kendall,Laptop,Hardware,Low,Yolanda Cruz,319,480,No,4
+T-1447,2026-10-05,Monday,8,Kendall Learning Center,Kendall,Printer,Printer,Low,Devon Price,389,480,No,4
+T-1448,2026-10-05,Monday,9,Gardens Auto Supply,Miami Gardens,Desktop,Password,Medium,Ana Perez,24,240,No,
+T-1449,2026-10-05,Monday,9,Costa Verde Imports,Doral,Laptop,Hardware,High,Ana Perez,101,60,Yes,3
+T-1450,2026-10-05,Monday,9,Doral Freight Partners,Doral,Desktop,Password,Medium,Yolanda Cruz,138,240,No,5
+T-1451,2026-10-05,Monday,9,Doral Freight Partners,Doral,Laptop,Hardware,Low,Marcus Hill,103,480,No,5
+T-1452,2026-10-05,Monday,9,Gardens Auto Supply,Miami Gardens,Printer,Printer,Low,Yolanda Cruz,70,480,No,
+T-1453,2026-10-05,Monday,9,Hialeah Family Clinic,Hialeah,Switch,Network,Medium,Yolanda Cruz,134,240,No,
+T-1454,2026-10-05,Monday,9,Kendall Learning Center,Kendall,Laptop,Email,Medium,Marcus Hill,168,240,No,4
+T-1455,2026-10-05,Monday,10,Gardens Auto Supply,Miami Gardens,Desktop,Hardware,Medium,Marcus Hill,74,240,No,5
+T-1456,2026-10-05,Monday,10,Kendall Learning Center,Kendall,Desktop,Software,Low,Devon Price,187,480,No,
+T-1457,2026-10-05,Monday,10,Palmar Dental Group,Hialeah,Desktop,Software,Medium,Ana Perez,26,240,No,3
+T-1458,2026-10-05,Monday,10,Palmar Dental Group,Hialeah,Access point,Network,High,Yolanda Cruz,16,60,No,5
+T-1459,2026-10-05,Monday,10,Costa Verde Imports,Doral,Router,Network,Medium,Devon Price,143,240,No,5
+T-1460,2026-10-05,Monday,10,Kendall Learning Center,Kendall,Laptop,Hardware,Medium,Devon Price,450,240,Yes,4
+T-1461,2026-10-05,Monday,11,Kendall Learning Center,Kendall,Phone,Email,Medium,Ana Perez,87,240,No,5
+T-1462,2026-10-05,Monday,11,Palmar Dental Group,Hialeah,Access point,Network,High,Ana Perez,92,60,Yes,1
+T-1463,2026-10-05,Monday,11,Palmar Dental Group,Hialeah,Laptop,Email,High,Devon Price,14,60,No,4
+T-1464,2026-10-05,Monday,11,Palmar Dental Group,Hialeah,Laptop,Email,Medium,Ana Perez,141,240,No,5
+T-1465,2026-10-05,Monday,12,Kendall Learning Center,Kendall,Desktop,Software,High,Marcus Hill,11,60,No,5
+T-1466,2026-10-05,Monday,12,Costa Verde Imports,Doral,Desktop,Hardware,Low,Ana Perez,703,480,Yes,2
+T-1467,2026-10-05,Monday,13,Kendall Learning Center,Kendall,Laptop,Email,Low,Ana Perez,237,480,No,5
+T-1468,2026-10-05,Monday,13,Redland Plant Nursery,Homestead,Desktop,Hardware,Medium,Devon Price,133,240,No,5
+T-1469,2026-10-05,Monday,13,Doral Freight Partners,Doral,Desktop,Software,High,Devon Price,28,60,No,3
+T-1470,2026-10-05,Monday,13,Kendall Learning Center,Kendall,Phone,Email,Low,Yolanda Cruz,115,480,No,
+T-1471,2026-10-05,Monday,13,Doral Freight Partners,Doral,Laptop,Password,Medium,Marcus Hill,43,240,No,4
+T-1472,2026-10-05,Monday,14,Costa Verde Imports,Doral,Laptop,Hardware,Low,Ana Perez,385,480,No,
+T-1473,2026-10-05,Monday,14,Palmar Dental Group,Hialeah,Desktop,Hardware,Medium,Yolanda Cruz,481,240,Yes,1
+T-1474,2026-10-05,Monday,14,Kendall Learning Center,Kendall,Laptop,Software,High,Ana Perez,8,60,No,
+T-1475,2026-10-05,Monday,14,Costa Verde Imports,Doral,Printer,Printer,Medium,Ana Perez,134,240,No,3
+T-1476,2026-10-05,Monday,16,Doral Freight Partners,Doral,Laptop,Password,Medium,Yolanda Cruz,80,240,No,
+T-1477,2026-10-05,Monday,16,Palmar Dental Group,Hialeah,Printer,Printer,Low,Marcus Hill,263,480,No,4
+T-1478,2026-10-05,Monday,16,Redland Plant Nursery,Homestead,Printer,Printer,High,Ana Perez,16,60,No,4
+T-1479,2026-10-06,Tuesday,8,Sunset Tax Office,Kendall,Switch,Network,Medium,Marcus Hill,257,240,Yes,
+T-1480,2026-10-06,Tuesday,9,Sunset Tax Office,Kendall,Laptop,Password,Medium,Yolanda Cruz,52,240,No,5
+T-1481,2026-10-06,Tuesday,9,Hialeah Family Clinic,Hialeah,Switch,Network,High,Marcus Hill,41,60,No,4
+T-1482,2026-10-06,Tuesday,10,Gardens Auto Supply,Miami Gardens,Laptop,Hardware,High,Ana Perez,39,60,No,5
+T-1483,2026-10-06,Tuesday,10,Costa Verde Imports,Doral,Desktop,Hardware,Medium,Ana Perez,117,240,No,4
+T-1484,2026-10-06,Tuesday,11,Kendall Learning Center,Kendall,Laptop,Software,Medium,Yolanda Cruz,69,240,No,4
+T-1485,2026-10-06,Tuesday,11,Palmar Dental Group,Hialeah,Router,Network,Medium,Yolanda Cruz,58,240,No,4
+T-1486,2026-10-06,Tuesday,11,Palmar Dental Group,Hialeah,Printer,Printer,Medium,Ana Perez,38,240,No,5
+T-1487,2026-10-06,Tuesday,11,Palmar Dental Group,Hialeah,Laptop,Hardware,Medium,Devon Price,143,240,No,
+T-1488,2026-10-06,Tuesday,12,Costa Verde Imports,Doral,Laptop,Software,Low,Yolanda Cruz,311,480,No,5
+T-1489,2026-10-06,Tuesday,14,Costa Verde Imports,Doral,Desktop,Software,Medium,Ana Perez,197,240,No,4
+T-1490,2026-10-06,Tuesday,14,Hialeah Family Clinic,Hialeah,Desktop,Password,Low,Devon Price,220,480,No,
+T-1491,2026-10-06,Tuesday,15,Costa Verde Imports,Doral,Printer,Printer,Medium,Marcus Hill,67,240,No,5
+T-1492,2026-10-07,Wednesday,9,Redland Plant Nursery,Homestead,Router,Network,High,Devon Price,50,60,No,4
+T-1493,2026-10-07,Wednesday,9,Kendall Learning Center,Kendall,Printer,Printer,Medium,Marcus Hill,89,240,No,
+T-1494,2026-10-07,Wednesday,10,Costa Verde Imports,Doral,Laptop,Hardware,Medium,Yolanda Cruz,413,240,Yes,1
+T-1495,2026-10-07,Wednesday,10,Hialeah Family Clinic,Hialeah,Desktop,Hardware,High,Marcus Hill,38,60,No,4
+T-1496,2026-10-07,Wednesday,10,Palmar Dental Group,Hialeah,Desktop,Software,Medium,Marcus Hill,119,240,No,5
+T-1497,2026-10-07,Wednesday,11,Costa Verde Imports,Doral,Laptop,Software,Medium,Marcus Hill,123,240,No,4
+T-1498,2026-10-07,Wednesday,11,Gardens Auto Supply,Miami Gardens,Printer,Printer,Low,Marcus Hill,3855,480,Yes,3
+T-1499,2026-10-07,Wednesday,11,Gardens Auto Supply,Miami Gardens,Laptop,Software,Medium,Devon Price,53,240,No,
+T-1500,2026-10-07,Wednesday,12,Gardens Auto Supply,Miami Gardens,Desktop,Password,High,Yolanda Cruz,7,60,No,4
+T-1501,2026-10-07,Wednesday,12,Kendall Learning Center,Kendall,Laptop,Hardware,Medium,Yolanda Cruz,162,240,No,5
+T-1502,2026-10-07,Wednesday,13,Palmar Dental Group,Hialeah,Desktop,Software,Low,Devon Price,164,480,No,5
+T-1503,2026-10-07,Wednesday,15,Kendall Learning Center,Kendall,Phone,Email,Medium,Yolanda Cruz,191,240,No,
+T-1504,2026-10-07,Wednesday,16,Palmar Dental Group,Hialeah,Desktop,Password,Medium,Marcus Hill,198,240,No,5
+T-1505,2026-10-08,Thursday,8,Doral Freight Partners,Doral,Desktop,Password,Medium,Yolanda Cruz,60,240,No,
+T-1506,2026-10-08,Thursday,9,Kendall Learning Center,Kendall,Desktop,Password,Low,Yolanda Cruz,160,480,No,
+T-1507,2026-10-08,Thursday,10,Palmar Dental Group,Hialeah,Printer,Printer,Low,Ana Perez,266,480,No,4
+T-1508,2026-10-08,Thursday,11,Gardens Auto Supply,Miami Gardens,Laptop,Email,Medium,Yolanda Cruz,41,240,No,3
+T-1509,2026-10-08,Thursday,13,Kendall Learning Center,Kendall,Desktop,Password,High,Yolanda Cruz,,60,No,5
+T-1510,2026-10-08,Thursday,13,Palmar Dental Group,Hialeah,Desktop,Password,Medium,Yolanda Cruz,39,240,No,5
+T-1511,2026-10-08,Thursday,13,Kendall Learning Center,Kendall,Laptop,Email,Low,Ana Perez,195,480,No,3
+T-1512,2026-10-08,Thursday,14,Doral Freight Partners,Doral,Router,Network,Medium,Devon Price,55,240,No,5
+T-1513,2026-10-08,Thursday,14,Kendall Learning Center,Kendall,Switch,Network,High,Marcus Hill,24,60,No,5
+T-1514,2026-10-08,Thursday,14,Kendall Learning Center,Kendall,Laptop,Email,Medium,Yolanda Cruz,173,240,No,
+T-1515,2026-10-08,Thursday,15,Kendall Learning Center,Kendall,Laptop,Software,Medium,Yolanda Cruz,268,240,Yes,4
+T-1516,2026-10-08,Thursday,16,Palmar Dental Group,Hialeah,Printer,Printer,Medium,Marcus Hill,126,240,No,
+T-1517,2026-10-08,Thursday,16,Palmar Dental Group,Hialeah,Phone,Email,Medium,Yolanda Cruz,50,240,No,
+T-1518,2026-10-08,Thursday,17,Palmar Dental Group,Hialeah,Router,Network,Medium,Ana Perez,484,240,Yes,3
+T-1519,2026-10-08,Thursday,17,Costa Verde Imports,Doral,Printer,Printer,Medium,Ana Perez,99,240,No,3
+T-1520,2026-10-09,Friday,10,Hialeah Family Clinic,Hialeah,Desktop,Software,High,Yolanda Cruz,15,60,No,4
+T-1521,2026-10-09,Friday,10,Doral Freight Partners,Doral,Laptop,Email,Medium,Ana Perez,328,240,Yes,2
+T-1522,2026-10-09,Friday,10,Kendall Learning Center,Kendall,Access point,Network,Medium,Devon Price,117,240,No,5
+T-1523,2026-10-09,Friday,10,Sunset Tax Office,Kendall,Laptop,Software,Low,Ana Perez,125,480,No,4
+T-1524,2026-10-09,Friday,11,Doral Freight Partners,Doral,Printer,Printer,Medium,Ana Perez,56,240,No,
+T-1525,2026-10-09,Friday,11,Costa Verde Imports,Doral,Desktop,Password,Medium,Devon Price,128,240,No,4
+T-1526,2026-10-09,Friday,11,Hialeah Family Clinic,Hialeah,Laptop,Email,Low,Yolanda Cruz,131,480,No,4
+T-1527,2026-10-09,Friday,14,Costa Verde Imports,Doral,Printer,Printer,Medium,Marcus Hill,23,240,No,
+T-1528,2026-10-09,Friday,14,Kendall Learning Center,Kendall,Desktop,Software,Low,Yolanda Cruz,577,480,Yes,4
+T-1529,2026-10-09,Friday,14,Doral Freight Partners,Doral,Router,Network,High,Ana Perez,24,60,No,5
+T-1530,2026-10-09,Friday,15,Hialeah Family Clinic,Hialeah,Router,Network,High,Devon Price,15,60,No,
+T-1531,2026-10-09,Friday,16,Redland Plant Nursery,Homestead,Laptop,Email,Low,Yolanda Cruz,305,480,No,5
+T-1532,2026-10-12,Monday,8,Palmar Dental Group,Hialeah,Router,Network,High,Yolanda Cruz,73,60,Yes,2
+T-1533,2026-10-12,Monday,8,Doral Freight Partners,Doral,Printer,Printer,Low,Ana Perez,281,480,No,
+T-1534,2026-10-12,Monday,8,Redland Plant Nursery,Homestead,Laptop,Software,Medium,Marcus Hill,62,240,No,3
+T-1535,2026-10-12,Monday,9,Sunset Tax Office,Kendall,Laptop,Password,Low,Ana Perez,177,480,No,
+T-1536,2026-10-12,Monday,9,Kendall Learning Center,Kendall,Laptop,Email,Medium,Devon Price,64,240,No,
+T-1537,2026-10-12,Monday,9,Gardens Auto Supply,Miami Gardens,Access point,Network,High,Ana Perez,113,60,Yes,1
+T-1538,2026-10-12,Monday,9,Palmar Dental Group,Hialeah,Router,Network,Medium,Devon Price,487,240,Yes,
+T-1539,2026-10-12,Monday,9,Doral Freight Partners,Doral,Desktop,Hardware,High,Yolanda Cruz,122,60,Yes,4
+T-1540,2026-10-12,Monday,10,Kendall Learning Center,Kendall,Printer,Printer,Medium,Yolanda Cruz,97,240,No,4
+T-1541,2026-10-12,Monday,10,Doral Freight Partners,Doral,Desktop,Password,Medium,Ana Perez,107,240,No,4
+T-1542,2026-10-12,Monday,10,Redland Plant Nursery,Homestead,Laptop,Hardware,Medium,Yolanda Cruz,394,240,Yes,2
+T-1543,2026-10-12,Monday,10,Palmar Dental Group,Hialeah,Desktop,Password,Low,Yolanda Cruz,200,480,No,5
+T-1544,2026-10-12,Monday,10,Hialeah Family Clinic,Hialeah,Router,Network,Medium,Devon Price,337,240,Yes,
+T-1545,2026-10-12,Monday,10,Hialeah Family Clinic,Hialeah,Laptop,Password,Low,Marcus Hill,235,480,No,
+T-1546,2026-10-12,Monday,11,Kendall Learning Center,Kendall,Laptop,Email,Low,Marcus Hill,266,480,No,5
+T-1547,2026-10-12,Monday,11,Hialeah Family Clinic,Hialeah,Access point,Network,High,Yolanda Cruz,126,60,Yes,2
+T-1548,2026-10-12,Monday,11,Redland Plant Nursery,Homestead,Printer,Printer,Medium,Devon Price,92,240,No,5
+T-1549,2026-10-12,Monday,11,Kendall Learning Center,Kendall,Laptop,Hardware,Medium,Devon Price,140,240,No,3
+T-1550,2026-10-12,Monday,11,Redland Plant Nursery,Homestead,Printer,Printer,Medium,Marcus Hill,13,240,No,5
+T-1551,2026-10-12,Monday,12,Hialeah Family Clinic,Hialeah,Printer,Printer,Low,Marcus Hill,404,480,No,4
+T-1552,2026-10-12,Monday,12,Kendall Learning Center,Kendall,Printer,Printer,Low,Devon Price,352,480,No,4
+T-1553,2026-10-12,Monday,12,Hialeah Family Clinic,Hialeah,Desktop,Password,High,Yolanda Cruz,15,60,No,5
+T-1554,2026-10-12,Monday,13,Palmar Dental Group,Hialeah,Desktop,Hardware,Medium,Marcus Hill,50,240,No,5
+T-1555,2026-10-12,Monday,13,Hialeah Family Clinic,Hialeah,Phone,Email,Medium,Devon Price,120,240,No,4
+T-1556,2026-10-12,Monday,13,Costa Verde Imports,Doral,Desktop,Password,Medium,Devon Price,108,240,No,4
+T-1557,2026-10-12,Monday,13,Kendall Learning Center,Kendall,Printer,Printer,Medium,Ana Perez,118,240,No,5
+T-1558,2026-10-12,Monday,13,Sunset Tax Office,Kendall,Router,Network,Medium,Ana Perez,197,240,No,
+T-1559,2026-10-12,Monday,13,Palmar Dental Group,Hialeah,Switch,Network,High,Devon Price,19,60,No,5
+T-1560,2026-10-12,Monday,14,Sunset Tax Office,Kendall,Desktop,Hardware,Medium,Yolanda Cruz,374,240,Yes,2
+T-1561,2026-10-12,Monday,14,Sunset Tax Office,Kendall,Laptop,Software,Medium,Ana Perez,78,240,No,
+T-1562,2026-10-12,Monday,15,Hialeah Family Clinic,Hialeah,Desktop,Hardware,Low,Yolanda Cruz,163,480,No,4
+T-1563,2026-10-12,Monday,15,Gardens Auto Supply,Miami Gardens,Printer,Printer,High,Devon Price,,60,No,3
+T-1564,2026-10-12,Monday,15,Costa Verde Imports,Doral,Desktop,Password,High,Yolanda Cruz,14,60,No,4
+T-1565,2026-10-12,Monday,16,Costa Verde Imports,Doral,Laptop,Password,High,Devon Price,18,60,No,5
+T-1566,2026-10-12,Monday,17,Hialeah Family Clinic,Hialeah,Laptop,Email,High,Devon Price,14,60,No,
+T-1567,2026-10-13,Tuesday,8,Kendall Learning Center,Kendall,Desktop,Password,Medium,Marcus Hill,44,240,No,4
+T-1568,2026-10-13,Tuesday,9,Palmar Dental Group,Hialeah,Laptop,Email,Low,Ana Perez,384,480,No,4
+T-1569,2026-10-13,Tuesday,10,Hialeah Family Clinic,Hialeah,Router,Network,Medium,Yolanda Cruz,133,240,No,
+T-1570,2026-10-13,Tuesday,10,Hialeah Family Clinic,Hialeah,Desktop,Software,Low,Yolanda Cruz,245,480,No,4
+T-1571,2026-10-13,Tuesday,11,Palmar Dental Group,Hialeah,Access point,Network,Medium,Marcus Hill,161,240,No,5
+T-1572,2026-10-13,Tuesday,11,Hialeah Family Clinic,Hialeah,Access point,Network,High,Yolanda Cruz,14,60,No,4
+T-1573,2026-10-13,Tuesday,13,Kendall Learning Center,Kendall,Laptop,Password,Medium,Yolanda Cruz,90,240,No,5
+T-1574,2026-10-13,Tuesday,14,Sunset Tax Office,Kendall,Laptop,Hardware,Medium,Ana Perez,87,240,No,5
+T-1575,2026-10-13,Tuesday,14,Gardens Auto Supply,Miami Gardens,Laptop,Password,Medium,Yolanda Cruz,152,240,No,5
+T-1576,2026-10-13,Tuesday,15,Kendall Learning Center,Kendall,Desktop,Password,Low,Marcus Hill,271,480,No,5
+T-1577,2026-10-13,Tuesday,15,Redland Plant Nursery,Homestead,Phone,Email,Medium,Marcus Hill,45,240,No,5
+T-1578,2026-10-13,Tuesday,15,Hialeah Family Clinic,Hialeah,Desktop,Hardware,Low,Devon Price,164,480,No,
+T-1579,2026-10-13,Tuesday,16,Hialeah Family Clinic,Hialeah,Laptop,Email,High,Yolanda Cruz,41,60,No,4
+T-1580,2026-10-13,Tuesday,16,Gardens Auto Supply,Miami Gardens,Laptop,Password,High,Devon Price,6,60,No,4
+T-1581,2026-10-13,Tuesday,16,Gardens Auto Supply,Miami Gardens,Printer,Printer,Medium,Devon Price,309,240,Yes,
+T-1582,2026-10-14,Wednesday,8,Hialeah Family Clinic,Hialeah,Phone,Email,Medium,Yolanda Cruz,440,240,Yes,3
+T-1583,2026-10-14,Wednesday,9,Costa Verde Imports,Doral,Laptop,Email,Medium,Yolanda Cruz,97,240,No,5
+T-1584,2026-10-14,Wednesday,9,Hialeah Family Clinic,Hialeah,Desktop,Hardware,Medium,Marcus Hill,155,240,No,5
+T-1585,2026-10-14,Wednesday,9,Sunset Tax Office,Kendall,Desktop,Password,Medium,Devon Price,28,240,No,5
+T-1586,2026-10-14,Wednesday,10,Palmar Dental Group,Hialeah,Laptop,Password,Low,Marcus Hill,581,480,Yes,3
+T-1587,2026-10-14,Wednesday,11,Hialeah Family Clinic,Hialeah,Printer,Printer,Medium,Ana Perez,53,240,No,4
+T-1588,2026-10-14,Wednesday,12,Doral Freight Partners,Doral,Printer,Printer,Low,Ana Perez,82,480,No,4
+T-1589,2026-10-14,Wednesday,14,Palmar Dental Group,Hialeah,Printer,Printer,Low,Devon Price,87,480,No,
+T-1590,2026-10-14,Wednesday,14,Kendall Learning Center,Kendall,Laptop,Password,Medium,Ana Perez,50,240,No,5
+T-1591,2026-10-14,Wednesday,15,Costa Verde Imports,Doral,Switch,Network,High,Yolanda Cruz,114,60,Yes,2
+T-1592,2026-10-14,Wednesday,15,Costa Verde Imports,Doral,Laptop,Password,Low,Devon Price,104,480,No,5
+T-1593,2026-10-14,Wednesday,15,Palmar Dental Group,Hialeah,Switch,Network,Medium,Devon Price,492,240,Yes,2
+T-1594,2026-10-14,Wednesday,16,Palmar Dental Group,Hialeah,Laptop,Password,Low,Devon Price,126,480,No,4
+T-1595,2026-10-14,Wednesday,16,Palmar Dental Group,Hialeah,Laptop,Password,Low,Marcus Hill,62,480,No,5
+T-1596,2026-10-14,Wednesday,17,Palmar Dental Group,Hialeah,Desktop,Software,Medium,Yolanda Cruz,28,240,No,4
+T-1597,2026-10-15,Thursday,8,Doral Freight Partners,Doral,Printer,Printer,Medium,Yolanda Cruz,17,240,No,5
+T-1598,2026-10-15,Thursday,8,Doral Freight Partners,Doral,Laptop,Password,Medium,Yolanda Cruz,155,240,No,
+T-1599,2026-10-15,Thursday,9,Palmar Dental Group,Hialeah,Switch,Network,High,Devon Price,43,60,No,
+T-1600,2026-10-15,Thursday,11,Redland Plant Nursery,Homestead,Printer,Printer,Medium,Devon Price,79,240,No,5
+T-1601,2026-10-15,Thursday,11,Redland Plant Nursery,Homestead,Laptop,Password,Low,Ana Perez,173,480,No,
+T-1602,2026-10-15,Thursday,13,Gardens Auto Supply,Miami Gardens,Laptop,Software,Low,Marcus Hill,233,480,No,5
+T-1603,2026-10-15,Thursday,14,Redland Plant Nursery,Homestead,Laptop,Password,Medium,Yolanda Cruz,148,240,No,5
+T-1604,2026-10-15,Thursday,14,Doral Freight Partners,Doral,Laptop,Hardware,Low,Ana Perez,335,480,No,
+T-1605,2026-10-15,Thursday,14,Costa Verde Imports,Doral,Printer,Printer,Low,Devon Price,198,480,No,4
+T-1606,2026-10-15,Thursday,14,Gardens Auto Supply,Miami Gardens,Desktop,Password,Low,Ana Perez,182,480,No,
+T-1607,2026-10-15,Thursday,15,Sunset Tax Office,Kendall,Access point,Network,High,Devon Price,37,60,No,5
+T-1608,2026-10-15,Thursday,15,Kendall Learning Center,Kendall,Phone,Email,Low,Marcus Hill,139,480,No,4
+T-1609,2026-10-15,Thursday,16,Costa Verde Imports,Doral,Laptop,Password,Low,Ana Perez,99,480,No,5
+T-1610,2026-10-15,Thursday,17,Doral Freight Partners,Doral,Laptop,Email,Low,Devon Price,666,480,Yes,
+T-1611,2026-10-16,Friday,9,Sunset Tax Office,Kendall,Switch,Network,Medium,Marcus Hill,180,240,No,4
+T-1612,2026-10-16,Friday,9,Kendall Learning Center,Kendall,Laptop,Hardware,Low,Ana Perez,385,480,No,5
+T-1613,2026-10-16,Friday,10,Hialeah Family Clinic,Hialeah,Printer,Printer,Low,Yolanda Cruz,113,480,No,4
+T-1614,2026-10-16,Friday,10,Gardens Auto Supply,Miami Gardens,Printer,Printer,Low,Ana Perez,257,480,No,5
+T-1615,2026-10-16,Friday,11,Doral Freight Partners,Doral,Access point,Network,High,Ana Perez,30,60,No,
+T-1616,2026-10-16,Friday,12,Sunset Tax Office,Kendall,Switch,Network,High,Yolanda Cruz,20,60,No,5
+T-1617,2026-10-16,Friday,12,Doral Freight Partners,Doral,Laptop,Hardware,Low,Devon Price,280,480,No,4
+T-1618,2026-10-16,Friday,13,Hialeah Family Clinic,Hialeah,Router,Network,Medium,Marcus Hill,266,240,Yes,2
+T-1619,2026-10-16,Friday,14,Sunset Tax Office,Kendall,Laptop,Software,Medium,Ana Perez,92,240,No,
+T-1620,2026-10-16,Friday,15,Hialeah Family Clinic,Hialeah,Laptop,Password,Low,Devon Price,156,480,No,4
+T-1621,2026-10-16,Friday,15,Hialeah Family Clinic,Hialeah,Laptop,Hardware,Low,Marcus Hill,4335,480,Yes,2
+T-1622,2026-10-16,Friday,16,Hialeah Family Clinic,Hialeah,Desktop,Password,Low,Devon Price,151,480,No,
+T-1623,2026-10-16,Friday,16,Doral Freight Partners,Doral,Printer,Printer,Medium,Marcus Hill,29,240,No,3
+T-1624,2026-10-19,Monday,8,Redland Plant Nursery,Homestead,Laptop,Hardware,Low,Devon Price,272,480,No,5
+T-1625,2026-10-19,Monday,9,Costa Verde Imports,Doral,Laptop,Email,Medium,Yolanda Cruz,151,240,No,4
+T-1626,2026-10-19,Monday,9,Hialeah Family Clinic,Hialeah,Laptop,Email,Medium,Devon Price,267,240,Yes,
+T-1627,2026-10-19,Monday,9,Palmar Dental Group,Hialeah,Switch,Network,High,Ana Perez,116,60,Yes,
+T-1628,2026-10-19,Monday,9,Sunset Tax Office,Kendall,Laptop,Hardware,Medium,Devon Price,41,240,No,3
+T-1629,2026-10-19,Monday,9,Palmar Dental Group,Hialeah,Desktop,Software,Medium,Devon Price,30,240,No,4
+T-1630,2026-10-19,Monday,10,Kendall Learning Center,Kendall,Printer,Printer,Low,Marcus Hill,796,480,Yes,
+T-1631,2026-10-19,Monday,10,Kendall Learning Center,Kendall,Printer,Printer,Medium,Ana Perez,30,240,No,3
+T-1632,2026-10-19,Monday,10,Doral Freight Partners,Doral,Switch,Network,Medium,Marcus Hill,328,240,Yes,
+T-1633,2026-10-19,Monday,10,Gardens Auto Supply,Miami Gardens,Laptop,Email,Medium,Ana Perez,207,240,No,5
+T-1634,2026-10-19,Monday,11,Palmar Dental Group,Hialeah,Laptop,Password,Medium,Ana Perez,185,240,No,
+T-1635,2026-10-19,Monday,11,Kendall Learning Center,Kendall,Access point,Network,Medium,Marcus Hill,168,240,No,
+T-1636,2026-10-19,Monday,11,Hialeah Family Clinic,Hialeah,Phone,Email,Low,Devon Price,305,480,No,4
+T-1637,2026-10-19,Monday,11,Palmar Dental Group,Hialeah,Router,Network,Medium,Ana Perez,460,240,Yes,
+T-1638,2026-10-19,Monday,11,Kendall Learning Center,Kendall,Desktop,Password,Low,Yolanda Cruz,357,480,No,4
+T-1639,2026-10-19,Monday,12,Gardens Auto Supply,Miami Gardens,Router,Network,Medium,Marcus Hill,46,240,No,
+T-1640,2026-10-19,Monday,12,Palmar Dental Group,Hialeah,Laptop,Password,Medium,Devon Price,172,240,No,
+T-1641,2026-10-19,Monday,12,Palmar Dental Group,Hialeah,Access point,Network,Medium,Ana Perez,194,240,No,5
+T-1642,2026-10-19,Monday,12,Hialeah Family Clinic,Hialeah,Switch,Network,High,Ana Perez,75,60,Yes,3
+T-1643,2026-10-19,Monday,12,Redland Plant Nursery,Homestead,Switch,Network,Medium,Marcus Hill,104,240,No,4
+T-1644,2026-10-19,Monday,13,Palmar Dental Group,Hialeah,Printer,Printer,Low,Yolanda Cruz,343,480,No,
+T-1645,2026-10-19,Monday,13,Palmar Dental Group,Hialeah,Desktop,Software,Medium,Ana Perez,64,240,No,
+T-1646,2026-10-19,Monday,13,Sunset Tax Office,Kendall,Desktop,Hardware,High,Devon Price,44,60,No,5
+T-1647,2026-10-19,Monday,13,Palmar Dental Group,Hialeah,Access point,Network,Medium,Devon Price,318,240,Yes,2
+T-1648,2026-10-19,Monday,15,Palmar Dental Group,Hialeah,Printer,Printer,Low,Marcus Hill,42,480,No,
+T-1649,2026-10-19,Monday,16,Costa Verde Imports,Doral,Laptop,Password,Medium,Ana Perez,33,240,No,5
+T-1650,2026-10-19,Monday,17,Kendall Learning Center,Kendall,Desktop,Software,Medium,Yolanda Cruz,481,240,Yes,3
+T-1651,2026-10-20,Tuesday,8,Doral Freight Partners,Doral,Phone,Email,Low,Devon Price,138,480,No,4
+T-1652,2026-10-20,Tuesday,9,Palmar Dental Group,Hialeah,Laptop,Software,Medium,Marcus Hill,127,240,No,5
+T-1653,2026-10-20,Tuesday,9,Palmar Dental Group,Hialeah,Laptop,Hardware,Low,Marcus Hill,195,480,No,5
+T-1654,2026-10-20,Tuesday,9,Costa Verde Imports,Doral,Laptop,Email,Medium,Devon Price,116,240,No,4
+T-1655,2026-10-20,Tuesday,10,Kendall Learning Center,Kendall,Desktop,Hardware,Low,Ana Perez,163,480,No,5
+T-1656,2026-10-20,Tuesday,10,Redland Plant Nursery,Homestead,Switch,Network,High,Ana Perez,17,60,No,3
+T-1657,2026-10-20,Tuesday,11,Hialeah Family Clinic,Hialeah,Laptop,Software,Low,Marcus Hill,297,480,No,4
+T-1658,2026-10-20,Tuesday,11,Costa Verde Imports,Doral,Laptop,Software,High,Devon Price,25,60,No,3
+T-1659,2026-10-20,Tuesday,11,Doral Freight Partners,Doral,Laptop,Password,Low,Yolanda Cruz,141,480,No,
+T-1660,2026-10-20,Tuesday,11,Palmar Dental Group,Hialeah,Switch,Network,High,Yolanda Cruz,11,60,No,3
+T-1661,2026-10-20,Tuesday,11,Gardens Auto Supply,Miami Gardens,Access point,Network,High,Marcus Hill,8,60,No,
+T-1662,2026-10-20,Tuesday,12,Doral Freight Partners,Doral,Printer,Printer,Low,Marcus Hill,133,480,No,
+T-1663,2026-10-20,Tuesday,13,Palmar Dental Group,Hialeah,Printer,Printer,Low,Yolanda Cruz,145,480,No,
+T-1664,2026-10-20,Tuesday,13,Palmar Dental Group,Hialeah,Desktop,Software,Low,Ana Perez,358,480,No,5
+T-1665,2026-10-20,Tuesday,13,Gardens Auto Supply,Miami Gardens,Switch,Network,Medium,Ana Perez,111,240,No,
+T-1666,2026-10-20,Tuesday,14,Kendall Learning Center,Kendall,Access point,Network,Low,Marcus Hill,237,480,No,3
+T-1667,2026-10-20,Tuesday,15,Doral Freight Partners,Doral,Printer,Printer,Low,Ana Perez,252,480,No,3
+T-1668,2026-10-20,Tuesday,15,Palmar Dental Group,Hialeah,Desktop,Software,Medium,Devon Price,200,240,No,
+T-1669,2026-10-20,Tuesday,16,Doral Freight Partners,Doral,Printer,Printer,Low,Ana Perez,770,480,Yes,
+T-1670,2026-10-20,Tuesday,16,Gardens Auto Supply,Miami Gardens,Laptop,Password,Medium,Marcus Hill,35,240,No,
+T-1671,2026-10-20,Tuesday,16,Doral Freight Partners,Doral,Desktop,Password,Medium,Yolanda Cruz,145,240,No,
+T-1672,2026-10-21,Wednesday,8,Kendall Learning Center,Kendall,Access point,Network,Medium,Ana Perez,489,240,Yes,3
+T-1673,2026-10-21,Wednesday,8,Palmar Dental Group,Hialeah,Printer,Printer,Medium,Ana Perez,39,240,No,
+T-1674,2026-10-21,Wednesday,9,Hialeah Family Clinic,Hialeah,Access point,Network,Low,Devon Price,246,480,No,
+T-1675,2026-10-21,Wednesday,10,Palmar Dental Group,Hialeah,Router,Network,Low,Devon Price,604,480,Yes,4
+T-1676,2026-10-21,Wednesday,11,Palmar Dental Group,Hialeah,Laptop,Software,High,Ana Perez,29,60,No,4
+T-1677,2026-10-21,Wednesday,11,Palmar Dental Group,Hialeah,Laptop,Email,Low,Devon Price,443,480,No,5
+T-1678,2026-10-21,Wednesday,12,Gardens Auto Supply,Miami Gardens,Printer,Printer,Medium,Ana Perez,81,240,No,4
+T-1679,2026-10-21,Wednesday,12,Sunset Tax Office,Kendall,Access point,Network,High,Devon Price,7,60,No,4
+T-1680,2026-10-21,Wednesday,12,Palmar Dental Group,Hialeah,Printer,Printer,Low,Devon Price,197,480,No,3
+T-1681,2026-10-21,Wednesday,13,Gardens Auto Supply,Miami Gardens,Phone,Email,Medium,Marcus Hill,161,240,No,3
+T-1682,2026-10-21,Wednesday,13,Hialeah Family Clinic,Hialeah,Access point,Network,High,Marcus Hill,29,60,No,5
+T-1683,2026-10-21,Wednesday,13,Kendall Learning Center,Kendall,Desktop,Password,Medium,Marcus Hill,222,240,No,
+T-1684,2026-10-21,Wednesday,14,Hialeah Family Clinic,Hialeah,Desktop,Software,Low,Marcus Hill,135,480,No,4
+T-1685,2026-10-21,Wednesday,15,Palmar Dental Group,Hialeah,Laptop,Hardware,Low,Devon Price,318,480,No,5
+T-1686,2026-10-21,Wednesday,15,Kendall Learning Center,Kendall,Laptop,Password,Low,Ana Perez,293,480,No,3
+T-1687,2026-10-21,Wednesday,15,Sunset Tax Office,Kendall,Laptop,Email,Medium,Yolanda Cruz,118,240,No,3
+T-1688,2026-10-21,Wednesday,16,Doral Freight Partners,Doral,Laptop,Software,Low,Ana Perez,164,480,No,
+T-1689,2026-10-22,Thursday,9,Costa Verde Imports,Doral,Desktop,Password,Medium,Devon Price,166,240,No,5
+T-1690,2026-10-22,Thursday,10,Sunset Tax Office,Kendall,Laptop,Hardware,Medium,Marcus Hill,190,240,No,5
+T-1691,2026-10-22,Thursday,11,Hialeah Family Clinic,Hialeah,Access point,Network,Medium,Yolanda Cruz,81,240,No,3
+T-1692,2026-10-22,Thursday,11,Kendall Learning Center,Kendall,Printer,Printer,Low,Marcus Hill,158,480,No,3
+T-1693,2026-10-22,Thursday,11,Sunset Tax Office,Kendall,Phone,Email,Low,Ana Perez,200,480,No,5
+T-1694,2026-10-22,Thursday,11,Costa Verde Imports,Doral,Laptop,Email,Medium,Marcus Hill,140,240,No,5
+T-1695,2026-10-22,Thursday,11,Palmar Dental Group,Hialeah,Laptop,Email,Medium,Ana Perez,158,240,No,5
+T-1696,2026-10-22,Thursday,11,Doral Freight Partners,Doral,Laptop,Software,Medium,Devon Price,141,240,No,3
+T-1697,2026-10-22,Thursday,12,Sunset Tax Office,Kendall,Laptop,Password,Low,Devon Price,71,480,No,4
+T-1698,2026-10-22,Thursday,13,Costa Verde Imports,Doral,Switch,Network,Medium,Devon Price,144,240,No,4
+T-1699,2026-10-22,Thursday,14,Costa Verde Imports,Doral,Desktop,Hardware,Low,Devon Price,352,480,No,5
+T-1700,2026-10-22,Thursday,14,Doral Freight Partners,Doral,Switch,Network,High,Devon Price,81,60,Yes,
+T-1701,2026-10-22,Thursday,14,Kendall Learning Center,Kendall,Laptop,Hardware,Medium,Yolanda Cruz,91,240,No,3
+T-1702,2026-10-22,Thursday,15,Doral Freight Partners,Doral,Desktop,Password,Medium,Marcus Hill,80,240,No,5
+T-1703,2026-10-22,Thursday,16,Redland Plant Nursery,Homestead,Laptop,Email,Low,Marcus Hill,571,480,Yes,
+T-1704,2026-10-23,Friday,8,Hialeah Family Clinic,Hialeah,Desktop,Password,High,Ana Perez,20,60,No,4
+T-1705,2026-10-23,Friday,10,Doral Freight Partners,Doral,Desktop,Software,Low,Devon Price,395,480,No,
+T-1706,2026-10-23,Friday,10,Sunset Tax Office,Kendall,Access point,Network,Low,Marcus Hill,284,480,No,
+T-1707,2026-10-23,Friday,13,Kendall Learning Center,Kendall,Laptop,Hardware,Low,Devon Price,193,480,No,5
+T-1708,2026-10-23,Friday,14,Doral Freight Partners,Doral,Desktop,Software,Low,Ana Perez,213,480,No,
+T-1709,2026-10-23,Friday,16,Hialeah Family Clinic,Hialeah,Access point,Network,Medium,Marcus Hill,479,240,Yes,
+T-1710,2026-10-23,Friday,17,Palmar Dental Group,Hialeah,Laptop,Email,Low,Marcus Hill,330,480,No,5
+T-1711,2026-10-26,Monday,8,Palmar Dental Group,Hialeah,Printer,Printer,Medium,Yolanda Cruz,50,240,No,5
+T-1712,2026-10-26,Monday,8,Costa Verde Imports,Doral,Desktop,Hardware,Medium,Marcus Hill,86,240,No,
+T-1713,2026-10-26,Monday,9,Sunset Tax Office,Kendall,Desktop,Password,Medium,Ana Perez,35,240,No,4
+T-1714,2026-10-26,Monday,9,Costa Verde Imports,Doral,Printer,Printer,Medium,Devon Price,170,240,No,4
+T-1715,2026-10-26,Monday,9,Palmar Dental Group,Hialeah,Desktop,Password,Medium,Ana Perez,194,240,No,3
+T-1716,2026-10-26,Monday,9,Gardens Auto Supply,Miami Gardens,Desktop,Password,Medium,Yolanda Cruz,58,240,No,5
+T-1717,2026-10-26,Monday,9,Kendall Learning Center,Kendall,Laptop,Email,High,Ana Perez,21,60,No,5
+T-1718,2026-10-26,Monday,9,Gardens Auto Supply,Miami Gardens,Desktop,Software,Low,Yolanda Cruz,153,480,No,5
+T-1719,2026-10-26,Monday,10,Doral Freight Partners,Doral,Desktop,Software,Medium,Ana Perez,475,240,Yes,1
+T-1720,2026-10-26,Monday,10,Palmar Dental Group,Hialeah,Printer,Printer,Medium,Yolanda Cruz,45,240,No,5
+T-1721,2026-10-26,Monday,10,Hialeah Family Clinic,Hialeah,Laptop,Hardware,High,Marcus Hill,27,60,No,
+T-1722,2026-10-26,Monday,10,Kendall Learning Center,Kendall,Desktop,Password,High,Marcus Hill,24,60,No,5
+T-1723,2026-10-26,Monday,10,Costa Verde Imports,Doral,Laptop,Software,Low,Ana Perez,181,480,No,5
+T-1724,2026-10-26,Monday,10,Doral Freight Partners,Doral,Laptop,Password,Low,Yolanda Cruz,178,480,No,5
+T-1725,2026-10-26,Monday,10,Sunset Tax Office,Kendall,Laptop,Software,High,Ana Perez,21,60,No,
+T-1726,2026-10-26,Monday,11,Doral Freight Partners,Doral,Laptop,Password,Medium,Yolanda Cruz,159,240,No,4
+T-1727,2026-10-26,Monday,11,Doral Freight Partners,Doral,Phone,Email,Low,Yolanda Cruz,66,480,No,5
+T-1728,2026-10-26,Monday,12,Gardens Auto Supply,Miami Gardens,Desktop,Software,Medium,Yolanda Cruz,102,240,No,5
+T-1729,2026-10-26,Monday,12,Palmar Dental Group,Hialeah,Desktop,Password,Medium,Marcus Hill,26,240,No,5
+T-1730,2026-10-26,Monday,12,Doral Freight Partners,Doral,Phone,Email,High,Devon Price,31,60,No,
+T-1731,2026-10-26,Monday,12,Palmar Dental Group,Hialeah,Switch,Network,Medium,Marcus Hill,307,240,Yes,
+T-1732,2026-10-26,Monday,13,Doral Freight Partners,Doral,Printer,Printer,High,Devon Price,36,60,No,
+T-1733,2026-10-26,Monday,13,Sunset Tax Office,Kendall,Router,Network,Medium,Ana Perez,130,240,No,
+T-1734,2026-10-26,Monday,13,Doral Freight Partners,Doral,Desktop,Password,Low,Yolanda Cruz,85,480,No,
+T-1735,2026-10-26,Monday,13,Costa Verde Imports,Doral,Desktop,Password,Medium,Ana Perez,208,240,No,
+T-1736,2026-10-26,Monday,13,Hialeah Family Clinic,Hialeah,Switch,Network,Medium,Ana Perez,88,240,No,
+T-1737,2026-10-26,Monday,14,Gardens Auto Supply,Miami Gardens,Laptop,Password,Medium,Devon Price,31,240,No,5
+T-1738,2026-10-26,Monday,15,Doral Freight Partners,Doral,Desktop,Password,Medium,Ana Perez,24,240,No,5
+T-1739,2026-10-26,Monday,17,Palmar Dental Group,Hialeah,Desktop,Password,Low,Devon Price,68,480,No,4
+T-1740,2026-10-27,Tuesday,8,Palmar Dental Group,Hialeah,Laptop,Password,Low,Ana Perez,58,480,No,5
+T-1741,2026-10-27,Tuesday,9,Sunset Tax Office,Kendall,Printer,Printer,Medium,Devon Price,89,240,No,3
+T-1742,2026-10-27,Tuesday,9,Costa Verde Imports,Doral,Desktop,Password,Low,Marcus Hill,262,480,No,5
+T-1743,2026-10-27,Tuesday,9,Palmar Dental Group,Hialeah,Printer,Printer,Medium,Ana Perez,16,240,No,3
+T-1744,2026-10-27,Tuesday,9,Doral Freight Partners,Doral,Laptop,Email,Low,Marcus Hill,250,480,No,3
+T-1745,2026-10-27,Tuesday,10,Costa Verde Imports,Doral,Laptop,Password,Medium,Marcus Hill,120,240,No,3
+T-1746,2026-10-27,Tuesday,10,Sunset Tax Office,Kendall,Printer,Printer,High,Marcus Hill,27,60,No,
+T-1747,2026-10-27,Tuesday,11,Sunset Tax Office,Kendall,Access point,Network,High,Devon Price,12,60,No,
+T-1748,2026-10-27,Tuesday,11,Costa Verde Imports,Doral,Phone,Email,Low,Yolanda Cruz,79,480,No,
+T-1749,2026-10-27,Tuesday,13,Palmar Dental Group,Hialeah,Laptop,Password,Low,Yolanda Cruz,43,480,No,4
+T-1750,2026-10-27,Tuesday,13,Kendall Learning Center,Kendall,Laptop,Hardware,Low,Yolanda Cruz,146,480,No,5
+T-1751,2026-10-27,Tuesday,14,Redland Plant Nursery,Homestead,Desktop,Software,Medium,Yolanda Cruz,55,240,No,3
+T-1752,2026-10-27,Tuesday,14,Palmar Dental Group,Hialeah,Printer,Printer,High,Marcus Hill,15,60,No,5
+T-1753,2026-10-27,Tuesday,15,Palmar Dental Group,Hialeah,Switch,Network,High,Ana Perez,106,60,Yes,2
+T-1754,2026-10-27,Tuesday,15,Hialeah Family Clinic,Hialeah,Printer,Printer,High,Ana Perez,96,60,Yes,1
+T-1755,2026-10-27,Tuesday,15,Sunset Tax Office,Kendall,Laptop,Email,Medium,Yolanda Cruz,18,240,No,4
+T-1756,2026-10-27,Tuesday,15,Sunset Tax Office,Kendall,Laptop,Email,Medium,Devon Price,51,240,No,5
+T-1757,2026-10-27,Tuesday,16,Palmar Dental Group,Hialeah,Access point,Network,Medium,Yolanda Cruz,92,240,No,
+T-1758,2026-10-27,Tuesday,17,Palmar Dental Group,Hialeah,Desktop,Software,Medium,Marcus Hill,125,240,No,5
+T-1759,2026-10-28,Wednesday,8,Hialeah Family Clinic,Hialeah,Access point,Network,High,Ana Perez,17,60,No,5
+T-1760,2026-10-28,Wednesday,9,Costa Verde Imports,Doral,Desktop,Password,Low,Marcus Hill,290,480,No,4
+T-1761,2026-10-28,Wednesday,9,Costa Verde Imports,Doral,Laptop,Password,High,Marcus Hill,15,60,No,5
+T-1762,2026-10-28,Wednesday,9,Sunset Tax Office,Kendall,Desktop,Software,Medium,Marcus Hill,,240,No,3
+T-1763,2026-10-28,Wednesday,9,Palmar Dental Group,Hialeah,Printer,Printer,Low,Devon Price,105,480,No,
+T-1764,2026-10-28,Wednesday,10,Hialeah Family Clinic,Hialeah,Desktop,Software,Medium,Yolanda Cruz,61,240,No,5
+T-1765,2026-10-28,Wednesday,10,Kendall Learning Center,Kendall,Laptop,Software,Medium,Yolanda Cruz,126,240,No,3
+T-1766,2026-10-28,Wednesday,11,Palmar Dental Group,Hialeah,Laptop,Hardware,Medium,Yolanda Cruz,195,240,No,4
+T-1767,2026-10-28,Wednesday,11,Palmar Dental Group,Hialeah,Access point,Network,Medium,Marcus Hill,177,240,No,
+T-1768,2026-10-28,Wednesday,11,Doral Freight Partners,Doral,Printer,Printer,High,Marcus Hill,15,60,No,
+T-1769,2026-10-28,Wednesday,11,Redland Plant Nursery,Homestead,Printer,Printer,Low,Ana Perez,94,480,No,5
+T-1770,2026-10-28,Wednesday,13,Palmar Dental Group,Hialeah,Laptop,Email,Low,Devon Price,169,480,No,
+T-1771,2026-10-28,Wednesday,14,Sunset Tax Office,Kendall,Desktop,Software,Low,Yolanda Cruz,220,480,No,4
+T-1772,2026-10-28,Wednesday,14,Doral Freight Partners,Doral,Desktop,Hardware,Medium,Marcus Hill,176,240,No,3
+T-1773,2026-10-28,Wednesday,15,Hialeah Family Clinic,Hialeah,Printer,Printer,Low,Ana Perez,946,480,Yes,
+T-1774,2026-10-28,Wednesday,15,Doral Freight Partners,Doral,Laptop,Software,Medium,Yolanda Cruz,455,240,Yes,2
+T-1775,2026-10-28,Wednesday,15,Costa Verde Imports,Doral,Printer,Printer,Medium,Devon Price,51,240,No,
+T-1776,2026-10-28,Wednesday,15,Redland Plant Nursery,Homestead,Printer,Printer,Medium,Marcus Hill,153,240,No,
+T-1777,2026-10-28,Wednesday,16,Palmar Dental Group,Hialeah,Desktop,Software,Low,Yolanda Cruz,180,480,No,5
+T-1778,2026-10-28,Wednesday,17,Gardens Auto Supply,Miami Gardens,Desktop,Password,Low,Yolanda Cruz,108,480,No,4
+T-1779,2026-10-29,Thursday,8,Sunset Tax Office,Kendall,Desktop,Password,Medium,Ana Perez,195,240,No,
+T-1780,2026-10-29,Thursday,9,Doral Freight Partners,Doral,Laptop,Password,Low,Devon Price,127,480,No,4
+T-1781,2026-10-29,Thursday,9,Kendall Learning Center,Kendall,Printer,Printer,High,Yolanda Cruz,7,60,No,4
+T-1782,2026-10-29,Thursday,10,Palmar Dental Group,Hialeah,Printer,Printer,Low,Devon Price,112,480,No,4
+T-1783,2026-10-29,Thursday,11,Doral Freight Partners,Doral,Router,Network,High,Yolanda Cruz,108,60,Yes,
+T-1784,2026-10-29,Thursday,12,Palmar Dental Group,Hialeah,Laptop,Email,High,Devon Price,8,60,No,
+T-1785,2026-10-29,Thursday,13,Kendall Learning Center,Kendall,Laptop,Software,Medium,Yolanda Cruz,137,240,No,3
+T-1786,2026-10-29,Thursday,13,Hialeah Family Clinic,Hialeah,Desktop,Password,Low,Yolanda Cruz,57,480,No,4
+T-1787,2026-10-29,Thursday,14,Gardens Auto Supply,Miami Gardens,Access point,Network,Medium,Devon Price,104,240,No,4
+T-1788,2026-10-29,Thursday,15,Hialeah Family Clinic,Hialeah,Laptop,Software,Low,Ana Perez,751,480,Yes,2
+T-1789,2026-10-29,Thursday,16,Palmar Dental Group,Hialeah,Router,Network,High,Ana Perez,30,60,No,
+T-1790,2026-10-29,Thursday,16,Costa Verde Imports,Doral,Phone,Email,Low,Devon Price,105,480,No,4
+T-1791,2026-10-30,Friday,10,Kendall Learning Center,Kendall,Printer,Printer,Low,Marcus Hill,242,480,No,5
+T-1792,2026-10-30,Friday,10,Redland Plant Nursery,Homestead,Laptop,Password,Low,Ana Perez,97,480,No,4
+T-1793,2026-10-30,Friday,13,Redland Plant Nursery,Homestead,Laptop,Software,Medium,Yolanda Cruz,49,240,No,5
+T-1794,2026-10-30,Friday,14,Gardens Auto Supply,Miami Gardens,Printer,Printer,Medium,Yolanda Cruz,140,240,No,4
+T-1795,2026-10-30,Friday,15,Gardens Auto Supply,Miami Gardens,Printer,Printer,Medium,Devon Price,198,240,No,4
+T-1796,2026-10-30,Friday,16,Kendall Learning Center,Kendall,Desktop,Password,Medium,Devon Price,178,240,No,3
+T-1797,2026-10-30,Friday,17,Redland Plant Nursery,Homestead,Desktop,Password,Medium,Yolanda Cruz,106,240,No,
+T-1798,2026-10-30,Friday,17,Redland Plant Nursery,Homestead,Printer,Printer,Medium,Devon Price,68,240,No,3
+T-1799,2026-10-30,Friday,17,Palmar Dental Group,Hialeah,Laptop,Email,Medium,Yolanda Cruz,102,240,No,4
+T-1800,2026-11-02,Monday,8,Doral Freight Partners,Doral,Laptop,Email,Low,Yolanda Cruz,328,480,No,3
+T-1801,2026-11-02,Monday,8,Gardens Auto Supply,Miami Gardens,Desktop,Password,Low,Yolanda Cruz,66,480,No,5
+T-1802,2026-11-02,Monday,8,Redland Plant Nursery,Homestead,Printer,Printer,High,Marcus Hill,47,60,No,3
+T-1803,2026-11-02,Monday,8,Gardens Auto Supply,Miami Gardens,Printer,Printer,Low,Ana Perez,371,480,No,3
+T-1804,2026-11-02,Monday,9,Doral Freight Partners,Doral,Phone,Email,Low,Devon Price,144,480,No,3
+T-1805,2026-11-02,Monday,9,Redland Plant Nursery,Homestead,Printer,Printer,Low,Marcus Hill,201,480,No,
+T-1806,2026-11-02,Monday,10,Doral Freight Partners,Doral,Laptop,Software,Low,Yolanda Cruz,,480,No,5
+T-1807,2026-11-02,Monday,10,Hialeah Family Clinic,Hialeah,Laptop,Hardware,Medium,Ana Perez,13,240,No,3
+T-1808,2026-11-02,Monday,10,Doral Freight Partners,Doral,Printer,Printer,Low,Ana Perez,371,480,No,5
+T-1809,2026-11-02,Monday,10,Palmar Dental Group,Hialeah,Laptop,Email,Low,Devon Price,70,480,No,4
+T-1810,2026-11-02,Monday,11,Sunset Tax Office,Kendall,Laptop,Email,Low,Ana Perez,552,480,Yes,2
+T-1811,2026-11-02,Monday,11,Sunset Tax Office,Kendall,Desktop,Software,Medium,Yolanda Cruz,122,240,No,5
+T-1812,2026-11-02,Monday,11,Palmar Dental Group,Hialeah,Phone,Email,Medium,Devon Price,43,240,No,4
+T-1813,2026-11-02,Monday,11,Doral Freight Partners,Doral,Router,Network,Low,Marcus Hill,930,480,Yes,
+T-1814,2026-11-02,Monday,12,Doral Freight Partners,Doral,Printer,Printer,Low,Yolanda Cruz,117,480,No,3
+T-1815,2026-11-02,Monday,12,Kendall Learning Center,Kendall,Desktop,Software,Medium,Marcus Hill,382,240,Yes,2
+T-1816,2026-11-02,Monday,13,Sunset Tax Office,Kendall,Laptop,Email,Medium,Yolanda Cruz,35,240,No,
+T-1817,2026-11-02,Monday,14,Gardens Auto Supply,Miami Gardens,Laptop,Password,Medium,Ana Perez,113,240,No,5
+T-1818,2026-11-02,Monday,14,Gardens Auto Supply,Miami Gardens,Laptop,Password,Low,Devon Price,301,480,No,4
+T-1819,2026-11-02,Monday,14,Palmar Dental Group,Hialeah,Access point,Network,Low,Marcus Hill,681,480,Yes,3
+T-1820,2026-11-02,Monday,14,Doral Freight Partners,Doral,Desktop,Password,Medium,Yolanda Cruz,86,240,No,
+T-1821,2026-11-02,Monday,15,Sunset Tax Office,Kendall,Switch,Network,Low,Ana Perez,783,480,Yes,
+T-1822,2026-11-02,Monday,15,Sunset Tax Office,Kendall,Printer,Printer,Low,Yolanda Cruz,152,480,No,5
+T-1823,2026-11-02,Monday,16,Costa Verde Imports,Doral,Printer,Printer,Medium,Marcus Hill,46,240,No,
+T-1824,2026-11-02,Monday,16,Palmar Dental Group,Hialeah,Desktop,Hardware,High,Ana Perez,77,60,Yes,3
+T-1825,2026-11-02,Monday,16,Costa Verde Imports,Doral,Printer,Printer,Low,Devon Price,400,480,No,
+T-1826,2026-11-02,Monday,17,Redland Plant Nursery,Homestead,Desktop,Password,Medium,Yolanda Cruz,158,240,No,
+T-1827,2026-11-02,Monday,17,Kendall Learning Center,Kendall,Phone,Email,Medium,Devon Price,201,240,No,5
+T-1828,2026-11-02,Monday,17,Palmar Dental Group,Hialeah,Printer,Printer,Low,Yolanda Cruz,233,480,No,5
+T-1829,2026-11-03,Tuesday,8,Redland Plant Nursery,Homestead,Access point,Network,High,Yolanda Cruz,88,60,Yes,2
+T-1830,2026-11-03,Tuesday,8,Doral Freight Partners,Doral,Laptop,Password,Medium,Ana Perez,86,240,No,5
+T-1831,2026-11-03,Tuesday,8,Hialeah Family Clinic,Hialeah,Access point,Network,High,Marcus Hill,50,60,No,
+T-1832,2026-11-03,Tuesday,8,Palmar Dental Group,Hialeah,Desktop,Hardware,Medium,Devon Price,173,240,No,4
+T-1833,2026-11-03,Tuesday,8,Palmar Dental Group,Hialeah,Desktop,Software,Medium,Ana Perez,177,240,No,3
+T-1834,2026-11-03,Tuesday,9,Kendall Learning Center,Kendall,Desktop,Password,Low,Ana Perez,354,480,No,
+T-1835,2026-11-03,Tuesday,9,Costa Verde Imports,Doral,Access point,Network,High,Ana Perez,8,60,No,4
+T-1836,2026-11-03,Tuesday,9,Sunset Tax Office,Kendall,Desktop,Password,Low,Yolanda Cruz,405,480,No,3
+T-1837,2026-11-03,Tuesday,10,Redland Plant Nursery,Homestead,Printer,Printer,Medium,Yolanda Cruz,215,240,No,4
+T-1838,2026-11-03,Tuesday,10,Sunset Tax Office,Kendall,Laptop,Hardware,Low,Marcus Hill,282,480,No,5
+T-1839,2026-11-03,Tuesday,11,Doral Freight Partners,Doral,Desktop,Hardware,Medium,Marcus Hill,152,240,No,3
+T-1840,2026-11-03,Tuesday,11,Doral Freight Partners,Doral,Printer,Printer,Low,Devon Price,174,480,No,
+T-1841,2026-11-03,Tuesday,12,Costa Verde Imports,Doral,Laptop,Software,Low,Devon Price,296,480,No,5
+T-1842,2026-11-03,Tuesday,12,Doral Freight Partners,Doral,Laptop,Software,Low,Ana Perez,275,480,No,4
+T-1843,2026-11-03,Tuesday,12,Palmar Dental Group,Hialeah,Laptop,Email,Low,Marcus Hill,109,480,No,5
+T-1844,2026-11-03,Tuesday,13,Palmar Dental Group,Hialeah,Router,Network,Medium,Devon Price,347,240,Yes,
+T-1845,2026-11-03,Tuesday,13,Kendall Learning Center,Kendall,Printer,Printer,Low,Yolanda Cruz,84,480,No,4
+T-1846,2026-11-03,Tuesday,14,Hialeah Family Clinic,Hialeah,Laptop,Email,Medium,Devon Price,112,240,No,
+T-1847,2026-11-03,Tuesday,14,Hialeah Family Clinic,Hialeah,Phone,Email,Medium,Marcus Hill,28,240,No,5
+T-1848,2026-11-03,Tuesday,15,Doral Freight Partners,Doral,Desktop,Software,Low,Marcus Hill,197,480,No,4
+T-1849,2026-11-03,Tuesday,15,Redland Plant Nursery,Homestead,Printer,Printer,Medium,Devon Price,110,240,No,5
+T-1850,2026-11-03,Tuesday,15,Costa Verde Imports,Doral,Printer,Printer,Low,Ana Perez,149,480,No,
+T-1851,2026-11-03,Tuesday,16,Gardens Auto Supply,Miami Gardens,Laptop,Password,Medium,Marcus Hill,190,240,No,5
+T-1852,2026-11-03,Tuesday,17,Costa Verde Imports,Doral,Router,Network,High,Yolanda Cruz,108,60,Yes,
+T-1853,2026-11-03,Tuesday,17,Costa Verde Imports,Doral,Laptop,Email,Medium,Ana Perez,151,240,No,4
+T-1854,2026-11-04,Wednesday,9,Hialeah Family Clinic,Hialeah,Printer,Printer,Medium,Yolanda Cruz,76,240,No,3
+T-1855,2026-11-04,Wednesday,10,Sunset Tax Office,Kendall,Router,Network,Medium,Devon Price,118,240,No,5
+T-1856,2026-11-04,Wednesday,10,Redland Plant Nursery,Homestead,Desktop,Software,Low,Marcus Hill,194,480,No,4
+T-1857,2026-11-04,Wednesday,11,Kendall Learning Center,Kendall,Printer,Printer,Medium,Marcus Hill,11,240,No,
+T-1858,2026-11-04,Wednesday,11,Redland Plant Nursery,Homestead,Desktop,Hardware,Low,Ana Perez,128,480,No,5
+T-1859,2026-11-04,Wednesday,11,Redland Plant Nursery,Homestead,Router,Network,Medium,Devon Price,413,240,Yes,
+T-1860,2026-11-04,Wednesday,11,Gardens Auto Supply,Miami Gardens,Printer,Printer,Medium,Yolanda Cruz,54,240,No,
+T-1861,2026-11-04,Wednesday,12,Doral Freight Partners,Doral,Desktop,Password,Medium,Devon Price,111,240,No,4
+T-1862,2026-11-04,Wednesday,12,Kendall Learning Center,Kendall,Printer,Printer,Low,Devon Price,71,480,No,5
+T-1863,2026-11-04,Wednesday,13,Gardens Auto Supply,Miami Gardens,Desktop,Hardware,Low,Ana Perez,358,480,No,
+T-1864,2026-11-04,Wednesday,13,Hialeah Family Clinic,Hialeah,Desktop,Hardware,Medium,Marcus Hill,311,240,Yes,3
+T-1865,2026-11-04,Wednesday,14,Costa Verde Imports,Doral,Laptop,Software,Medium,Yolanda Cruz,168,240,No,4
+T-1866,2026-11-04,Wednesday,14,Kendall Learning Center,Kendall,Laptop,Password,Medium,Devon Price,136,240,No,5
+T-1867,2026-11-04,Wednesday,14,Hialeah Family Clinic,Hialeah,Access point,Network,Medium,Yolanda Cruz,32,240,No,
+T-1868,2026-11-04,Wednesday,15,Doral Freight Partners,Doral,Desktop,Software,Low,Devon Price,88,480,No,5
+T-1869,2026-11-04,Wednesday,15,Costa Verde Imports,Doral,Printer,Printer,Medium,Ana Perez,86,240,No,4
+T-1870,2026-11-04,Wednesday,15,Doral Freight Partners,Doral,Laptop,Password,Medium,Ana Perez,62,240,No,
+T-1871,2026-11-04,Wednesday,15,Costa Verde Imports,Doral,Printer,Printer,Medium,Ana Perez,63,240,No,5
+T-1872,2026-11-04,Wednesday,15,Kendall Learning Center,Kendall,Printer,Printer,Low,Ana Perez,518,480,Yes,1
+T-1873,2026-11-04,Wednesday,15,Hialeah Family Clinic,Hialeah,Desktop,Password,Medium,Ana Perez,84,240,No,
+T-1874,2026-11-04,Wednesday,16,Gardens Auto Supply,Miami Gardens,Switch,Network,High,Marcus Hill,68,60,Yes,1
+T-1875,2026-11-04,Wednesday,16,Gardens Auto Supply,Miami Gardens,Printer,Printer,Low,Ana Perez,118,480,No,
+T-1876,2026-11-04,Wednesday,16,Hialeah Family Clinic,Hialeah,Access point,Network,Medium,Devon Price,367,240,Yes,3
+T-1877,2026-11-04,Wednesday,17,Gardens Auto Supply,Miami Gardens,Router,Network,Low,Ana Perez,316,480,No,5
+T-1878,2026-11-05,Thursday,8,Doral Freight Partners,Doral,Laptop,Email,High,Devon Price,44,60,No,3
+T-1879,2026-11-05,Thursday,8,Palmar Dental Group,Hialeah,Access point,Network,High,Marcus Hill,50,60,No,5
+T-1880,2026-11-05,Thursday,9,Sunset Tax Office,Kendall,Phone,Email,Medium,Yolanda Cruz,163,240,No,4
+T-1881,2026-11-05,Thursday,9,Palmar Dental Group,Hialeah,Access point,Network,High,Devon Price,108,60,Yes,1
+T-1882,2026-11-05,Thursday,10,Sunset Tax Office,Kendall,Printer,Printer,Medium,Marcus Hill,164,240,No,5
+T-1883,2026-11-05,Thursday,10,Kendall Learning Center,Kendall,Access point,Network,Low,Marcus Hill,159,480,No,4
+T-1884,2026-11-05,Thursday,10,Palmar Dental Group,Hialeah,Access point,Network,High,Marcus Hill,118,60,Yes,1
+T-1885,2026-11-05,Thursday,11,Costa Verde Imports,Doral,Laptop,Password,Medium,Ana Perez,118,240,No,5
+T-1886,2026-11-05,Thursday,12,Kendall Learning Center,Kendall,Printer,Printer,High,Marcus Hill,46,60,No,
+T-1887,2026-11-05,Thursday,13,Redland Plant Nursery,Homestead,Router,Network,Medium,Devon Price,451,240,Yes,3
+T-1888,2026-11-05,Thursday,13,Redland Plant Nursery,Homestead,Desktop,Hardware,High,Devon Price,40,60,No,
+T-1889,2026-11-05,Thursday,16,Kendall Learning Center,Kendall,Laptop,Password,Medium,Devon Price,116,240,No,5
+T-1890,2026-11-05,Thursday,16,Gardens Auto Supply,Miami Gardens,Laptop,Password,Low,Yolanda Cruz,155,480,No,3
+T-1891,2026-11-06,Friday,9,Palmar Dental Group,Hialeah,Access point,Network,High,Ana Perez,19,60,No,4
+T-1892,2026-11-06,Friday,9,Palmar Dental Group,Hialeah,Laptop,Password,Low,Yolanda Cruz,667,480,Yes,2
+T-1893,2026-11-06,Friday,10,Gardens Auto Supply,Miami Gardens,Printer,Printer,Low,Yolanda Cruz,164,480,No,
+T-1894,2026-11-06,Friday,11,Gardens Auto Supply,Miami Gardens,Printer,Printer,High,Ana Perez,37,60,No,4
+T-1895,2026-11-06,Friday,11,Redland Plant Nursery,Homestead,Laptop,Password,Low,Devon Price,160,480,No,
+T-1896,2026-11-06,Friday,12,Palmar Dental Group,Hialeah,Desktop,Hardware,Low,Devon Price,316,480,No,5
+T-1897,2026-11-06,Friday,12,Palmar Dental Group,Hialeah,Laptop,Email,Medium,Ana Perez,59,240,No,
+T-1898,2026-11-06,Friday,12,Kendall Learning Center,Kendall,Desktop,Password,High,Devon Price,13,60,No,4
+T-1899,2026-11-06,Friday,13,Costa Verde Imports,Doral,Laptop,Password,High,Devon Price,53,60,No,5
+T-1900,2026-11-06,Friday,13,Doral Freight Partners,Doral,Laptop,Software,Low,Yolanda Cruz,202,480,No,3
+T-1901,2026-11-06,Friday,14,Kendall Learning Center,Kendall,Printer,Printer,Low,Devon Price,134,480,No,
+T-1902,2026-11-06,Friday,14,Sunset Tax Office,Kendall,Desktop,Password,Low,Ana Perez,324,480,No,5
+T-1903,2026-11-06,Friday,14,Doral Freight Partners,Doral,Laptop,Password,Low,Devon Price,196,480,No,
+T-1904,2026-11-06,Friday,15,Palmar Dental Group,Hialeah,Laptop,Password,Medium,Ana Perez,295,240,Yes,3
+T-1905,2026-11-06,Friday,16,Doral Freight Partners,Doral,Laptop,Email,High,Devon Price,6,60,No,4
+T-1906,2026-11-06,Friday,16,Sunset Tax Office,Kendall,Desktop,Password,Medium,Yolanda Cruz,154,240,No,5
+T-1907,2026-11-06,Friday,17,Doral Freight Partners,Doral,Laptop,Software,High,Yolanda Cruz,11,60,No,5
+T-1908,2026-11-06,Friday,17,Palmar Dental Group,Hialeah,Printer,Printer,Low,Devon Price,5730,480,Yes,
+T-1909,2026-11-09,Monday,8,Palmar Dental Group,Hialeah,Desktop,Password,Medium,Ana Perez,40,240,No,
+T-1910,2026-11-09,Monday,8,Palmar Dental Group,Hialeah,Desktop,Hardware,Medium,Ana Perez,91,240,No,
+T-1911,2026-11-09,Monday,8,Sunset Tax Office,Kendall,Laptop,Hardware,Low,Ana Perez,66,480,No,4
+T-1912,2026-11-09,Monday,9,Redland Plant Nursery,Homestead,Desktop,Software,Low,Marcus Hill,,480,No,4
+T-1913,2026-11-09,Monday,9,Kendall Learning Center,Kendall,Laptop,Software,Medium,Devon Price,103,240,No,
+T-1914,2026-11-09,Monday,9,Doral Freight Partners,Doral,Printer,Printer,Medium,Ana Perez,48,240,No,4
+T-1915,2026-11-09,Monday,9,Sunset Tax Office,Kendall,Desktop,Password,Medium,Devon Price,216,240,No,4
+T-1916,2026-11-09,Monday,9,Redland Plant Nursery,Homestead,Laptop,Password,Low,Devon Price,170,480,No,
+T-1917,2026-11-09,Monday,9,Costa Verde Imports,Doral,Desktop,Software,Low,Ana Perez,309,480,No,4
+T-1918,2026-11-09,Monday,10,Hialeah Family Clinic,Hialeah,Desktop,Software,Medium,Marcus Hill,165,240,No,5
+T-1919,2026-11-09,Monday,11,Sunset Tax Office,Kendall,Printer,Printer,Medium,Ana Perez,17,240,No,5
+T-1920,2026-11-09,Monday,11,Hialeah Family Clinic,Hialeah,Switch,Network,Medium,Yolanda Cruz,300,240,Yes,
+T-1921,2026-11-09,Monday,11,Palmar Dental Group,Hialeah,Printer,Printer,Low,Ana Perez,150,480,No,4
+T-1922,2026-11-09,Monday,12,Palmar Dental Group,Hialeah,Printer,Printer,Low,Ana Perez,124,480,No,4
+T-1923,2026-11-09,Monday,12,Palmar Dental Group,Hialeah,Laptop,Password,Medium,Marcus Hill,160,240,No,5
+T-1924,2026-11-09,Monday,13,Palmar Dental Group,Hialeah,Access point,Network,Medium,Ana Perez,209,240,No,5
+T-1925,2026-11-09,Monday,13,Costa Verde Imports,Doral,Laptop,Password,Medium,Yolanda Cruz,109,240,No,
+T-1926,2026-11-09,Monday,13,Kendall Learning Center,Kendall,Desktop,Hardware,Medium,Marcus Hill,85,240,No,
+T-1927,2026-11-09,Monday,13,Gardens Auto Supply,Miami Gardens,Laptop,Password,Low,Yolanda Cruz,124,480,No,5
+T-1928,2026-11-09,Monday,13,Kendall Learning Center,Kendall,Desktop,Password,Low,Marcus Hill,65,480,No,4
+T-1929,2026-11-09,Monday,14,Redland Plant Nursery,Homestead,Printer,Printer,Medium,Marcus Hill,100,240,No,5
+T-1930,2026-11-09,Monday,14,Palmar Dental Group,Hialeah,Desktop,Hardware,Low,Devon Price,262,480,No,4
+T-1931,2026-11-09,Monday,15,Palmar Dental Group,Hialeah,Switch,Network,Medium,Devon Price,137,240,No,5
+T-1932,2026-11-09,Monday,16,Gardens Auto Supply,Miami Gardens,Laptop,Email,Low,Devon Price,920,480,Yes,1
+T-1933,2026-11-09,Monday,16,Gardens Auto Supply,Miami Gardens,Laptop,Hardware,Medium,Yolanda Cruz,97,240,No,5
+T-1934,2026-11-09,Monday,16,Doral Freight Partners,Doral,Phone,Email,High,Ana Perez,16,60,No,3
+T-1935,2026-11-09,Monday,17,Hialeah Family Clinic,Hialeah,Switch,Network,Medium,Marcus Hill,95,240,No,3
+T-1936,2026-11-10,Tuesday,8,Doral Freight Partners,Doral,Laptop,Password,Medium,Yolanda Cruz,56,240,No,4
+T-1937,2026-11-10,Tuesday,8,Sunset Tax Office,Kendall,Printer,Printer,Low,Marcus Hill,81,480,No,
+T-1938,2026-11-10,Tuesday,8,Hialeah Family Clinic,Hialeah,Desktop,Password,Low,Yolanda Cruz,293,480,No,4
+T-1939,2026-11-10,Tuesday,9,Palmar Dental Group,Hialeah,Laptop,Hardware,High,Marcus Hill,105,60,Yes,2
+T-1940,2026-11-10,Tuesday,9,Redland Plant Nursery,Homestead,Access point,Network,Medium,Yolanda Cruz,252,240,Yes,2
+T-1941,2026-11-10,Tuesday,10,Hialeah Family Clinic,Hialeah,Switch,Network,High,Yolanda Cruz,28,60,No,
+T-1942,2026-11-10,Tuesday,10,Kendall Learning Center,Kendall,Switch,Network,Low,Ana Perez,516,480,Yes,
+T-1943,2026-11-10,Tuesday,10,Gardens Auto Supply,Miami Gardens,Laptop,Hardware,Low,Devon Price,157,480,No,3
+T-1944,2026-11-10,Tuesday,10,Hialeah Family Clinic,Hialeah,Printer,Printer,Medium,Devon Price,68,240,No,
+T-1945,2026-11-10,Tuesday,10,Doral Freight Partners,Doral,Switch,Network,Medium,Ana Perez,39,240,No,
+T-1946,2026-11-10,Tuesday,11,Costa Verde Imports,Doral,Printer,Printer,Medium,Marcus Hill,93,240,No,5
+T-1947,2026-11-10,Tuesday,11,Palmar Dental Group,Hialeah,Switch,Network,High,Devon Price,33,60,No,5
+T-1948,2026-11-10,Tuesday,11,Kendall Learning Center,Kendall,Desktop,Software,Low,Devon Price,,480,No,
+T-1949,2026-11-10,Tuesday,11,Doral Freight Partners,Doral,Laptop,Password,Low,Devon Price,581,480,Yes,
+T-1950,2026-11-10,Tuesday,11,Redland Plant Nursery,Homestead,Laptop,Software,Low,Marcus Hill,119,480,No,3
+T-1951,2026-11-10,Tuesday,11,Hialeah Family Clinic,Hialeah,Desktop,Software,Low,Ana Perez,388,480,No,
+T-1952,2026-11-10,Tuesday,11,Sunset Tax Office,Kendall,Desktop,Password,Low,Marcus Hill,174,480,No,3
+T-1953,2026-11-10,Tuesday,13,Costa Verde Imports,Doral,Phone,Email,Medium,Marcus Hill,386,240,Yes,
+T-1954,2026-11-10,Tuesday,13,Hialeah Family Clinic,Hialeah,Printer,Printer,Low,Ana Perez,193,480,No,
+T-1955,2026-11-10,Tuesday,14,Hialeah Family Clinic,Hialeah,Desktop,Hardware,Medium,Devon Price,133,240,No,3
+T-1956,2026-11-10,Tuesday,15,Hialeah Family Clinic,Hialeah,Printer,Printer,Medium,Devon Price,82,240,No,5
+T-1957,2026-11-10,Tuesday,15,Doral Freight Partners,Doral,Desktop,Password,Medium,Ana Perez,86,240,No,4
+T-1958,2026-11-10,Tuesday,16,Kendall Learning Center,Kendall,Phone,Email,Low,Marcus Hill,244,480,No,4
+T-1959,2026-11-11,Wednesday,8,Hialeah Family Clinic,Hialeah,Laptop,Password,Low,Yolanda Cruz,146,480,No,5
+T-1960,2026-11-11,Wednesday,8,Hialeah Family Clinic,Hialeah,Printer,Printer,High,Marcus Hill,12,60,No,
+T-1961,2026-11-11,Wednesday,8,Hialeah Family Clinic,Hialeah,Laptop,Hardware,Medium,Marcus Hill,449,240,Yes,1
+T-1962,2026-11-11,Wednesday,8,Hialeah Family Clinic,Hialeah,Laptop,Software,Low,Ana Perez,943,480,Yes,3
+T-1963,2026-11-11,Wednesday,9,Redland Plant Nursery,Homestead,Desktop,Password,Low,Ana Perez,48,480,No,4
+T-1964,2026-11-11,Wednesday,9,Gardens Auto Supply,Miami Gardens,Desktop,Hardware,Medium,Marcus Hill,108,240,No,
+T-1965,2026-11-11,Wednesday,9,Palmar Dental Group,Hialeah,Laptop,Password,Medium,Marcus Hill,116,240,No,
+T-1966,2026-11-11,Wednesday,9,Doral Freight Partners,Doral,Desktop,Hardware,High,Ana Perez,13,60,No,4
+T-1967,2026-11-11,Wednesday,10,Kendall Learning Center,Kendall,Laptop,Email,Low,Marcus Hill,201,480,No,5
+T-1968,2026-11-11,Wednesday,10,Hialeah Family Clinic,Hialeah,Laptop,Software,Medium,Marcus Hill,164,240,No,3
+T-1969,2026-11-11,Wednesday,10,Sunset Tax Office,Kendall,Desktop,Password,Low,Devon Price,62,480,No,5
+T-1970,2026-11-11,Wednesday,10,Sunset Tax Office,Kendall,Laptop,Software,Medium,Marcus Hill,119,240,No,3
+T-1971,2026-11-11,Wednesday,10,Palmar Dental Group,Hialeah,Phone,Email,Low,Devon Price,397,480,No,3
+T-1972,2026-11-11,Wednesday,10,Redland Plant Nursery,Homestead,Access point,Network,Low,Devon Price,918,480,Yes,1
+T-1973,2026-11-11,Wednesday,10,Doral Freight Partners,Doral,Laptop,Software,Low,Ana Perez,308,480,No,5
+T-1974,2026-11-11,Wednesday,10,Costa Verde Imports,Doral,Phone,Email,High,Devon Price,47,60,No,3
+T-1975,2026-11-11,Wednesday,13,Palmar Dental Group,Hialeah,Switch,Network,High,Devon Price,22,60,No,3
+T-1976,2026-11-11,Wednesday,14,Hialeah Family Clinic,Hialeah,Access point,Network,High,Devon Price,37,60,No,
+T-1977,2026-11-11,Wednesday,14,Doral Freight Partners,Doral,Desktop,Software,Medium,Devon Price,81,240,No,5
+T-1978,2026-11-11,Wednesday,15,Hialeah Family Clinic,Hialeah,Switch,Network,Low,Ana Perez,163,480,No,5
+T-1979,2026-11-11,Wednesday,15,Redland Plant Nursery,Homestead,Printer,Printer,High,Yolanda Cruz,22,60,No,4
+T-1980,2026-11-11,Wednesday,15,Kendall Learning Center,Kendall,Laptop,Email,Medium,Yolanda Cruz,160,240,No,4
+T-1981,2026-11-11,Wednesday,15,Doral Freight Partners,Doral,Access point,Network,Low,Yolanda Cruz,819,480,Yes,2
+T-1982,2026-11-11,Wednesday,16,Costa Verde Imports,Doral,Printer,Printer,High,Devon Price,16,60,No,5
+T-1983,2026-11-11,Wednesday,17,Costa Verde Imports,Doral,Phone,Email,High,Ana Perez,17,60,No,
+T-1984,2026-11-11,Wednesday,17,Costa Verde Imports,Doral,Phone,Email,Low,Marcus Hill,420,480,No,
+T-1985,2026-11-11,Wednesday,17,Palmar Dental Group,Hialeah,Switch,Network,Low,Devon Price,900,480,Yes,1
+T-1986,2026-11-12,Thursday,8,Doral Freight Partners,Doral,Laptop,Password,Medium,Yolanda Cruz,28,240,No,5
+T-1987,2026-11-12,Thursday,9,Palmar Dental Group,Hialeah,Router,Network,High,Marcus Hill,29,60,No,5
+T-1988,2026-11-12,Thursday,9,Costa Verde Imports,Doral,Desktop,Password,Low,Marcus Hill,373,480,No,
+T-1989,2026-11-12,Thursday,10,Kendall Learning Center,Kendall,Printer,Printer,Medium,Ana Perez,154,240,No,5
+T-1990,2026-11-12,Thursday,10,Sunset Tax Office,Kendall,Laptop,Password,Low,Devon Price,194,480,No,4
+T-1991,2026-11-12,Thursday,10,Hialeah Family Clinic,Hialeah,Desktop,Hardware,Medium,Marcus Hill,150,240,No,4
+T-1992,2026-11-12,Thursday,11,Sunset Tax Office,Kendall,Laptop,Hardware,Medium,Marcus Hill,169,240,No,5
+T-1993,2026-11-12,Thursday,11,Palmar Dental Group,Hialeah,Laptop,Software,High,Marcus Hill,87,60,Yes,1
+T-1994,2026-11-12,Thursday,12,Doral Freight Partners,Doral,Laptop,Password,Medium,Marcus Hill,188,240,No,5
+T-1995,2026-11-12,Thursday,12,Sunset Tax Office,Kendall,Phone,Email,Low,Devon Price,269,480,No,4
+T-1996,2026-11-12,Thursday,12,Palmar Dental Group,Hialeah,Phone,Email,Medium,Marcus Hill,36,240,No,5
+T-1997,2026-11-12,Thursday,13,Gardens Auto Supply,Miami Gardens,Desktop,Password,Medium,Ana Perez,116,240,No,4
+T-1998,2026-11-12,Thursday,13,Hialeah Family Clinic,Hialeah,Laptop,Hardware,High,Devon Price,17,60,No,5
+T-1999,2026-11-12,Thursday,13,Palmar Dental Group,Hialeah,Router,Network,Low,Devon Price,328,480,No,5
+T-2000,2026-11-12,Thursday,14,Hialeah Family Clinic,Hialeah,Router,Network,Medium,Devon Price,146,240,No,
+T-2001,2026-11-12,Thursday,14,Palmar Dental Group,Hialeah,Laptop,Email,Medium,Ana Perez,104,240,No,
+T-2002,2026-11-12,Thursday,15,Redland Plant Nursery,Homestead,Laptop,Password,Low,Ana Perez,260,480,No,4
+T-2003,2026-11-12,Thursday,16,Palmar Dental Group,Hialeah,Desktop,Password,Medium,Devon Price,,240,No,5
+T-2004,2026-11-12,Thursday,16,Doral Freight Partners,Doral,Phone,Email,Medium,Marcus Hill,86,240,No,5
+T-2005,2026-11-12,Thursday,16,Doral Freight Partners,Doral,Printer,Printer,Medium,Yolanda Cruz,99,240,No,4
+T-2006,2026-11-12,Thursday,17,Palmar Dental Group,Hialeah,Laptop,Software,Medium,Yolanda Cruz,32,240,No,4
+T-2007,2026-11-13,Friday,9,Sunset Tax Office,Kendall,Laptop,Hardware,Low,Yolanda Cruz,338,480,No,4
+T-2008,2026-11-13,Friday,10,Costa Verde Imports,Doral,Laptop,Hardware,High,Yolanda Cruz,35,60,No,3
+T-2009,2026-11-13,Friday,10,Kendall Learning Center,Kendall,Printer,Printer,Low,Ana Perez,312,480,No,
+T-2010,2026-11-13,Friday,10,Palmar Dental Group,Hialeah,Phone,Email,Medium,Devon Price,26,240,No,4
+T-2011,2026-11-13,Friday,11,Sunset Tax Office,Kendall,Switch,Network,Low,Devon Price,6615,480,Yes,
+T-2012,2026-11-13,Friday,12,Costa Verde Imports,Doral,Desktop,Hardware,Low,Devon Price,280,480,No,4
+T-2013,2026-11-13,Friday,12,Palmar Dental Group,Hialeah,Laptop,Software,High,Yolanda Cruz,21,60,No,5
+T-2014,2026-11-13,Friday,13,Palmar Dental Group,Hialeah,Router,Network,High,Yolanda Cruz,65,60,Yes,3
+T-2015,2026-11-13,Friday,14,Costa Verde Imports,Doral,Laptop,Hardware,Medium,Yolanda Cruz,37,240,No,4
+T-2016,2026-11-13,Friday,15,Kendall Learning Center,Kendall,Printer,Printer,Medium,Marcus Hill,93,240,No,3
+T-2017,2026-11-13,Friday,17,Redland Plant Nursery,Homestead,Laptop,Password,Medium,Devon Price,73,240,No,5
+T-2018,2026-11-16,Monday,8,Gardens Auto Supply,Miami Gardens,Printer,Printer,Low,Marcus Hill,34,480,No,5
+T-2019,2026-11-16,Monday,8,Doral Freight Partners,Doral,Printer,Printer,High,Yolanda Cruz,29,60,No,3
+T-2020,2026-11-16,Monday,9,Doral Freight Partners,Doral,Printer,Printer,Medium,Yolanda Cruz,174,240,No,3
+T-2021,2026-11-16,Monday,9,Doral Freight Partners,Doral,Laptop,Hardware,Medium,Marcus Hill,285,240,Yes,2
+T-2022,2026-11-16,Monday,9,Doral Freight Partners,Doral,Laptop,Password,Medium,Devon Price,31,240,No,5
+T-2023,2026-11-16,Monday,9,Hialeah Family Clinic,Hialeah,Printer,Printer,Low,Devon Price,85,480,No,
+T-2024,2026-11-16,Monday,10,Doral Freight Partners,Doral,Desktop,Password,Medium,Ana Perez,179,240,No,3
+T-2025,2026-11-16,Monday,10,Kendall Learning Center,Kendall,Laptop,Password,Medium,Devon Price,116,240,No,4
+T-2026,2026-11-16,Monday,10,Palmar Dental Group,Hialeah,Printer,Printer,High,Devon Price,10,60,No,3
+T-2027,2026-11-16,Monday,10,Palmar Dental Group,Hialeah,Laptop,Email,Low,Ana Perez,293,480,No,4
+T-2028,2026-11-16,Monday,10,Sunset Tax Office,Kendall,Laptop,Password,Medium,Yolanda Cruz,84,240,No,5
+T-2029,2026-11-16,Monday,11,Gardens Auto Supply,Miami Gardens,Desktop,Password,Medium,Devon Price,81,240,No,4
+T-2030,2026-11-16,Monday,11,Costa Verde Imports,Doral,Desktop,Password,Low,Ana Perez,67,480,No,4
+T-2031,2026-11-16,Monday,11,Costa Verde Imports,Doral,Laptop,Email,Low,Devon Price,376,480,No,3
+T-2032,2026-11-16,Monday,11,Palmar Dental Group,Hialeah,Printer,Printer,High,Yolanda Cruz,33,60,No,5
+T-2033,2026-11-16,Monday,11,Palmar Dental Group,Hialeah,Router,Network,High,Devon Price,23,60,No,
+T-2034,2026-11-16,Monday,12,Hialeah Family Clinic,Hialeah,Desktop,Password,Medium,Marcus Hill,105,240,No,
+T-2035,2026-11-16,Monday,12,Redland Plant Nursery,Homestead,Desktop,Hardware,Medium,Yolanda Cruz,149,240,No,
+T-2036,2026-11-16,Monday,12,Kendall Learning Center,Kendall,Desktop,Password,Medium,Ana Perez,92,240,No,
+T-2037,2026-11-16,Monday,13,Doral Freight Partners,Doral,Access point,Network,High,Marcus Hill,40,60,No,5
+T-2038,2026-11-16,Monday,13,Hialeah Family Clinic,Hialeah,Laptop,Software,Low,Marcus Hill,350,480,No,3
+T-2039,2026-11-16,Monday,13,Palmar Dental Group,Hialeah,Phone,Email,High,Yolanda Cruz,4,60,No,
+T-2040,2026-11-16,Monday,13,Palmar Dental Group,Hialeah,Switch,Network,High,Devon Price,26,60,No,3
+T-2041,2026-11-16,Monday,14,Redland Plant Nursery,Homestead,Printer,Printer,Medium,Ana Perez,134,240,No,4
+T-2042,2026-11-16,Monday,14,Sunset Tax Office,Kendall,Switch,Network,High,Yolanda Cruz,6,60,No,5
+T-2043,2026-11-16,Monday,14,Costa Verde Imports,Doral,Printer,Printer,Low,Yolanda Cruz,92,480,No,
+T-2044,2026-11-16,Monday,14,Hialeah Family Clinic,Hialeah,Desktop,Hardware,Medium,Devon Price,145,240,No,5
+T-2045,2026-11-16,Monday,14,Hialeah Family Clinic,Hialeah,Desktop,Hardware,Medium,Ana Perez,380,240,Yes,1
+T-2046,2026-11-16,Monday,15,Doral Freight Partners,Doral,Printer,Printer,Low,Ana Perez,344,480,No,4
+T-2047,2026-11-16,Monday,15,Hialeah Family Clinic,Hialeah,Switch,Network,Low,Devon Price,6375,480,Yes,2
+T-2048,2026-11-16,Monday,15,Kendall Learning Center,Kendall,Laptop,Password,Low,Devon Price,143,480,No,4
+T-2049,2026-11-16,Monday,15,Redland Plant Nursery,Homestead,Laptop,Email,Low,Devon Price,336,480,No,4
+T-2050,2026-11-16,Monday,16,Doral Freight Partners,Doral,Desktop,Software,Low,Devon Price,130,480,No,
+T-2051,2026-11-16,Monday,17,Kendall Learning Center,Kendall,Desktop,Password,High,Marcus Hill,12,60,No,5
+T-2052,2026-11-17,Tuesday,8,Doral Freight Partners,Doral,Switch,Network,High,Ana Perez,11,60,No,4
+T-2053,2026-11-17,Tuesday,9,Hialeah Family Clinic,Hialeah,Laptop,Software,High,Devon Price,30,60,No,5
+T-2054,2026-11-17,Tuesday,10,Doral Freight Partners,Doral,Access point,Network,High,Yolanda Cruz,7,60,No,5
+T-2055,2026-11-17,Tuesday,10,Hialeah Family Clinic,Hialeah,Printer,Printer,Low,Ana Perez,86,480,No,3
+T-2056,2026-11-17,Tuesday,11,Redland Plant Nursery,Homestead,Desktop,Software,Medium,Devon Price,69,240,No,5
+T-2057,2026-11-17,Tuesday,11,Hialeah Family Clinic,Hialeah,Switch,Network,Medium,Marcus Hill,182,240,No,5
+T-2058,2026-11-17,Tuesday,11,Costa Verde Imports,Doral,Desktop,Password,Low,Ana Perez,381,480,No,
+T-2059,2026-11-17,Tuesday,13,Palmar Dental Group,Hialeah,Router,Network,High,Marcus Hill,64,60,Yes,1
+T-2060,2026-11-17,Tuesday,14,Doral Freight Partners,Doral,Laptop,Hardware,Medium,Yolanda Cruz,183,240,No,5
+T-2061,2026-11-17,Tuesday,16,Sunset Tax Office,Kendall,Laptop,Email,Medium,Yolanda Cruz,90,240,No,5
+T-2062,2026-11-17,Tuesday,16,Costa Verde Imports,Doral,Desktop,Software,Low,Marcus Hill,85,480,No,3
+T-2063,2026-11-17,Tuesday,16,Doral Freight Partners,Doral,Laptop,Password,Medium,Devon Price,445,240,Yes,3
+T-2064,2026-11-17,Tuesday,17,Hialeah Family Clinic,Hialeah,Laptop,Software,Medium,Ana Perez,184,240,No,5
+T-2065,2026-11-17,Tuesday,17,Costa Verde Imports,Doral,Printer,Printer,Low,Marcus Hill,59,480,No,4
+T-2066,2026-11-17,Tuesday,17,Sunset Tax Office,Kendall,Laptop,Software,High,Devon Price,46,60,No,
+T-2067,2026-11-17,Tuesday,17,Gardens Auto Supply,Miami Gardens,Laptop,Software,Low,Yolanda Cruz,86,480,No,4
+T-2068,2026-11-17,Tuesday,17,Gardens Auto Supply,Miami Gardens,Laptop,Email,High,Devon Price,36,60,No,
+T-2069,2026-11-18,Wednesday,8,Kendall Learning Center,Kendall,Printer,Printer,Low,Marcus Hill,123,480,No,5
+T-2070,2026-11-18,Wednesday,8,Palmar Dental Group,Hialeah,Switch,Network,Low,Ana Perez,333,480,No,3
+T-2071,2026-11-18,Wednesday,9,Redland Plant Nursery,Homestead,Desktop,Password,Medium,Yolanda Cruz,35,240,No,3
+T-2072,2026-11-18,Wednesday,9,Palmar Dental Group,Hialeah,Laptop,Password,Medium,Devon Price,98,240,No,4
+T-2073,2026-11-18,Wednesday,10,Costa Verde Imports,Doral,Phone,Email,Low,Yolanda Cruz,371,480,No,5
+T-2074,2026-11-18,Wednesday,10,Costa Verde Imports,Doral,Desktop,Password,Low,Devon Price,205,480,No,3
+T-2075,2026-11-18,Wednesday,10,Sunset Tax Office,Kendall,Laptop,Password,Low,Devon Price,339,480,No,
+T-2076,2026-11-18,Wednesday,11,Palmar Dental Group,Hialeah,Desktop,Password,Low,Marcus Hill,178,480,No,4
+T-2077,2026-11-18,Wednesday,11,Kendall Learning Center,Kendall,Printer,Printer,Medium,Devon Price,133,240,No,4
+T-2078,2026-11-18,Wednesday,11,Redland Plant Nursery,Homestead,Laptop,Password,Low,Devon Price,88,480,No,5
+T-2079,2026-11-18,Wednesday,13,Doral Freight Partners,Doral,Desktop,Password,Medium,Ana Perez,39,240,No,4
+T-2080,2026-11-18,Wednesday,13,Gardens Auto Supply,Miami Gardens,Laptop,Password,Low,Marcus Hill,120,480,No,4
+T-2081,2026-11-18,Wednesday,14,Doral Freight Partners,Doral,Laptop,Email,High,Yolanda Cruz,22,60,No,
+T-2082,2026-11-18,Wednesday,16,Gardens Auto Supply,Miami Gardens,Laptop,Email,Medium,Ana Perez,130,240,No,3
+T-2083,2026-11-19,Thursday,8,Kendall Learning Center,Kendall,Desktop,Password,Medium,Marcus Hill,207,240,No,3
+T-2084,2026-11-19,Thursday,8,Sunset Tax Office,Kendall,Printer,Printer,Medium,Yolanda Cruz,36,240,No,5
+T-2085,2026-11-19,Thursday,9,Doral Freight Partners,Doral,Laptop,Hardware,Low,Devon Price,,480,No,
+T-2086,2026-11-19,Thursday,9,Sunset Tax Office,Kendall,Desktop,Software,Low,Yolanda Cruz,277,480,No,
+T-2087,2026-11-19,Thursday,9,Palmar Dental Group,Hialeah,Laptop,Hardware,Medium,Ana Perez,81,240,No,5
+T-2088,2026-11-19,Thursday,9,Palmar Dental Group,Hialeah,Laptop,Email,Medium,Ana Perez,49,240,No,
+T-2089,2026-11-19,Thursday,10,Doral Freight Partners,Doral,Printer,Printer,Medium,Marcus Hill,46,240,No,4
+T-2090,2026-11-19,Thursday,11,Palmar Dental Group,Hialeah,Laptop,Password,Low,Marcus Hill,95,480,No,5
+T-2091,2026-11-19,Thursday,12,Doral Freight Partners,Doral,Printer,Printer,High,Ana Perez,83,60,Yes,3
+T-2092,2026-11-19,Thursday,12,Gardens Auto Supply,Miami Gardens,Phone,Email,Medium,Ana Perez,56,240,No,4
+T-2093,2026-11-19,Thursday,12,Costa Verde Imports,Doral,Laptop,Password,Medium,Devon Price,77,240,No,4
+T-2094,2026-11-19,Thursday,13,Doral Freight Partners,Doral,Phone,Email,Low,Devon Price,168,480,No,4
+T-2095,2026-11-19,Thursday,13,Hialeah Family Clinic,Hialeah,Router,Network,Medium,Devon Price,82,240,No,
+T-2096,2026-11-19,Thursday,14,Costa Verde Imports,Doral,Desktop,Software,Medium,Yolanda Cruz,285,240,Yes,1
+T-2097,2026-11-19,Thursday,14,Hialeah Family Clinic,Hialeah,Printer,Printer,Low,Marcus Hill,115,480,No,5
+T-2098,2026-11-19,Thursday,14,Hialeah Family Clinic,Hialeah,Laptop,Software,Medium,Marcus Hill,163,240,No,
+T-2099,2026-11-19,Thursday,15,Kendall Learning Center,Kendall,Desktop,Software,Low,Yolanda Cruz,914,480,Yes,2
+T-2100,2026-11-19,Thursday,15,Kendall Learning Center,Kendall,Laptop,Email,Medium,Devon Price,76,240,No,5
+T-2101,2026-11-19,Thursday,16,Gardens Auto Supply,Miami Gardens,Switch,Network,Medium,Marcus Hill,426,240,Yes,
+T-2102,2026-11-20,Friday,8,Gardens Auto Supply,Miami Gardens,Printer,Printer,Medium,Devon Price,50,240,No,5
+T-2103,2026-11-20,Friday,9,Kendall Learning Center,Kendall,Laptop,Software,Low,Ana Perez,205,480,No,4
+T-2104,2026-11-20,Friday,9,Palmar Dental Group,Hialeah,Printer,Printer,Low,Yolanda Cruz,361,480,No,4
+T-2105,2026-11-20,Friday,9,Palmar Dental Group,Hialeah,Printer,Printer,Medium,Marcus Hill,147,240,No,
+T-2106,2026-11-20,Friday,9,Palmar Dental Group,Hialeah,Access point,Network,Medium,Marcus Hill,132,240,No,5
+T-2107,2026-11-20,Friday,9,Palmar Dental Group,Hialeah,Printer,Printer,Low,Ana Perez,311,480,No,
+T-2108,2026-11-20,Friday,10,Kendall Learning Center,Kendall,Desktop,Password,Medium,Ana Perez,42,240,No,3
+T-2109,2026-11-20,Friday,10,Palmar Dental Group,Hialeah,Access point,Network,Medium,Marcus Hill,183,240,No,3
+T-2110,2026-11-20,Friday,12,Gardens Auto Supply,Miami Gardens,Printer,Printer,Low,Ana Perez,71,480,No,4
+T-2111,2026-11-20,Friday,13,Palmar Dental Group,Hialeah,Switch,Network,High,Devon Price,23,60,No,
+T-2112,2026-11-20,Friday,13,Doral Freight Partners,Doral,Switch,Network,Medium,Yolanda Cruz,88,240,No,3
+T-2113,2026-11-20,Friday,14,Costa Verde Imports,Doral,Printer,Printer,Medium,Ana Perez,35,240,No,
+T-2114,2026-11-20,Friday,15,Redland Plant Nursery,Homestead,Desktop,Password,Low,Devon Price,149,480,No,3
+T-2115,2026-11-20,Friday,15,Palmar Dental Group,Hialeah,Router,Network,High,Marcus Hill,90,60,Yes,2
+T-2116,2026-11-20,Friday,16,Palmar Dental Group,Hialeah,Laptop,Password,High,Ana Perez,18,60,No,
+T-2117,2026-11-23,Monday,8,Costa Verde Imports,Doral,Printer,Printer,High,Devon Price,8,60,No,4
+T-2118,2026-11-23,Monday,8,Hialeah Family Clinic,Hialeah,Printer,Printer,Medium,Yolanda Cruz,167,240,No,
+T-2119,2026-11-23,Monday,8,Hialeah Family Clinic,Hialeah,Desktop,Password,Low,Marcus Hill,273,480,No,4
+T-2120,2026-11-23,Monday,8,Sunset Tax Office,Kendall,Laptop,Password,Low,Yolanda Cruz,188,480,No,4
+T-2121,2026-11-23,Monday,9,Hialeah Family Clinic,Hialeah,Laptop,Software,Low,Ana Perez,230,480,No,4
+T-2122,2026-11-23,Monday,9,Palmar Dental Group,Hialeah,Desktop,Software,Medium,Ana Perez,422,240,Yes,2
+T-2123,2026-11-23,Monday,9,Sunset Tax Office,Kendall,Laptop,Software,Medium,Marcus Hill,133,240,No,4
+T-2124,2026-11-23,Monday,9,Sunset Tax Office,Kendall,Printer,Printer,Medium,Devon Price,70,240,No,
+T-2125,2026-11-23,Monday,9,Palmar Dental Group,Hialeah,Switch,Network,High,Ana Perez,123,60,Yes,3
+T-2126,2026-11-23,Monday,9,Hialeah Family Clinic,Hialeah,Laptop,Software,Low,Ana Perez,315,480,No,
+T-2127,2026-11-23,Monday,10,Gardens Auto Supply,Miami Gardens,Laptop,Email,Medium,Devon Price,149,240,No,
+T-2128,2026-11-23,Monday,10,Palmar Dental Group,Hialeah,Desktop,Password,Medium,Ana Perez,43,240,No,5
+T-2129,2026-11-23,Monday,10,Doral Freight Partners,Doral,Laptop,Email,Medium,Yolanda Cruz,30,240,No,
+T-2130,2026-11-23,Monday,10,Hialeah Family Clinic,Hialeah,Laptop,Password,Medium,Ana Perez,181,240,No,5
+T-2131,2026-11-23,Monday,10,Palmar Dental Group,Hialeah,Laptop,Password,Medium,Yolanda Cruz,67,240,No,4
+T-2132,2026-11-23,Monday,10,Doral Freight Partners,Doral,Phone,Email,Medium,Marcus Hill,94,240,No,
+T-2133,2026-11-23,Monday,11,Palmar Dental Group,Hialeah,Router,Network,High,Devon Price,74,60,Yes,3
+T-2134,2026-11-23,Monday,11,Gardens Auto Supply,Miami Gardens,Laptop,Password,Low,Yolanda Cruz,149,480,No,5
+T-2135,2026-11-23,Monday,11,Gardens Auto Supply,Miami Gardens,Printer,Printer,Low,Marcus Hill,138,480,No,
+T-2136,2026-11-23,Monday,12,Costa Verde Imports,Doral,Phone,Email,Low,Marcus Hill,211,480,No,5
+T-2137,2026-11-23,Monday,12,Costa Verde Imports,Doral,Laptop,Hardware,Low,Ana Perez,123,480,No,5
+T-2138,2026-11-23,Monday,12,Doral Freight Partners,Doral,Laptop,Software,High,Devon Price,4,60,No,5
+T-2139,2026-11-23,Monday,13,Gardens Auto Supply,Miami Gardens,Laptop,Software,Low,Yolanda Cruz,307,480,No,3
+T-2140,2026-11-23,Monday,13,Doral Freight Partners,Doral,Switch,Network,Medium,Yolanda Cruz,124,240,No,3
+T-2141,2026-11-23,Monday,14,Gardens Auto Supply,Miami Gardens,Laptop,Password,Medium,Devon Price,45,240,No,3
+T-2142,2026-11-23,Monday,14,Hialeah Family Clinic,Hialeah,Switch,Network,High,Yolanda Cruz,74,60,Yes,2
+T-2143,2026-11-23,Monday,14,Palmar Dental Group,Hialeah,Access point,Network,Low,Devon Price,355,480,No,
+T-2144,2026-11-23,Monday,14,Palmar Dental Group,Hialeah,Desktop,Password,Medium,Devon Price,76,240,No,
+T-2145,2026-11-23,Monday,15,Kendall Learning Center,Kendall,Desktop,Password,Low,Ana Perez,168,480,No,4
+T-2146,2026-11-23,Monday,15,Hialeah Family Clinic,Hialeah,Access point,Network,Medium,Ana Perez,82,240,No,5
+T-2147,2026-11-23,Monday,15,Gardens Auto Supply,Miami Gardens,Laptop,Password,Medium,Ana Perez,22,240,No,
+T-2148,2026-11-23,Monday,15,Kendall Learning Center,Kendall,Desktop,Software,Low,Devon Price,775,480,Yes,
+T-2149,2026-11-23,Monday,15,Gardens Auto Supply,Miami Gardens,Access point,Network,Medium,Ana Perez,472,240,Yes,1
+T-2150,2026-11-23,Monday,16,Redland Plant Nursery,Homestead,Phone,Email,Medium,Ana Perez,404,240,Yes,1
+T-2151,2026-11-23,Monday,16,Kendall Learning Center,Kendall,Laptop,Hardware,High,Yolanda Cruz,79,60,Yes,1
+T-2152,2026-11-23,Monday,16,Palmar Dental Group,Hialeah,Desktop,Software,Low,Yolanda Cruz,196,480,No,4
+T-2153,2026-11-23,Monday,17,Kendall Learning Center,Kendall,Laptop,Software,Medium,Ana Perez,78,240,No,5
+T-2154,2026-11-23,Monday,17,Doral Freight Partners,Doral,Printer,Printer,Medium,Devon Price,69,240,No,4
+T-2155,2026-11-24,Tuesday,8,Hialeah Family Clinic,Hialeah,Printer,Printer,Low,Marcus Hill,952,480,Yes,
+T-2156,2026-11-24,Tuesday,8,Palmar Dental Group,Hialeah,Phone,Email,Low,Marcus Hill,309,480,No,
+T-2157,2026-11-24,Tuesday,8,Costa Verde Imports,Doral,Laptop,Email,Medium,Ana Perez,46,240,No,
+T-2158,2026-11-24,Tuesday,8,Doral Freight Partners,Doral,Desktop,Software,Medium,Devon Price,70,240,No,5
+T-2159,2026-11-24,Tuesday,9,Sunset Tax Office,Kendall,Desktop,Software,Medium,Ana Perez,160,240,No,
+T-2160,2026-11-24,Tuesday,10,Hialeah Family Clinic,Hialeah,Desktop,Software,Medium,Marcus Hill,118,240,No,3
+T-2161,2026-11-24,Tuesday,11,Kendall Learning Center,Kendall,Printer,Printer,Low,Devon Price,462,480,No,5
+T-2162,2026-11-24,Tuesday,11,Gardens Auto Supply,Miami Gardens,Desktop,Hardware,Low,Yolanda Cruz,431,480,No,5
+T-2163,2026-11-24,Tuesday,12,Redland Plant Nursery,Homestead,Laptop,Password,Low,Yolanda Cruz,94,480,No,4
+T-2164,2026-11-24,Tuesday,13,Costa Verde Imports,Doral,Printer,Printer,Medium,Yolanda Cruz,81,240,No,4
+T-2165,2026-11-24,Tuesday,13,Doral Freight Partners,Doral,Switch,Network,High,Yolanda Cruz,38,60,No,5
+T-2166,2026-11-24,Tuesday,14,Sunset Tax Office,Kendall,Printer,Printer,Medium,Yolanda Cruz,29,240,No,3
+T-2167,2026-11-24,Tuesday,15,Gardens Auto Supply,Miami Gardens,Printer,Printer,High,Marcus Hill,10,60,No,5
+T-2168,2026-11-24,Tuesday,15,Kendall Learning Center,Kendall,Printer,Printer,Low,Marcus Hill,58,480,No,
+T-2169,2026-11-24,Tuesday,15,Kendall Learning Center,Kendall,Switch,Network,Medium,Marcus Hill,360,240,Yes,
+T-2170,2026-11-24,Tuesday,16,Kendall Learning Center,Kendall,Laptop,Password,Low,Yolanda Cruz,222,480,No,
+T-2171,2026-11-24,Tuesday,16,Hialeah Family Clinic,Hialeah,Access point,Network,High,Marcus Hill,86,60,Yes,1
+T-2172,2026-11-25,Wednesday,9,Hialeah Family Clinic,Hialeah,Router,Network,Medium,Devon Price,171,240,No,3
+T-2173,2026-11-25,Wednesday,9,Sunset Tax Office,Kendall,Router,Network,Medium,Devon Price,411,240,Yes,3
+T-2174,2026-11-25,Wednesday,9,Palmar Dental Group,Hialeah,Laptop,Password,Low,Marcus Hill,121,480,No,3
+T-2175,2026-11-25,Wednesday,10,Palmar Dental Group,Hialeah,Desktop,Hardware,Low,Ana Perez,341,480,No,
+T-2176,2026-11-25,Wednesday,11,Palmar Dental Group,Hialeah,Desktop,Password,Medium,Devon Price,75,240,No,4
+T-2177,2026-11-25,Wednesday,11,Palmar Dental Group,Hialeah,Laptop,Password,Low,Yolanda Cruz,69,480,No,
+T-2178,2026-11-25,Wednesday,11,Doral Freight Partners,Doral,Access point,Network,High,Yolanda Cruz,42,60,No,4
+T-2179,2026-11-25,Wednesday,12,Kendall Learning Center,Kendall,Laptop,Hardware,High,Yolanda Cruz,28,60,No,5
+T-2180,2026-11-25,Wednesday,14,Doral Freight Partners,Doral,Laptop,Password,Low,Ana Perez,127,480,No,
+T-2181,2026-11-25,Wednesday,15,Doral Freight Partners,Doral,Laptop,Email,Low,Ana Perez,202,480,No,4
+T-2182,2026-11-25,Wednesday,16,Kendall Learning Center,Kendall,Laptop,Hardware,Medium,Devon Price,112,240,No,5
+T-2183,2026-11-25,Wednesday,16,Costa Verde Imports,Doral,Printer,Printer,High,Devon Price,25,60,No,5
+T-2184,2026-11-25,Wednesday,16,Doral Freight Partners,Doral,Printer,Printer,Medium,Marcus Hill,37,240,No,4
+T-2185,2026-11-25,Wednesday,17,Palmar Dental Group,Hialeah,Access point,Network,Medium,Yolanda Cruz,368,240,Yes,
+T-2186,2026-11-26,Thursday,9,Sunset Tax Office,Kendall,Router,Network,High,Ana Perez,122,60,Yes,1
+T-2187,2026-11-26,Thursday,12,Hialeah Family Clinic,Hialeah,Switch,Network,Medium,Devon Price,201,240,No,5
+T-2188,2026-11-26,Thursday,14,Doral Freight Partners,Doral,Laptop,Email,Medium,Ana Perez,210,240,No,5
+T-2189,2026-11-26,Thursday,16,Gardens Auto Supply,Miami Gardens,Laptop,Software,High,Marcus Hill,29,60,No,5
+T-2190,2026-11-27,Friday,9,Doral Freight Partners,Doral,Router,Network,High,Ana Perez,6,60,No,5
+T-2191,2026-11-27,Friday,9,Doral Freight Partners,Doral,Laptop,Password,Medium,Yolanda Cruz,18,240,No,5
+T-2192,2026-11-27,Friday,10,Costa Verde Imports,Doral,Desktop,Password,Low,Ana Perez,143,480,No,5
+T-2193,2026-11-27,Friday,10,Redland Plant Nursery,Homestead,Desktop,Hardware,Medium,Ana Perez,144,240,No,4
+T-2194,2026-11-27,Friday,11,Palmar Dental Group,Hialeah,Laptop,Password,Low,Ana Perez,59,480,No,4
+T-2195,2026-11-27,Friday,11,Hialeah Family Clinic,Hialeah,Switch,Network,Medium,Yolanda Cruz,443,240,Yes,1
+T-2196,2026-11-27,Friday,11,Doral Freight Partners,Doral,Printer,Printer,Medium,Marcus Hill,69,240,No,
+T-2197,2026-11-27,Friday,11,Hialeah Family Clinic,Hialeah,Laptop,Password,Low,Ana Perez,280,480,No,5
+T-2198,2026-11-27,Friday,12,Palmar Dental Group,Hialeah,Laptop,Email,Medium,Marcus Hill,100,240,No,
+T-2199,2026-11-27,Friday,15,Gardens Auto Supply,Miami Gardens,Printer,Printer,Low,Devon Price,474,480,No,5
+T-2200,2026-11-27,Friday,16,Doral Freight Partners,Doral,Printer,Printer,Low,Ana Perez,213,480,No,4

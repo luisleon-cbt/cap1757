@@ -1,0 +1,1006 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clean the ticket log</title>
+<meta name="description" content="CAP1757 Week 1 interactive: Rosa&#x27;s export is messy in all the ways real files are. Repair a live sheet in ten rounds, watch the quality meter climb, and write down what you changed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400;500;600;700&family=Red+Hat+Mono:wght@400;500;600;700&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jsuites@5.13.5/dist/jsuites.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jspreadsheet-ce@5.0.4/dist/jspreadsheet.min.css">
+<script src="https://cdn.jsdelivr.net/npm/jsuites@5.13.5/dist/jsuites.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspreadsheet-ce@5.0.4/dist/index.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<style>
+  /* ===== CBT "Shield bench" theme v1 (quality reference: templates/theme/reference/tiny-machine-lab.html). Paste as the first block of every page's <style>. ===== */
+  :root{
+    /* CBT brand */
+    --cbt-navy:#283068; --cbt-sky:#38B0E0; --cbt-gold:#E0B840; --cbt-gray:#989890; --cbt-navy-dark:#1B2150;
+    /* dark bench (navy board, gold traces) */
+    --board:#141a45; --board-deep:#0b0f2b; --panel:#10163b; --panel-2:#171f4f; --line:#2a3470; --line-2:#3a4690;
+    --silk:#eef1fa; --silk-dim:#aeb3c9; --copper:#E0B840;
+    /* signal colors: each course plan says what they mean; defaults below */
+    --addr:#E0B840; --data:#38B0E0; --ctrl:#F0786A; --alu:#6FD49B; --oper:#A9B4FF; --out:#9FE7FF; --led:#6FD49B;
+    --ok:#6FD49B; --bad:#F0786A; --warn:#E0B840; --neon:#39ff14;
+    --font-mono:"Red Hat Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+    --font-body:"Figtree","Helvetica Neue",Arial,sans-serif;
+    --font-display:"Archivo","Arial Black",Arial,sans-serif;
+    --mono:var(--font-mono); --sans:var(--font-body); --display:var(--font-display);
+    --r:6px; --lab:10px;
+    /* legacy names, mapped to the dark theme */
+    --ink:#eef1fa; --ink-2:#cdd2e6; --muted:#aeb3c9; --bg:#0b0f2b; --card:#10163b; --edge:#2a3470; --edge-2:#3a4690; --dim:#aeb3c9; --silk-2:#cdd2e6;
+    --code-bg:#070a22; --code-ink:#9FE7FF;
+    --net-blue:#38B0E0; --net-green:#6FD49B; --net-amber:#E0B840; --net-purple:#A9B4FF; --net-teal:#5fe0c8;
+    --ok-soft:rgba(111,212,155,.10); --bad-soft:rgba(240,120,106,.10); --warn-soft:rgba(224,184,64,.10);
+    --radius:6px; --shadow:none;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  html{background:var(--board-deep)}
+  [hidden]{display:none!important}
+  body{color:var(--silk);font-family:var(--font-body);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh;
+    background:radial-gradient(1200px 600px at 30% -10%,#1d2a6e 0%,transparent 60%),var(--board-deep)}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:repeating-linear-gradient(135deg,rgba(224,184,64,.035) 0 2px,transparent 2px 26px);-webkit-mask:radial-gradient(900px 600px at 100% 100%,#000,transparent 70%);mask:radial-gradient(900px 600px at 100% 100%,#000,transparent 70%)}
+  button,input,select,textarea{font:inherit;color:inherit}
+  a{color:var(--data)}
+  :focus-visible{outline:2px solid var(--addr);outline-offset:2px}
+  /* brand bar: white, CBT logo (shield and wordmark), navy rule with a gold underline like the shield */
+  .topbar{position:relative;z-index:5;background:#fff;border-bottom:4px solid var(--cbt-navy);box-shadow:0 3px 0 var(--cbt-gold)}
+  .topbar-inner{max-width:none;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .brand-logo{display:block;flex:none;height:40px}
+  .brand-logo img{height:40px;width:auto;display:block}
+  .crumb{font-size:13px;color:#5d6178;letter-spacing:.02em;border-left:1px solid #DADDEA;padding-left:16px}
+  .crumb b{color:var(--cbt-navy);font-weight:700}
+  .crumb a{color:var(--cbt-navy)}
+  /* page mode (challenges and pages with a scrolling layout) */
+  main,.wrap{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:26px 16px 36px}
+  .hero{margin:0 0 20px}
+  .eyebrow{display:block;margin:0;font:600 10.5px var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--cbt-sky);background:none;padding:0}
+  h1{margin:6px 0 8px;font-family:var(--font-display);font-weight:800;font-stretch:118%;font-size:clamp(24px,3.4vw,36px);line-height:1.15;letter-spacing:-.01em;text-wrap:balance;color:var(--silk)}
+  h1 .num{color:var(--cbt-gold)}
+  h2{margin:0 0 10px;font-family:var(--font-display);font-weight:700;font-stretch:110%;font-size:14px;letter-spacing:.02em;color:var(--silk)}
+  h2 small,h3 small{color:var(--silk-dim);font-weight:400}
+  h3{margin:0 0 8px;font-family:var(--font-display);font-weight:700;font-size:13px;letter-spacing:.02em;color:var(--silk)}
+  .lede{margin:0;color:var(--silk-dim);font-size:15px;max-width:68ch}
+  .muted{color:var(--silk-dim)}
+  .spec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  .spec div{background:var(--panel);padding:9px 11px}
+  .spec b{display:block;font:600 15px var(--font-mono);color:var(--silk)}
+  .spec span{font-size:12px;color:var(--silk-dim)}
+  @media(min-width:960px){.hero.split{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;align-items:end}}
+  .card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;min-width:0;color:var(--silk);
+    background-image:radial-gradient(rgba(238,241,250,.035) 1px,transparent 1px);background-size:14px 14px}
+  .card[data-ref]::after{content:attr(data-ref);position:absolute;top:9px;right:12px;font:500 9.5px var(--font-mono);letter-spacing:.12em;color:rgba(174,179,201,.55)}
+  .grid{display:grid;gap:14px}
+  .grid>*{min-width:0}
+  @media(min-width:900px){.grid.two{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}}
+  details,details.howto{border:1px solid var(--line);border-radius:5px;background:var(--panel)}
+  details.howto{margin:0 0 16px}
+  summary{cursor:pointer;padding:10px 12px;font:500 12.5px var(--font-mono);color:var(--silk)}
+  details>*:not(summary){margin-left:12px;margin-right:12px}
+  details.howto ol,details.howto ul{margin:4px 12px 12px;padding-left:20px;color:var(--silk-dim)}
+  details.howto li{margin-bottom:5px}
+  details.howto li::marker{color:var(--copper)}
+  .btn{border:1px solid var(--line);background:var(--panel-2);border-radius:5px;padding:9px 12px;font:500 12px var(--font-mono);color:var(--silk);cursor:pointer;transition:border-color .2s,background .2s;display:inline-flex;gap:6px;align-items:center;justify-content:center}
+  .btn:hover:not(:disabled){border-color:var(--copper)}
+  .btn.primary,.btn.go{background:var(--copper);border-color:var(--copper);color:#1a1205;font-weight:600}
+  .btn.primary:hover:not(:disabled),.btn.go:hover:not(:disabled){background:#ecc85c}
+  .btn[aria-pressed="true"],.btn.on{border-color:var(--data);color:var(--data)}
+  .btn:disabled,.btn[disabled]{opacity:.4;cursor:not-allowed}
+  input[type=text],input[type=number],select,textarea{background:var(--board-deep);border:1px solid var(--line);border-radius:5px;padding:8px 10px;font:500 13.5px var(--font-mono);color:var(--silk);min-width:0}
+  input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--copper)}
+  .mono,code,kbd{font-family:var(--font-mono);font-size:.92em}
+  code{background:rgba(238,241,250,.07);padding:1px 5px;border-radius:3px}
+  .cli{background:var(--code-bg);color:var(--code-ink);font:500 12.5px/1.6 var(--font-mono);border-radius:5px;padding:12px 14px;overflow:auto;white-space:pre;border:1px solid var(--line)}
+  .pill{display:inline-block;font:500 10.5px var(--font-mono);letter-spacing:.06em;padding:3px 8px;border-radius:3px;background:var(--panel-2);color:var(--silk-dim);border:1px solid var(--line)}
+  .feedback{border-radius:5px;padding:11px 13px;margin-top:12px;font-size:14.5px;color:var(--silk)}
+  .feedback.ok{background:rgba(111,212,155,.08);border:1px solid rgba(111,212,155,.45)}
+  .feedback.bad{background:rgba(240,120,106,.08);border:1px solid rgba(240,120,106,.45)}
+  .feedback.info{background:rgba(56,176,224,.08);border:1px solid rgba(56,176,224,.45)}
+  .score{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font:500 12px var(--font-mono);color:var(--silk-dim)}
+  .score .big{font:800 36px/1 var(--font-display);font-stretch:118%;color:var(--silk);font-variant-numeric:tabular-nums}
+  table,table.data{border-collapse:collapse;width:100%;font:500 12px var(--font-mono);font-variant-numeric:tabular-nums}
+  th,table.data th{font-weight:500;color:var(--silk-dim);text-align:left;font-size:10.5px;letter-spacing:.04em;padding:7px 8px;border-bottom:1px solid var(--line);background:var(--panel-2)}
+  td,table.data td{padding:4px 8px;border-bottom:1px solid rgba(42,52,112,.55)}
+  .scroll-x,.memwrap{overflow-x:auto}
+  .memwrap{border:1px solid var(--line);border-radius:5px}
+  svg text{font-family:var(--font-mono)}
+  /* step-by-step explanation (page mode and app mode) */
+  .stepper{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:12px}
+  .caption,.narr{background:var(--panel-2);border:1px solid var(--line);border-radius:6px;padding:13px 15px;color:var(--silk)}
+  .caption{margin-top:12px;min-height:4.4em}
+  .caption .t{font:500 11px var(--font-mono);letter-spacing:.1em;color:var(--cap,var(--copper));margin-bottom:6px;text-transform:uppercase}
+  .narr{display:flex;flex-direction:column;gap:8px}
+  .narr-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:400 11px var(--font-mono);color:var(--silk-dim)}
+  .ptag{display:inline-flex;align-items:center;gap:7px;text-transform:uppercase;letter-spacing:.1em;color:var(--silk)}
+  .ptag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pc,var(--silk-dim));box-shadow:0 0 8px var(--pc,transparent)}
+  .narr p{margin:0;font-size:15.5px;line-height:1.55;min-height:4.6em}
+  .controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .controls .btn{padding:10px 6px}
+  .speed{display:flex;align-items:center;gap:12px;font:400 11.5px var(--font-mono);color:var(--silk-dim)}
+  .speed input{flex:1;min-width:0}
+  .speed output{color:var(--silk);width:3.5em;text-align:right;font-variant-numeric:tabular-nums}
+  .hint{margin:0;font-size:12px;color:var(--silk-dim)}
+  .rail{display:flex;gap:2px;margin:4px 0 12px;padding:4px;list-style:none;background:rgba(11,15,43,.78);border:1px solid var(--line);border-radius:6px}
+  .rail>div,.rail>li{flex:1;text-align:center;font:500 11px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;padding:6px 8px;border-radius:4px;color:var(--silk-dim);transition:background .25s,color .25s}
+  .rail>div small{display:block;font:400 9.5px var(--font-body);letter-spacing:.02em;text-transform:none;margin-top:2px;opacity:.85}
+  .rail>.on{background:var(--c,var(--copper));color:#1a1205}
+  .rail>.done{color:var(--c,var(--copper))}
+  /* live state */
+  .regs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .reg{border:1px solid var(--line);border-radius:5px;padding:9px 11px;transition:border-color .3s,background .3s;min-width:0}
+  .reg.kv{display:grid;grid-template-columns:1fr auto;gap:1px 8px;align-items:baseline}
+  .reg.on,.reg.flash{border-color:var(--hc,var(--copper));background:rgba(224,184,64,.08)}
+  .reg .rn{font:600 12px var(--font-mono)}
+  .reg .rv{font:600 17px var(--font-mono);text-align:right;font-variant-numeric:tabular-nums}
+  .reg .rf{font-size:11.5px;color:var(--silk-dim)}
+  .reg .rs{font:400 10.5px var(--font-mono);color:var(--silk-dim);text-align:right;font-variant-numeric:tabular-nums}
+  .reg.wide{grid-column:1/-1}
+  .reg .n{display:flex;justify-content:space-between;align-items:baseline;font:600 12px var(--font-mono);color:var(--silk)}
+  .reg .n b{font:600 17px var(--font-mono);font-variant-numeric:tabular-nums}
+  .bits{grid-column:1/-1;display:grid;grid-template-columns:repeat(var(--nb,8),1fr);gap:4px;margin-top:8px}
+  .bit{display:flex;flex-direction:column;align-items:center;gap:3px;font:400 9.5px var(--font-mono);color:var(--silk-dim)}
+  .bit i{width:100%;height:16px;border-radius:2px;background:#1a2350;border:1px solid var(--line);transition:background .25s,box-shadow .25s}
+  .bit.one i{background:var(--led);border-color:var(--led);box-shadow:0 0 8px rgba(111,212,155,.55)}
+  .ledbits{display:flex;gap:4px;margin:6px 0 2px;flex-wrap:wrap}
+  .ledbits i{width:16px;height:16px;border-radius:2px;background:#1a2350;border:1px solid var(--line);font:600 9px/14px var(--font-mono);font-style:normal;color:#4a5490;text-align:center}
+  .ledbits i.on{background:var(--led);border-color:var(--led);color:#06220f;box-shadow:0 0 8px rgba(111,212,155,.55)}
+  .tape{display:flex;flex-wrap:wrap;gap:4px;min-height:34px;align-content:flex-start}
+  .tape span{font:600 13px var(--font-mono);color:var(--out);background:#0f1c44;border:1px solid #2a4a7a;border-radius:3px;padding:3px 7px;font-variant-numeric:tabular-nums}
+  .tape em{font-style:normal;font-size:12px;color:var(--silk-dim)}
+  .notice{margin:0;padding-left:18px;color:var(--silk-dim);font-size:13.5px;display:flex;flex-direction:column;gap:6px}
+  .notice li::marker{color:var(--copper)}
+  .legend{display:flex;flex-wrap:wrap;gap:4px 14px;font:400 10.5px var(--font-mono);color:var(--silk-dim);letter-spacing:.04em}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .legend i{width:16px;height:3px;border-radius:2px;background:var(--c);box-shadow:0 0 8px var(--c)}
+  /* app mode: the 3D board fills the left, a control rail sits on the right (stacks under the board on phones) */
+  .app{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,410px);height:calc(100vh - 55px);min-height:560px}
+  .stage{position:relative;min-width:0;min-height:320px;overflow:hidden;background:radial-gradient(ellipse at 40% 38%,#1d2a6e 0%,var(--board-deep) 72%);touch-action:none}
+  .stage .gl{position:absolute;inset:0;display:block;z-index:1}
+  .stage .labels{position:absolute!important;top:0;left:0;z-index:2}
+  .stage .flat{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+  .nogl{position:absolute;left:0;right:0;top:0;padding:7px 12px;text-align:center;color:var(--silk-dim);font-size:12px;z-index:4;background:rgba(11,15,43,.9);border-bottom:1px solid var(--line)}
+  .stage:has(.nogl:not([hidden])) .hud-top{top:44px}
+  .stage:has(.nogl:not([hidden])) .flat{top:34px;height:calc(100% - 34px)}
+  .hud{position:absolute;z-index:3;pointer-events:none;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .hud button,.hud a{pointer-events:auto}
+  .hud-top{top:14px;left:16px;right:16px}
+  .hud-bottom{bottom:14px;left:16px;right:16px;justify-content:space-between;align-items:flex-end}
+  .hud .phases,.hud .ticks,.hud .legend,.hud .views{background:rgba(11,15,43,.78);border:1px solid var(--line);border-radius:6px;backdrop-filter:blur(6px)}
+  .phases{list-style:none;margin:0;padding:4px;display:flex;gap:2px}
+  .phases li{font:500 11px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:4px;color:var(--silk-dim);transition:background .25s,color .25s}
+  .phases li.on{background:var(--c,var(--copper));color:#1a1205}
+  .ticks{font:400 11px var(--font-mono);color:var(--silk-dim);padding:9px 10px;font-variant-numeric:tabular-nums}
+  .ticks b{color:var(--silk);font-weight:600}
+  .hud .legend{padding:8px 12px}
+  .views{display:flex;gap:2px;padding:4px}
+  .views button{border:0;background:transparent;font:400 11px var(--font-mono);padding:6px 10px;border-radius:4px;color:var(--silk-dim);cursor:pointer}
+  .views button:hover{color:var(--silk)}
+  .views button.on{background:var(--panel-2);color:var(--silk)}
+  .credit{flex-basis:100%;margin:2px 0 0 2px;font:600 14px var(--font-mono);letter-spacing:.08em;color:var(--neon);text-shadow:0 0 4px var(--neon),0 0 12px rgba(57,255,20,.75),0 0 26px rgba(57,255,20,.45)}
+  .tag,.stage3d .label3d{pointer-events:none;display:flex;flex-direction:column;align-items:center;font-family:var(--font-mono);line-height:1.1;text-align:center;color:var(--silk);text-shadow:0 1px 2px rgba(0,0,0,.8)}
+  .tag .nm{font-size:calc(var(--lab) * .85);letter-spacing:.1em;color:var(--silk-dim)}
+  .tag .vl{font-size:calc(var(--lab) * 1.3);font-weight:600;font-variant-numeric:tabular-nums}
+  .tag .sb{font-size:calc(var(--lab) * .72);color:var(--silk-dim);letter-spacing:.04em}
+  .tag .sb:empty{display:none}
+  .tag.on .nm{color:var(--silk)}
+  .tag.on .vl{color:#fff6d8}
+  .cell .nm{font-size:calc(var(--lab) * .75)}
+  .cell .vl{font-size:calc(var(--lab) * 1.15)}
+  .zone{pointer-events:none;font-family:var(--font-mono);font-size:calc(var(--lab) * .82);letter-spacing:.14em;text-transform:uppercase;color:var(--c,var(--silk-dim));opacity:.85;white-space:nowrap;text-align:center;line-height:1.3}
+  .lcd{pointer-events:none;font-family:var(--font-mono);font-weight:600;color:var(--out);font-size:calc(var(--lab) * 2);text-shadow:0 0 10px rgba(111,212,155,.8);font-variant-numeric:tabular-nums}
+  .pkt{pointer-events:none;font-family:var(--font-mono);font-size:calc(var(--lab) * 1.1);font-weight:700;color:#06120f;background:var(--c);padding:2px 6px;border-radius:3px;box-shadow:0 0 14px var(--c);white-space:nowrap}
+  .panel{min-width:0;overflow-y:auto;background:var(--panel);border-left:1px solid var(--line);padding:20px 18px 28px;display:flex;flex-direction:column;gap:22px;
+    background-image:radial-gradient(rgba(238,241,250,.035) 1px,transparent 1px);background-size:14px 14px}
+  .panel h1{font-size:26px;margin:4px 0 6px}
+  /* a Lab3D stage inside a card (page mode challenges) */
+  .card .stage{width:100%;aspect-ratio:16/10;min-height:0;border-radius:6px;border:1px solid var(--line)}
+  @media(max-width:640px){.card .stage{aspect-ratio:4/3}}
+  .progress{display:flex;gap:3px;margin:10px 0}
+  .progress i{flex:1;height:6px;border-radius:2px;background:var(--line)}
+  .progress i.ok{background:var(--ok)}.progress i.part{background:var(--warn)}.progress i.bad{background:var(--bad)}.progress i.now{background:var(--cbt-sky)}
+  .opts{display:grid;gap:8px;margin-top:10px}
+  .opts button{text-align:left;padding:11px 13px;border-radius:6px;border:1px solid var(--line);background:var(--panel-2);color:var(--silk);font:500 14.5px var(--font-body);cursor:pointer}
+  .opts button:hover:not(:disabled){border-color:var(--cbt-gold)}
+  .opts button.right{border-color:var(--ok);background:rgba(111,212,155,.10)}
+  .opts button.wrong{border-color:var(--bad);background:rgba(240,120,106,.10)}
+  /* the older make3D stage (page mode) */
+  .stage3d{position:relative;width:100%;aspect-ratio:16/10;min-height:280px;border-radius:6px;overflow:hidden;touch-action:none;background:radial-gradient(ellipse at 40% 38%,#1d2a6e 0%,var(--board-deep) 72%);border:1px solid var(--line)}
+  @media(max-width:640px){.stage3d{aspect-ratio:4/3}}
+  .stage3d canvas{position:absolute;inset:0;display:block;width:100%!important;height:100%!important}
+  .stage3d .fallback{position:absolute;left:0;right:0;bottom:0;padding:6px 10px;font-size:12px;color:var(--silk-dim);background:rgba(11,15,43,.85);text-align:center}
+  .stage3d .label3d{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-size:11px;font-weight:600}
+  .stage3d .label3d.pkt{color:#06120f;text-shadow:none;background:var(--c,currentColor);padding:2px 6px;border-radius:3px}
+  footer.foot{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:16px;color:var(--silk-dim);font-size:12.5px;border-top:1px solid var(--line)}
+  footer.foot .byline,.byline{margin-top:4px;font:600 13px var(--font-mono)!important;letter-spacing:.08em;color:var(--neon)!important;text-shadow:0 0 4px var(--neon),0 0 12px rgba(57,255,20,.6)}
+  .reveal{animation:rise .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*80ms)}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  @media(max-width:860px){
+    .app .stage .zoomctl{top:50%;right:8px;transform:translateY(-50%);flex-direction:column;padding:3px}
+    .app .stage .zoomctl>button{width:30px!important;height:28px!important;font-size:16px}
+    .app .stage .zoomctl>button.fit{height:24px!important;font-size:9px}
+    .app .stage .zoomctl .pad{grid-template-columns:repeat(3,22px)!important;grid-template-rows:repeat(3,22px)!important;margin:2px 0;padding-top:3px}
+    .app .stage .zoomctl .pad button{width:22px!important;height:22px!important;font-size:10px}
+    .app .stage .zoomctl{align-items:center}
+    .app{grid-template-columns:1fr;height:auto}
+    .app .stage{height:62vh;min-height:360px}
+    .panel{border-left:0;border-top:1px solid var(--line);overflow:visible}
+  }
+  @media(max-width:520px){
+    .hud .legend{font-size:9.5px;gap:3px 10px}
+    .phases li{padding:5px 7px;font-size:10px}
+    .controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+  /* ---- stacked layout (v2, October 29 2026): the board uses the full width of the page, instructions and controls go below it ---- */
+  .app{display:block;height:auto;min-height:0}
+  .app>.lab-head{max-width:1240px;margin:0 auto;padding:18px 16px 14px}
+  .app>.lab-head h1{font-size:clamp(24px,3vw,32px);margin:4px 0 6px}
+  .app>.stage{width:100%;height:clamp(420px,70vh,860px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .panel{max-width:1240px;margin:0 auto;border-left:0;overflow:visible;background:none;display:block;columns:2 420px;column-gap:28px;padding:20px 16px 28px}
+  .panel>*{break-inside:avoid;margin:0 0 22px}
+  .panel>header,.panel>footer,.panel>.guide,.panel>.span-all{column-span:all}
+  /* how to use: numbered steps with the current one highlighted, plus a "do this now" line */
+  .guide{max-width:1240px;margin:0 auto;padding:18px 16px 4px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px 26px;align-items:start}
+  .guide h2{grid-column:1/-1;margin:0;font-size:18px}
+  .guide ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:s}
+  .guide ol.steps li{counter-increment:s;position:relative;padding:8px 10px 8px 44px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--silk);font-size:15px;line-height:1.45}
+  .guide ol.steps li::before{content:counter(s);position:absolute;left:10px;top:8px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:700 13px var(--font-mono);background:var(--line);color:var(--silk)}
+  .guide ol.steps li.current{border-color:var(--cbt-gold);background:var(--panel-2)}
+  .guide ol.steps li.current::before{background:var(--cbt-gold);color:var(--cbt-navy)}
+  .guide ol.steps li.done{color:var(--silk-dim)}
+  .guide ol.steps li.done::before{content:"\2713";background:var(--ok);color:#06120f}
+  .guide ol.steps li b,.guide .now b{color:var(--cbt-gold);font-weight:600}
+  .guide .now{border-left:4px solid var(--cbt-sky);background:var(--panel-2);border-radius:6px;padding:14px 16px;font-size:16px;line-height:1.5;color:var(--silk)}
+  .guide .now .k{display:block;font:600 10.5px var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--cbt-sky);margin-bottom:4px}
+  .guide .tips{margin:10px 0 0;padding:0;list-style:none;font-size:13.5px;color:var(--silk-dim);display:grid;gap:4px}
+  @media(max-width:860px){.guide{grid-template-columns:1fr}.panel{columns:1}}
+  /* page mode: board card on top across the full width, the round or task below */
+  .card .stage.wide{aspect-ratio:21/9;min-height:360px}
+  @media(max-width:860px){.card .stage.wide{aspect-ratio:4/3;min-height:0}}
+    /* ----- CBT light variant (course.yaml theme: light): CBT colors on white, the stage at 75 percent with the instructions at its right ----- */
+  :root{
+    --board:#F6F7FB; --board-deep:#FFFFFF; --panel:#FFFFFF; --panel-2:#EEF0F8; --line:#DADDEA; --line-2:#C5CAE0;
+    --silk:#1A1D2E; --silk-dim:#5d6178; --copper:#E0B840;
+    --addr:#B8921F; --data:#1F86B5; --ctrl:#D6473C; --alu:#2E9E63; --oper:#5B66C9; --out:#1F7FA8; --led:#2E9E63;
+    --ok:#2E9E63; --bad:#D6473C; --warn:#B8921F; --neon:#1B7F3B;
+    --ink:#1A1D2E; --ink-2:#3a3f5c; --muted:#5d6178; --bg:#FFFFFF; --card:#FFFFFF; --edge:#DADDEA; --edge-2:#C5CAE0; --dim:#5d6178; --silk-2:#3a3f5c;
+    --code-bg:#F4F5FA; --code-ink:#1A1D2E;
+    --net-blue:#1F86B5; --net-green:#2E9E63; --net-amber:#B8921F; --net-purple:#5B66C9; --net-teal:#1E9E8F;
+    --ok-soft:rgba(46,158,99,.10); --bad-soft:rgba(214,71,60,.10); --warn-soft:rgba(184,146,31,.12);
+    --shadow:0 1px 2px rgba(26,29,46,.06);
+    color-scheme:light;
+  }
+  html{background:#FFFFFF}
+  body{background:#FFFFFF;color:var(--silk)}
+  body::before{display:none}
+  a{color:var(--cbt-navy)}
+  h1,h2,h3{color:var(--cbt-navy)}
+  .eyebrow{color:var(--data)}
+  .lede,.muted{color:var(--silk-dim)}
+  .card{background:#FFFFFF;background-image:none;box-shadow:var(--shadow)}
+  .card[data-ref]::after{color:#9a9fbd}
+  .spec{background:var(--line)}
+  .spec div{background:#FFFFFF}
+  .btn{background:#FFFFFF;border-color:var(--line-2);color:var(--cbt-navy)}
+  .btn:hover:not(:disabled){border-color:var(--cbt-navy);background:var(--panel-2)}
+  .btn.primary,.btn.go{background:var(--cbt-gold);border-color:var(--cbt-gold);color:#1a1205}
+  .btn[aria-pressed="true"],.btn.on{border-color:var(--data);color:var(--data);background:#E6F5FB}
+  .feedback{color:var(--silk)}
+  .feedback.ok{background:var(--ok-soft);border-color:rgba(46,158,99,.5)}
+  .feedback.bad{background:var(--bad-soft);border-color:rgba(214,71,60,.5)}
+  .feedback.info{background:rgba(31,134,181,.08);border-color:rgba(31,134,181,.5)}
+  .score .big{color:var(--cbt-navy)}
+  th,table.data th{background:var(--panel-2);color:var(--silk-dim)}
+  td,table.data td{border-bottom:1px solid var(--line)}
+  .caption,.narr{background:var(--panel-2);border-color:var(--line);color:var(--silk)}
+  .caption .t{color:var(--cap,var(--addr))}
+  .reg.on,.reg.flash{background:var(--warn-soft)}
+  .notice li::marker{color:var(--addr)}
+  .legend{color:var(--silk-dim)}
+  .legend i{box-shadow:none}
+  .ptag{color:var(--silk)}
+  footer.foot .byline,.byline{color:var(--cbt-navy)!important;text-shadow:none;font-weight:700}
+  /* landing page cards */
+  html[data-theme="light"] .wk a.item{background:var(--panel-2);border-color:var(--line);color:var(--silk)}
+  html[data-theme="light"] .wk a.item:hover{background:#FBF4DD;border-color:var(--cbt-gold)}
+  html[data-theme="light"] .wk:not(.featured)::before{color:rgba(40,48,104,.07)}
+  html[data-theme="light"] .wk.featured{background:#FFFFFF;border-color:var(--cbt-gold);box-shadow:var(--shadow)}
+  html[data-theme="light"] .wk.featured p{color:var(--silk-dim)!important}
+  .credit{color:var(--cbt-navy)}
+  .foot{color:var(--silk-dim);border-top:1px solid var(--line)}
+  .topbar{box-shadow:0 3px 0 var(--cbt-gold)}
+  /* stage and HUD on a light board */
+  .stage,.stage.flowstage,.card .stage,.stage3d{background:#F3F5FB;border:1px solid var(--line)}
+  .hud .phases,.hud .ticks,.hud .legend,.hud .views{background:rgba(255,255,255,.94);border-color:var(--line);backdrop-filter:none}
+  .phases li{color:var(--silk-dim)}
+  .phases li.on{background:var(--c,var(--cbt-gold));color:#1a1205}
+  .hud .views button{color:var(--cbt-navy)}
+  .hud .views button.on{background:var(--cbt-navy);color:#FFFFFF}
+  .nogl{background:rgba(255,255,255,.9);color:var(--silk)}
+  .tag,.stage3d .label3d{color:var(--silk);text-shadow:none}
+  /* guide: the instructions */
+  .guide ol.steps li{background:#FFFFFF;border-color:var(--line);color:var(--silk)}
+  .guide ol.steps li::before{background:var(--panel-2);color:var(--cbt-navy)}
+  .guide ol.steps li.current{border-color:var(--cbt-gold);background:#FBF4DD}
+  .guide ol.steps li.current::before{background:var(--cbt-gold);color:var(--cbt-navy)}
+  .guide ol.steps li.done{color:var(--silk-dim)}
+  .guide ol.steps li.done::before{background:var(--ok);color:#FFFFFF}
+  .guide ol.steps li b,.guide .now b{color:#8a6a08}
+  .guide .now{background:#E6F5FB;border-left-color:var(--cbt-sky);color:var(--silk)}
+  .guide .now .k{color:var(--data)}
+  .guide .tips{color:var(--silk-dim)}
+  .panel{background:none}
+  /* page-level blocks that pages define after the theme (code panels, scenes): the html attribute wins over the page's own rule */
+  html[data-theme="light"] .code{background:#F4F5FA;border:1px solid var(--line);color:#1A1D2E}
+  html[data-theme="light"] .code .ln.on{background:#FBF4DD;box-shadow:inset 3px 0 0 var(--cbt-gold)}
+  html[data-theme="light"] .token.keyword{color:#5B66C9}html[data-theme="light"] .token.string{color:#1F7FA8}html[data-theme="light"] .token.number{color:#B8921F}
+  html[data-theme="light"] .token.function{color:#2E9E63}html[data-theme="light"] .token.comment{color:#7c819e}html[data-theme="light"] .token.builtin{color:#9a5b00}html[data-theme="light"] .token.operator,html[data-theme="light"] .token.punctuation{color:#3a3f5c}
+  html[data-theme="light"] .flowcard,html[data-theme="light"] .scene,html[data-theme="light"] .stage.flowstage{background:#F3F5FB;border:1px solid var(--line)}
+  html[data-theme="light"] pre,html[data-theme="light"] code{color:var(--silk)}
+  /* side layout: the stage at the left (three quarters), the instructions at its right (one quarter), the panel below */
+  @media(min-width:960px){
+    .app{display:grid;grid-template-columns:minmax(0,3fr) minmax(280px,1fr);gap:0 22px;max-width:1400px;margin:0 auto;padding:0 16px;height:auto;min-height:0}
+    .app>.lab-head{grid-column:1/-1;max-width:none;padding:18px 0 14px}
+    .app>.stage{grid-column:1;grid-row:2;width:100%;height:clamp(420px,70vh,860px);border:1px solid var(--line);border-radius:8px}
+    .app>.guide{grid-column:2;grid-row:2;max-width:none;padding:0;display:block;align-self:start;max-height:clamp(420px,70vh,860px);overflow:auto}
+    .app>.guide h2{margin:0 0 10px;font-size:16px}
+    .app>.guide ol.steps{gap:6px}
+    .app>.guide ol.steps li{font-size:13.5px;padding:7px 8px 7px 40px}
+    .app>.guide .now{margin-top:10px;font-size:14.5px;padding:12px 14px}
+    .app>.guide .tips{font-size:12.5px}
+    .panel{grid-column:1/-1;max-width:none;padding:22px 0 28px}
+    .wrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(280px,1fr);gap:0 22px;max-width:1400px}
+    .wrap>.hero{grid-column:1/-1}
+    .wrap>aside.card{grid-column:1;grid-row:2}
+    .wrap>section.guide{grid-column:2;grid-row:2;padding:0;display:block;align-self:start;max-height:85vh;overflow:auto}
+    .wrap>section.guide h2{margin:0 0 10px;font-size:16px}
+    .wrap>section.guide ol.steps li{font-size:13.5px;padding:7px 8px 7px 40px}
+    .wrap>section.guide .now{margin-top:10px;font-size:14.5px;padding:12px 14px}
+    .wrap>section.card,.wrap>#results,.wrap>section:not(.guide):not(.hero){grid-column:1/-1}
+  }
+  /* ===== end of theme ===== */
+
+  /* page-specific CSS below */
+  /* ---- course data kit: chips, drop zones, dots, charts ---- */
+  .app>.stage.lab,.stage.lab{height:auto;min-height:0;overflow:visible;touch-action:auto;padding:14px;background:#F3F5FB;border:1px solid var(--line);border-radius:8px}
+  @media(min-width:960px){.app>.guide,.wrap>section.guide{max-height:none;overflow:visible}}
+  .credit{flex-basis:auto;margin:0 0 0 auto;font-size:12px;text-shadow:none;color:var(--cbt-navy)}
+  .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .tabs{display:flex;gap:3px;padding:4px;background:#fff;border:1px solid var(--line);border-radius:8px;flex-wrap:wrap}
+  .tabs button{border:0;background:transparent;border-radius:5px;padding:7px 11px;font:600 12px var(--font-mono);color:var(--silk-dim);cursor:pointer;min-height:34px}
+  .tabs button:hover:not(:disabled):not(.on){background:var(--panel-2);color:var(--cbt-navy)}
+  .tabs button.on{background:var(--cbt-navy);color:#fff}
+  .tabs button.done:not(.on){color:var(--ok)}
+  .tabs button.done::after{content:" \2713"}
+  .tabs button:disabled{opacity:.45;cursor:not-allowed}
+  .kchip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--cbt-navy);border-left-width:5px;background:#fff;color:var(--cbt-navy);border-radius:7px;padding:8px 12px 8px 9px;font:600 13px/1.25 var(--font-body);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;text-align:left;min-height:38px;box-shadow:0 1px 2px rgba(26,29,46,.10);transition:box-shadow .15s,background .15s}
+  .kchip::before{content:"";flex:none;width:6px;height:14px;background:radial-gradient(circle,#989890 1px,transparent 1.4px) 0 0/4px 5px}
+  .kchip:hover:not(:disabled){background:#FBF4DD;box-shadow:0 3px 8px rgba(26,29,46,.14)}
+  .kchip[aria-pressed="true"]{background:#FBF4DD;border-color:#B8921F;box-shadow:0 0 0 3px rgba(224,184,64,.45)}
+  .kchip:disabled{opacity:.45;cursor:default;box-shadow:none}
+  .kchip.dragging{opacity:.35}
+  .kghost{position:fixed!important;z-index:999;pointer-events:none;margin:0!important;box-shadow:0 12px 26px rgba(26,29,46,.28)!important;transform:rotate(-2deg);background:#FBF4DD!important;opacity:.97}
+  .kzone{border:2px dashed var(--line-2);border-radius:9px;background:#fff;padding:8px 10px;min-height:58px;transition:border-color .15s,background .15s;position:relative;min-width:0}
+  .kzone>.zk{display:block;font:600 10.5px var(--font-mono);letter-spacing:.06em;color:var(--silk-dim);margin-bottom:5px;text-transform:uppercase}
+  .kzone.good{border-color:var(--ok);border-style:solid;background:#F0F9F4}
+  .kzone.badz{border-color:var(--bad);border-style:solid;background:#FDF3F2}
+  .kzone.can{border-color:#B8921F;background:#FFFBEF;cursor:pointer}
+  .kzone.over{border-color:var(--cbt-navy);border-style:solid;background:#FBF4DD}
+  .shelf{display:flex;flex-wrap:wrap;gap:7px}
+  .dots{position:relative;width:100%;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .dots canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:pan-y}
+  .dots canvas:focus-visible{outline:2px solid var(--cbt-navy);outline-offset:-3px}
+  .dlab{position:absolute;transform:translate(-50%,0);text-align:center;font:600 12px/1.25 var(--font-body);color:var(--silk);pointer-events:none;white-space:nowrap;background:rgba(255,255,255,.86);border-radius:4px;padding:1px 5px}
+  .dlab small{display:block;font:500 11px var(--font-mono);color:var(--silk-dim)}
+  .chart{width:100%;background:#fff;border:1px solid var(--line);border-radius:8px;position:relative;overflow:hidden}
+  .chart svg.fb{display:block;width:100%;height:100%}
+  .key{display:flex;flex-wrap:wrap;gap:4px 14px;font:500 12px var(--font-body);color:var(--silk)}
+  .key span{display:inline-flex;align-items:center;gap:6px}
+  .key i{width:11px;height:11px;border-radius:50%;background:var(--c);border:1px solid rgba(26,29,46,.25)}
+  .fx{font:600 13px/1.5 var(--font-mono);background:#fff;border:1px solid var(--line);border-left:4px solid #217346;border-radius:5px;padding:8px 10px;color:#14532d;overflow-wrap:anywhere}
+  .fx small{display:block;font:500 12px var(--font-body);color:var(--silk-dim)}
+  .miss{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+  .miss li{position:relative;padding:8px 10px 8px 36px;border:1px solid var(--line);border-radius:6px;font-size:14px;background:#fff}
+  .miss li::before{content:"";position:absolute;left:11px;top:11px;width:13px;height:13px;border:2px solid var(--line-2);border-radius:4px}
+  .miss li.done{background:#F0F9F4;border-color:rgba(46,158,99,.5)}
+  .miss li.done::before{content:"\2713";border-color:var(--ok);background:var(--ok);color:#fff;font:700 12px/13px var(--font-mono);text-align:center}
+  .miss li.now{border-color:var(--cbt-gold);background:#FFFBEF}
+  .say{margin:0;font-size:15px;line-height:1.5}
+  .feedback{font-size:15px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  table.data td,table.data th{white-space:nowrap}
+  .btn{min-height:38px}
+  .libnote{font-size:13px;color:var(--silk);background:#FBF4DD;border-left:4px solid var(--cbt-gold);border-radius:5px;padding:8px 11px;margin:0 0 10px}
+  .app>.lab-head{margin:0}
+  .nowbar{display:none;margin:0 0 10px;padding:9px 12px;border-left:4px solid var(--cbt-sky);border-radius:6px;background:#E6F5FB;font-size:15px;line-height:1.4}
+  .nowbar b{color:#8a6a08}
+  @media(max-width:959px){.nowbar{display:block;position:sticky;top:0;z-index:20;box-shadow:0 3px 10px rgba(26,29,46,.12)}}
+  @media(max-width:860px){.panel{width:100%;overflow:hidden}.scroll-x{max-width:calc(100vw - 32px)}}
+  .wrap>aside.card{padding:16px}
+  .qhead{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+  .qhead h2{font-size:19px;margin:0 0 4px}.qhead .qh{flex:1 1 320px;min-width:0}
+  .qhead p{margin:0;font-size:15.5px;line-height:1.5}
+  .meter{flex:0 0 264px;border:1px solid var(--line);border-radius:9px;padding:9px 12px;background:#F8F9FD}
+  .meter .m1{display:flex;justify-content:space-between;align-items:baseline;font:600 12.5px var(--font-body);color:var(--silk-dim)}
+  .meter .m1 b{font:800 24px/1 var(--font-display);color:var(--cbt-navy);font-variant-numeric:tabular-nums}
+  .meter .tr{height:12px;border-radius:6px;background:#E3E6F3;overflow:hidden;margin:6px 0 7px}
+  .meter .tr i{display:block;height:100%;width:0;border-radius:6px;background:#E0B840;transition:width .6s cubic-bezier(.2,.8,.2,1),background .4s}
+  .meter ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1px 10px;font-size:12px}
+  .meter li{display:flex;justify-content:space-between}.meter li.ok{color:var(--ok);font-weight:700}
+  .tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  .fbar{display:grid;grid-template-columns:62px auto minmax(0,1fr) auto;gap:6px;align-items:center;margin-top:8px}
+  .fbar output{background:#fff;border:1px solid var(--line-2);border-radius:5px;padding:9px 6px;text-align:center;font:700 13px var(--font-mono);color:var(--cbt-navy)}
+  .fbar i{font:italic 600 14px Georgia,serif;color:#217346}
+  .fbar input{width:100%;font-size:16px;height:40px;background:#fff;border-color:var(--line-2)}
+  #sheet{margin-top:8px;border:1px solid var(--line-2);border-radius:6px;background:#fff;max-width:100%;max-height:396px;overflow:auto;position:relative}
+  #sheet .jss_content{overflow:visible;padding:0;max-height:none!important;box-shadow:none}
+  #sheet table.jss_worksheet{font-family:var(--font-mono);font-size:13px;width:auto}
+  #sheet .jss_worksheet>thead>tr>td,#sheet .jss_worksheet>tbody>tr>td:first-child{background:#E8EAF4;color:var(--silk-dim);font-weight:600}
+  #sheet .jss_worksheet>thead>tr>td{position:sticky;top:0;z-index:3}
+  #sheet .jss_worksheet>tbody>tr>td{padding:5px 7px;line-height:1.35;color:var(--silk);height:29px}
+  #sheet td.hd{background:#F4F5FA;font-weight:700;color:var(--cbt-navy)!important}
+  #sheet td.rt{text-align:right!important}#sheet td.lt{text-align:left!important}
+  #sheet td.sp::after{content:"·";display:inline-block;background:#E0B840;color:#1a1205;font-weight:800;border-radius:2px;padding:0 3px}
+  #sheet td.chg{background:#E7F5EC}#sheet td.show{box-shadow:inset 0 0 0 3px #E0B840}
+  #sheet td.cur{box-shadow:inset 0 0 0 2px #217346}
+  #sheet td[data-drop].can{background:#FFFBEF;box-shadow:inset 0 0 0 2px #B8921F}#sheet td[data-drop].over{background:#FBF4DD}
+  table.plain{border-collapse:collapse;font-size:13px}table.plain td,table.plain th{border:1px solid #D5D9E8;min-width:38px;height:30px;white-space:pre;cursor:cell}
+  table.plain th{position:sticky;top:0;z-index:2}table.plain tr>th:first-child{text-align:center}
+  .frbox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:8px;align-items:end;margin-top:8px;padding:10px 12px;border:1px solid var(--cbt-navy);border-radius:8px;background:#F8F9FD}
+  .frbox label{font:600 12.5px var(--font-body);color:var(--silk-dim)}.frbox input,.frbox select{display:block;width:100%;margin-top:3px;height:40px;background:#fff;font-size:16px}
+  .fgrid{display:grid;gap:8px;margin-top:10px}
+  .frow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) 96px;gap:10px;align-items:center;background:#F8F9FD;border:1px solid var(--line);border-radius:8px;padding:9px 12px}
+  .frow input{width:100%;height:42px;font-size:16px;background:#fff;border-color:#217346}
+  .frow output{font:800 19px var(--font-display);color:var(--cbt-navy);text-align:right;overflow-wrap:anywhere}.frow output.er{font:600 12px var(--font-body);color:var(--bad)}
+  .sent{font:600 18px/2.2 var(--font-body);color:var(--cbt-navy);margin:12px 0 0}
+  .sent .kzone{display:inline-flex;vertical-align:middle;min-height:46px;min-width:150px;align-items:center;justify-content:center;padding:3px 8px}
+  .cards{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .logt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-top:10px}
+  .logt .kzone{min-height:112px;font-size:13.5px}
+  .kchip.wrapc{max-width:250px;font-size:13px}
+  .inz .kchip{width:100%;max-width:none;padding:7px 8px 7px 6px}
+  .fx2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+  .fx2 div{background:#F8F9FD;border:1px solid var(--line);border-radius:7px;padding:8px 11px;font-size:12.5px;color:var(--silk-dim)}
+  .fx2 b{display:block;font:800 21px/1.2 var(--font-display);color:var(--cbt-navy);font-variant-numeric:tabular-nums}
+  .copilot{border:1px solid #B9A6E0;border-left:6px solid #6A4FC4;background:#F7F4FD;border-radius:8px;padding:10px 13px;margin-top:10px;font-size:15px}
+  .copilot small{display:block;font:600 12px var(--font-body);color:#5B3FB5;margin-bottom:3px}
+  .two2c{margin-top:6px}
+  .xl{display:block;margin-top:6px;font-size:14px;color:#14532d}
+  @media(max-width:700px){.meter{flex:1 1 100%}.logt{grid-template-columns:1fr}.logt .kzone{min-height:54px}.frow{grid-template-columns:1fr}.frow output{text-align:left}.frbox{grid-template-columns:1fr 1fr}.fx2{grid-template-columns:1fr}.fx2 div{display:flex;justify-content:space-between;align-items:center}.sent{line-height:1.6}}
+  #pre>.fx{margin-top:10px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand-logo" href="https://www.cbt.edu" target="_blank" rel="noopener" aria-label="CBT Technology Institute"><img src="https://raw.githubusercontent.com/luisleon-cbt/items/main/cbt-logo-mark.png" alt="CBT Technology Institute"></a>
+    <div class="crumb"><a href="../index.html"><b>CAP1757</b> Introduction to Data Sciences</a> · Week 1 · Interactive B</div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero split reveal" style="--i:0">
+    <div><span class="eyebrow">CAP1757 · Week 1 · Challenge</span><h1>Clean the ticket log</h1><p class="lede">Rosa's export is messy in all the ways real files are. Repair a live sheet in ten rounds, watch the quality meter climb, and write down what you changed.</p></div>
+    <div class="spec"><div><b>10</b><span>rounds, in cleaning order</span></div><div><b>100</b><span>points</span></div><div><b>10, 7, 4, 2</b><span>points by attempt</span></div><div><b>Undo</b><span>works on every edit</span></div></div>
+  </section>
+  <aside class="card reveal" style="--i:1" id="work">
+    <p class="nowbar" id="nowBar" aria-hidden="true"></p>
+    <div class="bar" style="margin-bottom:10px"><div class="progress" id="prog" style="flex:1;margin:0" aria-hidden="true"></div><span class="score"><span class="big" id="score">0</span><span>points</span></span></div>
+    <div class="qhead">
+      <div class="qh"><h2 id="qTitle" tabindex="-1">Round 1</h2><p id="qText"></p></div>
+      <div class="meter" aria-live="polite"><div class="m1"><span>Data quality</span><b id="mPct">0%</b></div><div class="tr"><i id="mBar"></i></div><ul id="mList"></ul></div>
+    </div>
+    <div id="pre"></div>
+    <div id="sheetbox">
+      <div class="tools" id="tools">
+        <button type="button" class="btn" id="tUndo">Undo</button>
+        <button type="button" class="btn" id="tDel">Delete row</button>
+        <button type="button" class="btn" id="tClear">Clear cell</button>
+        <button type="button" class="btn" id="tFR" aria-expanded="false">Find and replace</button>
+        <button type="button" class="btn" id="tSp" aria-pressed="false">Show hidden spaces</button>
+      </div>
+      <div class="frbox" id="frbox" hidden>
+        <label>Find what<input type="text" id="frA" autocomplete="off"></label><label>Replace with<input type="text" id="frB" autocomplete="off"></label>
+        <label>In<select id="frC"><option value="-1">the whole sheet</option><option value="1">column B, opened_date</option><option value="2">column C, site</option><option value="3">column D, category</option></select></label>
+        <button type="button" class="btn primary" id="frGo">Replace all</button>
+      </div>
+      <div class="fbar"><output id="cellName" aria-label="Selected cell">A2</output><i aria-hidden="true">fx</i><input type="text" id="cellVal" aria-label="Content of the selected cell. Press Enter to write it." autocomplete="off" spellcheck="false"><button type="button" class="btn" id="cellSet">Enter</button></div>
+      <div id="sheet"></div>
+      <p class="hint" id="sheetMsg" style="margin-top:6px" aria-live="polite">Select a cell, then change it in the bar above the sheet, or double-click the cell and type.</p>
+    </div>
+    <div id="post"></div>
+    <div id="fb" aria-live="polite"></div>
+    <div class="stepper"><button class="btn primary" id="btnCheck" type="button">Check my work</button><button class="btn" id="btnShow" type="button" hidden>Show me the fix</button><button class="btn primary" id="btnNext" type="button" hidden>Next round</button><button class="btn" id="btnRestart" type="button">Restart this round</button></div>
+  </aside>
+  <section class="guide reveal" style="--i:2" aria-labelledby="guideTitle">
+    <h2 id="guideTitle">How this challenge works</h2>
+    <ol class="steps" id="howSteps">
+      <li data-h="1">Read the round, then <b>work in the sheet</b>. Click a cell to select it.</li>
+      <li data-h="2">Use the buttons above the sheet, or type in the bar and press <b>Enter</b>. <b>Undo</b> takes back any edit.</li>
+      <li data-h="3">Press <b>Check my work</b>. If something is off, you get a hint and another try.</li>
+      <li data-h="4">Press <b>Next round</b>. The next round starts from a correctly repaired sheet.</li>
+    </ol>
+    <div>
+      <div class="now" aria-live="polite"><span class="k">Do this now</span><span id="nowText"></span></div>
+      <ul class="tips"><li>These 20 rows come from the real export of 1,212 rows, with six of its columns.</li><li>On a phone, tap a cell and use the bar above the sheet. Drag cards, or tap a card and then tap its place.</li></ul>
+    </div>
+    <div class="card" style="margin-top:12px;padding:12px 14px"><h3>Your cleaning log</h3><ul class="notice" id="mylog"><li>Every repair you finish is written here.</li></ul></div>
+  </section>
+  <section class="card" id="results" hidden style="margin-top:14px">
+    <h2>Your results</h2>
+    <div class="scroll-x"><table class="data" id="resTable"></table></div>
+    <p class="say" id="resSay" style="margin-top:12px"></p>
+    <div class="stepper"><button class="btn primary" id="btnAgain" type="button">Try again from round 1</button></div>
+  </section>
+</main>
+<footer class="foot">CBT Technology Institute · Flagler Campus · CAP1757 Introduction to Data Sciences<div class="byline">By Professor De Leon</div></footer>
+
+<script>
+(function () {
+"use strict";
+// ---- course data kit: shared helpers for drag, dots, and charts. Everything also works when a library does not load. ----
+const $ = s => document.querySelector(s), $$ = s => Array.from(document.querySelectorAll(s));
+const hasGSAP = typeof window.gsap !== 'undefined';
+if (hasGSAP && window.Flip) gsap.registerPlugin(Flip);
+const calm = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const pct = (a, b) => b ? (100 * a / b).toFixed(1) + '%' : 'n/a';
+const num = n => n.toLocaleString('en-US');
+const mean = a => a.reduce((s, v) => s + v, 0) / a.length;
+const median = a => { const b = a.slice().sort((x, y) => x - y), m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
+const shuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+function guide(stepNo, nowHtml) {
+  $$('#howSteps li').forEach(li => { const n = +li.dataset.h; li.classList.toggle('done', n < stepNo); li.classList.toggle('current', n === stepNo); });
+  if (nowHtml) { $('#nowText').innerHTML = nowHtml; const b = $('#nowBar'); if (b) b.innerHTML = nowHtml; }
+}
+function pop(el) { if (el && hasGSAP && !calm) gsap.fromTo(el, {scale: .86}, {scale: 1, duration: .45, ease: 'back.out(2.6)', clearProps: 'transform'}); }
+function shake(el) { if (el && hasGSAP && !calm) gsap.fromTo(el, {x: -7}, {x: 0, duration: .5, ease: 'elastic.out(1.4,.3)', clearProps: 'transform'}); }
+
+// Drag a .kchip onto a [data-drop] zone. Tap or Enter selects a chip, then tap or Enter on a zone places it.
+function DragKit(root, o) {
+  let sel = null, st = null, supp = false;
+  const zones = () => Array.from(root.querySelectorAll('[data-drop]'));
+  const ok = (c, z) => !o.accept || o.accept(c, z);
+  function mark(c) {
+    zones().forEach(z => {
+      const a = !!c && ok(c, z); z.classList.toggle('can', a);
+      if (a) { z.tabIndex = 0; z.setAttribute('role', 'button'); } else if (z.tagName !== 'BUTTON') { z.removeAttribute('tabindex'); z.removeAttribute('role'); }
+    });
+  }
+  function select(c) {
+    if (sel) sel.setAttribute('aria-pressed', 'false');
+    sel = c === sel ? null : c; if (sel) sel.setAttribute('aria-pressed', 'true');
+    mark(sel); if (o.onSelect) o.onSelect(sel);
+  }
+  function clear() { if (sel) { sel.setAttribute('aria-pressed', 'false'); sel = null; } mark(null); }
+  root.addEventListener('pointerdown', e => {
+    const c = e.target.closest('.kchip'); if (!c || c.disabled || e.button > 0 || !root.contains(c)) return;
+    st = {c, x: e.clientX, y: e.clientY, id: e.pointerId, g: null, over: null};
+  });
+  function end(drop) {
+    if (!st) return; const s = st; st = null; cancelAnimationFrame(s.raf);
+    if (!s.g) return;
+    s.g.remove(); s.c.classList.remove('dragging'); mark(null); zones().forEach(z => z.classList.remove('over'));
+    supp = true; setTimeout(() => { supp = false; }, 60);
+    if (drop && s.over) { clear(); o.onDrop(s.c, s.over); }
+  }
+  window.addEventListener('pointermove', e => {
+    if (!st || e.pointerId !== st.id) return;
+    if (!st.g) {
+      if (Math.hypot(e.clientX - st.x, e.clientY - st.y) < 7) return;
+      clear(); const r = st.c.getBoundingClientRect();
+      st.g = st.c.cloneNode(true); st.g.removeAttribute('id'); st.g.classList.add('kghost'); st.g.style.width = r.width + 'px'; document.body.appendChild(st.g);
+      st.dx = st.x - r.left; st.dy = st.y - r.top; st.c.classList.add('dragging'); mark(st.c); st.cy = e.clientY;
+      const auto = () => { if (!st) return; if (st.cy < 60) window.scrollBy(0, -9); else if (st.cy > innerHeight - 60) window.scrollBy(0, 9); st.raf = requestAnimationFrame(auto); }; auto();
+    }
+    e.preventDefault(); st.cy = e.clientY;
+    st.g.style.left = (e.clientX - st.dx) + 'px'; st.g.style.top = (e.clientY - st.dy) + 'px';
+    const t = document.elementFromPoint(e.clientX, e.clientY), z = t && t.closest('[data-drop]');
+    const good = z && root.contains(z) && ok(st.c, z) ? z : null;
+    if (good !== st.over) { if (st.over) st.over.classList.remove('over'); st.over = good; if (good) good.classList.add('over'); }
+  }, {passive: false});
+  window.addEventListener('pointerup', () => end(true));
+  window.addEventListener('pointercancel', () => end(false));
+  root.addEventListener('click', e => {
+    if (supp) { supp = false; e.stopImmediatePropagation(); e.preventDefault(); return; }
+    const z0 = e.target.closest('[data-drop]'), c = e.target.closest('.kchip');
+    if (sel && z0 && c !== sel && ok(sel, z0)) { const s = sel; clear(); o.onDrop(s, z0); return; }
+    if (c && root.contains(c) && !c.disabled) select(c);
+  });
+  root.addEventListener('keydown', e => {
+    const z = e.target;
+    if (sel && z.matches && z.matches('[data-drop]') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); const s = sel; clear(); o.onDrop(s, z); }
+    else if (e.key === 'Escape') clear();
+  });
+  return {clear};
+}
+
+// A canvas of dots, one per row of data. Every dot keeps its identity while it moves.
+function Dots(host, o) {
+  const cv = document.createElement('canvas'), g = cv.getContext('2d'); host.appendChild(cv);
+  let n = 0, W = 0, H = 0, P = [], raf = 0, sel = -1, layout = null, t0 = 0;
+  const dur = 900, api = {host, cv};
+  function size() { const d = Math.min(2, devicePixelRatio || 1); W = Math.max(50, host.clientWidth); H = Math.max(50, host.clientHeight); cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); }
+  function one(p) {
+    g.globalAlpha = p.dim ? .25 : 1; g.beginPath(); g.arc(p.x, p.y, p.r, 0, 6.2832);
+    if (p.hollow) { g.lineWidth = 1.6; g.strokeStyle = p.c; g.stroke(); } else { g.fillStyle = p.c; g.fill(); }
+    g.globalAlpha = 1;
+  }
+  function draw() {
+    g.clearRect(0, 0, W, H);
+    for (const p of P) if (p.dim) one(p);
+    for (const p of P) if (!p.dim) one(p);
+    if (sel >= 0 && P[sel]) { const p = P[sel]; g.lineWidth = 3; g.strokeStyle = '#E0B840'; g.beginPath(); g.arc(p.x, p.y, p.r + 4.5, 0, 7); g.stroke(); g.lineWidth = 1.5; g.strokeStyle = '#1B2150'; g.beginPath(); g.arc(p.x, p.y, p.r + 2, 0, 7); g.stroke(); }
+    if (api.extra) api.extra(g, W, H);
+  }
+  function settle() { raf = 0; draw(); if (api.done) { const f = api.done; api.done = null; f(); } }
+  function frame(now) {
+    const t = now - t0; let busy = false;
+    for (const p of P) {
+      const k = Math.max(0, Math.min(1, (t - p.d) / dur)), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; if (k < 1) busy = true;
+      p.x = p.sx + (p.tx - p.sx) * e; p.y = p.sy + (p.ty - p.sy) * e - Math.sin(Math.PI * k) * p.b; p.r = p.sr + (p.tr - p.sr) * e;
+      if (k > .35 && p.nc) { p.c = p.nc; p.hollow = p.nh; p.dim = p.nd; p.nc = null; }
+    }
+    if (busy) { draw(); raf = requestAnimationFrame(frame); } else settle();
+  }
+  // fn(W, H) returns {pos: [[x, y, r]...], color: i => css, hollow: i => bool, dim: i => bool, labels: [{x, y, html}], extra: (g, W, H) => draws an axis}
+  api.show = (fn, animate) => {
+    layout = fn; size(); const L = fn(W, H); n = L.pos.length;
+    if (P.length !== n) P = L.pos.map((q, i) => P[i] || {x: W / 2 + (Math.random() - .5) * W * .5, y: H / 2 + (Math.random() - .5) * H * .5, r: 1, c: '#A9AFC8'});
+    const go = animate !== false && !calm && !document.hidden;
+    P.forEach((p, i) => {
+      const q = L.pos[i]; p.sx = p.x; p.sy = p.y; p.sr = p.r; p.tx = q[0]; p.ty = q[1]; p.tr = q[2]; p.d = go ? (i * 37 % 100) * 4.5 : 0; p.b = Math.min(40, Math.hypot(p.tx - p.x, p.ty - p.y) * .12);
+      p.nc = L.color(i); p.nh = !!(L.hollow && L.hollow(i)); p.nd = !!(L.dim && L.dim(i));
+      if (!go) { p.x = p.tx; p.y = p.ty; p.r = p.tr; p.c = p.nc; p.hollow = p.nh; p.dim = p.nd; p.nc = null; }
+    });
+    host.querySelectorAll('.dlab').forEach(x => x.remove());
+    (L.labels || []).forEach(l => {
+      const d = document.createElement('div'); d.className = 'dlab'; d.innerHTML = l.html; d.style.top = l.y + 'px'; host.appendChild(d);
+      const w = d.offsetWidth / 2 + 2; d.style.left = Math.max(w, Math.min(W - w, l.x)) + 'px';
+      if (go && hasGSAP) gsap.from(d, {opacity: 0, duration: .5, delay: .8});
+    });
+    api.extra = L.extra || null; cancelAnimationFrame(raf);
+    if (go) { t0 = performance.now(); raf = requestAnimationFrame(frame); } else settle();
+  };
+  api.recolor = (color, hollow, dim) => {
+    P.forEach((p, i) => { const c = color(i), h = !!(hollow && hollow(i)), d = !!(dim && dim(i)); if (p.nc) { p.nc = c; p.nh = h; p.nd = d; } else { p.c = c; p.hollow = h; p.dim = d; } });
+    if (!raf) draw();
+  };
+  api.select = i => { sel = i; if (!raf) draw(); };
+  api.at = i => P[i];
+  api.near = (x, y, max) => { let b = -1, bd = max; P.forEach((p, i) => { const d = Math.hypot(p.x - x, p.y - y); if (d < bd) { bd = d; b = i; } }); return b; };
+  if (o && o.onPick) {
+    cv.tabIndex = 0; cv.setAttribute('role', 'application'); cv.setAttribute('aria-label', o.label); cv.style.cursor = 'pointer';
+    cv.addEventListener('click', e => { const r = cv.getBoundingClientRect(), i = api.near(e.clientX - r.left, e.clientY - r.top, 16); if (i >= 0) { api.select(i); o.onPick(i); } });
+    cv.addEventListener('keydown', e => {
+      const v = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1]}[e.key]; if (!v || !n) return; e.preventDefault();
+      if (sel < 0) { api.select(0); o.onPick(0); return; }
+      const a = P[sel]; let b = -1, bd = 1e9;
+      P.forEach((p, i) => { if (i === sel) return; const dx = p.x - a.x, dy = p.y - a.y, f = dx * v[0] + dy * v[1], s = Math.abs(dx * v[1]) + Math.abs(dy * v[0]); if (f > 1 && f + 2.2 * s < bd) { bd = f + 2.2 * s; b = i; } });
+      if (b >= 0) { api.select(b); o.onPick(b); }
+    });
+  }
+  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (layout && host.offsetParent !== null) { const was = api.done; api.done = null; api.show(layout, false); api.done = was; } }, 120); });
+  return api;
+}
+// Positions for groups of rows: each group becomes a round cluster. groups: [{name, html, rows: [i...]}]
+function clusters(groups, W, H, opt) {
+  opt = opt || {}; const k = groups.length, lab = opt.lab || 38, top = opt.top || 6; let best = null;
+  const big = Math.max.apply(null, groups.map(g => g.rows.length).concat(1));
+  for (let cols = 1; cols <= k; cols++) {
+    const rows = Math.ceil(k / cols), cw = W / cols, ch = (H - top) / rows - lab, s = Math.min(cw * .47, ch * .49) / Math.sqrt(big + 1);
+    if (cw >= (opt.minw || 88) || cols === 1) if (!best || s > best.s) best = {s, cols, cw, ch: ch + lab};
+  }
+  const s = Math.min(best.s, opt.maxs || 9), r = Math.max(1.5, Math.min(6, s * .78)), R = s * Math.sqrt(big + 1), pos = [], labels = [];
+  groups.forEach((gr, j) => {
+    const row = Math.floor(j / best.cols), inRow = Math.min(best.cols, k - row * best.cols), cx = W / 2 + ((j % best.cols) - (inRow - 1) / 2) * best.cw, cy = top + row * best.ch + (best.ch - lab) / 2;
+    gr.rows.forEach((i, m) => { const a = m * 2.399963, q = s * Math.sqrt(m + .5); pos[i] = [cx + q * Math.cos(a), cy + q * Math.sin(a), r]; });
+    if (gr.html) labels.push({x: cx, y: Math.min(cy + (best.ch - lab) / 2 + 1, cy + R + 5), html: gr.html});
+  });
+  return {pos, labels};
+}
+
+// One chart description, drawn by ECharts, or as plain SVG when ECharts does not load.
+// spec: {kind: 'bar' | 'line' | 'scatter' | 'pie', cats, series: [{name, values, color, colors}], min, max, xName, yName, title, unit, labels, legend, onPick(i), pts, rot, every, hist, heavy, shadow, grid}
+const PIE = ['#1F86B5', '#C98A00', '#5B4FC0', '#8fb7cc', '#A9AFC8', '#283068', '#e3c983', '#b5aee8'];
+function Chart(host) {
+  const E = window.echarts; let ch = null, spec = null; const api = {host};
+  const show = v => v == null ? '' : num(Math.round(v * 10) / 10) + ((spec && spec.unit) || '');
+  function nice(v) { if (v <= 0) return 1; const p = Math.pow(10, Math.floor(Math.log10(v))), m = v / p; return [1, 1.2, 1.6, 2, 2.4, 3, 4, 5, 6, 8, 10].find(q => m <= q + 1e-9) * p; }
+  function top(s) { if (s.max != null) return s.max; const all = s.kind === 'scatter' ? s.pts.map(p => p[1]) : [].concat.apply([], s.series.map(x => x.values)); return nice(Math.max.apply(null, all.concat(.0001)) * 1.04); }
+  function wrap(t, w) { const out = []; String(t).split(' ').forEach(x => { if (out.length && (out[out.length - 1] + ' ' + x).length <= w) out[out.length - 1] += ' ' + x; else out.push(x); }); return out; }
+  const gridOf = s => { const n = host.clientWidth < 430; return Object.assign({left: n ? 56 : 64, right: n ? 10 : 18, top: n && (s.title || '').length > 40 ? 64 : 46, bottom: 62}, s.grid || {}); };
+  function ec(s) {
+    const narrow = host.clientWidth < 430, ink = '#1A1D2E', dim = '#5d6178';
+    const o = {animationDuration: calm ? 0 : 600, animationDurationUpdate: calm ? 0 : 600, textStyle: {fontFamily: 'Figtree, Arial, sans-serif', color: ink}, grid: gridOf(s),
+      title: {show: !!s.title, text: s.title || '', left: 12, top: 10, textStyle: {fontSize: narrow ? 13 : 15, fontWeight: 700, color: '#283068', width: host.clientWidth - 24, overflow: 'break'}},
+      tooltip: {trigger: s.kind === 'scatter' || s.kind === 'pie' ? 'item' : 'axis', confine: true, axisPointer: {type: s.kind === 'line' ? 'line' : 'shadow'}, valueFormatter: show},
+      legend: {show: !!s.legend, bottom: 2, icon: 'roundRect', itemWidth: 12, itemHeight: 12, textStyle: {color: ink, fontSize: 12}}};
+    if (s.kind === 'pie') { o.xAxis = []; o.yAxis = []; o.series = [{type: 'pie', radius: '60%', center: ['50%', '55%'], itemStyle: {borderColor: '#fff', borderWidth: 2}, label: {color: ink, fontSize: 11}, data: s.cats.map((c, i) => ({name: c, value: s.series[0].values[i], itemStyle: {color: PIE[i % 8]}}))}]; return o; }
+    o.yAxis = {type: 'value', min: s.min || 0, max: top(s), name: s.yName || '', nameLocation: 'middle', nameGap: narrow ? 40 : 46, nameTextStyle: {color: ink, fontSize: 12, fontWeight: 600}, axisLabel: {color: dim, fontSize: 11, formatter: show}, splitLine: {lineStyle: {color: s.heavy ? '#8d93b5' : '#E7E9F3', width: s.heavy ? 2 : 1}}};
+    const xn = {name: s.xName || '', nameLocation: 'middle', nameTextStyle: {color: ink, fontSize: 12, fontWeight: 600}};
+    if (s.kind === 'scatter') { o.xAxis = Object.assign({type: 'value', nameGap: 28, axisLabel: {color: dim, fontSize: 11}, splitLine: {show: false}}, xn); o.series = [{type: 'scatter', data: s.pts, symbolSize: 6, itemStyle: {color: 'rgba(31,134,181,.45)'}}]; return o; }
+    o.xAxis = Object.assign({type: 'category', data: s.cats, nameGap: s.rot ? 46 : 32, axisTick: {show: false}, axisLine: {lineStyle: {color: '#C5CAE0'}}, axisLabel: {color: ink, fontSize: narrow ? 10 : 12, interval: s.every ? (i => i % s.every === 0) : (s.kind === 'line' ? 'auto' : 0), rotate: s.rot || 0, formatter: v => s.kind === 'line' || s.rot ? v : wrap(v, narrow ? 8 : 13).join('\n')}}, xn);
+    o.series = s.series.map(q => ({name: q.name, type: s.kind, data: q.values.map((v, i) => ({value: v, itemStyle: q.colors ? {color: q.colors[i]} : undefined})), color: q.color || '#1F86B5', barMaxWidth: s.hist ? 400 : 56, barCategoryGap: s.hist ? '3%' : '32%', barGap: '8%',
+      itemStyle: Object.assign({borderRadius: s.hist ? 0 : [4, 4, 0, 0]}, s.shadow ? {shadowBlur: 12, shadowOffsetX: 8, shadowOffsetY: 6, shadowColor: 'rgba(0,0,0,.45)'} : {}), lineStyle: {width: 2.5}, symbolSize: 8,
+      label: {show: s.labels !== false && s.kind === 'bar', position: 'top', color: ink, fontSize: narrow ? 10 : 12, fontWeight: 600, formatter: p => show(p.value)}, cursor: s.onPick ? 'pointer' : 'default'}));
+    return o;
+  }
+  function fb(s) {
+    const W = Math.max(280, host.clientWidth), H = Math.max(120, host.clientHeight), G = gridOf(s), pw = W - G.left - G.right, ph = H - G.top - G.bottom, lo = s.min || 0, hi = s.kind === 'pie' ? 1 : top(s), y = v => G.top + ph * (1 - (v - lo) / (hi - lo)); let h = '';
+    const T = (x, yy, t, a) => '<text x="' + x + '" y="' + yy + '" font-size="11" fill="#1A1D2E" ' + (a || '') + '>' + esc(t) + '</text>';
+    if (s.title) wrap(s.title, Math.floor(W / 8)).forEach((t, i) => { h += T(12, 20 + i * 15, t, 'font-weight="700"'); });
+    if (s.kind === 'pie') {
+      const v = s.series[0].values, tot = v.reduce((a, b) => a + b, 0), R = Math.min(W, H) * .29, cx = W / 2, cy = H * .55; let a = -Math.PI / 2;
+      v.forEach((q, i) => { const b = a + 2 * Math.PI * q / tot, m = (a + b) / 2; h += '<path d="M' + cx + ' ' + cy + 'L' + (cx + R * Math.cos(a)) + ' ' + (cy + R * Math.sin(a)) + 'A' + R + ' ' + R + ' 0 ' + (b - a > Math.PI ? 1 : 0) + ' 1 ' + (cx + R * Math.cos(b)) + ' ' + (cy + R * Math.sin(b)) + 'Z" fill="' + PIE[i % 8] + '" stroke="#fff" stroke-width="2"/>' + T(cx + (R + 12) * Math.cos(m), cy + (R + 12) * Math.sin(m), s.cats[i], 'text-anchor="' + (Math.cos(m) < 0 ? 'end' : 'start') + '"'); a = b; });
+    } else {
+      for (let i = 0; i <= 4; i++) { const v = lo + (hi - lo) * i / 4; h += '<line x1="' + G.left + '" x2="' + (W - G.right) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="' + (s.heavy ? '#8d93b5' : '#E7E9F3') + '" stroke-width="' + (s.heavy ? 2 : 1) + '"/>' + T(G.left - 7, y(v) + 4, show(v), 'text-anchor="end"'); }
+      if (s.yName) h += T(0, 0, s.yName, 'text-anchor="middle" font-weight="600" transform="translate(14,' + (G.top + ph / 2) + ') rotate(-90)"');
+      if (s.xName) h += T(G.left + pw / 2, H - (s.legend ? 22 : 8), s.xName, 'text-anchor="middle" font-weight="600"');
+      if (s.kind === 'scatter') { const mx = nice(Math.max.apply(null, s.pts.map(p => p[0]))); h += s.pts.map(p => '<circle cx="' + (G.left + pw * p[0] / mx) + '" cy="' + y(p[1]) + '" r="3" fill="rgba(31,134,181,.45)"/>').join(''); for (let i = 0; i <= 4; i++) h += T(G.left + pw * i / 4, G.top + ph + 16, num(mx * i / 4), 'text-anchor="middle"'); }
+      else {
+        const k = s.cats.length, bw = pw / k, m = s.series.length, ev = s.every || (s.kind === 'line' ? Math.ceil(k / 8) : 1);
+        s.cats.forEach((c, i) => { if (i % ev) return; const x = G.left + bw * (i + .5); if (s.rot) h += T(0, 0, c, 'text-anchor="end" transform="translate(' + x + ',' + (G.top + ph + 14) + ') rotate(-' + s.rot + ')"'); else wrap(c, Math.max(5, Math.floor(bw * ev / 6.5))).forEach((t, q) => { h += T(x, G.top + ph + 15 + q * 12, t, 'text-anchor="middle"'); }); });
+        s.series.forEach((q, j) => {
+          if (s.kind === 'line') { h += '<polyline fill="none" stroke="' + (q.color || '#1F86B5') + '" stroke-width="2.5" points="' + q.values.map((v, i) => (G.left + bw * (i + .5)) + ',' + y(v)).join(' ') + '"/>'; return; }
+          q.values.forEach((v, i) => { const gap = s.hist ? .02 : .16, w = bw * (1 - 2 * gap) / m, x = G.left + bw * (i + gap) + w * j, yy = y(Math.max(lo, v || 0)); h += '<rect data-i="' + i + '" x="' + (x + 1) + '" y="' + yy + '" width="' + Math.max(1, w - 2) + '" height="' + Math.max(0, G.top + ph - yy) + '" rx="' + (s.hist ? 0 : 3) + '" fill="' + (q.colors ? q.colors[i] : q.color || '#1F86B5') + '"' + (s.shadow ? ' style="filter:drop-shadow(8px 6px 6px rgba(0,0,0,.45))"' : '') + '/>'; if (s.labels !== false && v != null) h += T(x + w / 2, yy - 4, show(v), 'text-anchor="middle" font-weight="600"'); });
+        });
+      }
+    }
+    if (s.legend && s.kind !== 'pie') { let x = G.left; s.series.forEach(q => { h += '<rect x="' + x + '" y="' + (H - 15) + '" width="10" height="10" rx="2" fill="' + (q.color || '#1F86B5') + '"/>' + T(x + 14, H - 6, q.name); x += 24 + q.name.length * 6.6; }); }
+    host.querySelectorAll('svg.fb').forEach(e => e.remove());
+    host.insertAdjacentHTML('beforeend', '<svg class="fb" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(s.title || 'Chart') + '">' + h + '</svg>');
+    if (s.onPick) host.querySelectorAll('rect[data-i]').forEach(r => { r.style.cursor = 'pointer'; r.addEventListener('click', () => s.onPick(+r.dataset.i)); });
+  }
+  api.draw = s => {
+    spec = s; host.setAttribute('data-kind', s.kind);
+    if (E) {
+      try {
+        if (!ch) { ch = E.init(host, null, {renderer: 'svg'}); ch.on('click', p => { if (spec.onPick && p.dataIndex != null) spec.onPick(p.dataIndex); }); } else ch.resize();
+        ch.setOption(ec(s), {replaceMerge: ['series', 'xAxis', 'yAxis']}); return;
+      } catch (err) { if (ch) { ch.dispose(); ch = null; } }
+    }
+    fb(s);
+  };
+  api.geom = () => { const G = gridOf(spec); return {G, pw: host.clientWidth - G.left - G.right, ph: host.clientHeight - G.top - G.bottom, top: top(spec)}; };
+  api.spec = () => spec; api.ec = () => ch;
+  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (spec && host.offsetParent !== null) api.draw(spec); }, 140); });
+  (window.__charts = window.__charts || []).push(api); return api;
+}
+
+// ---- data: 20 rows of the raw export (six columns), with its errors. Row 1 of the sheet holds the column names. ----
+const HEAD = ['ticket_id', 'opened_date', 'site', 'category', 'minutes', 'missed_sla'];
+const RAW = [["T-1002", "2026-08-31", "Doral", "Password", "248", "No"],
+  ["T-1003", "2026-08-31", "Hialeah", "Printer", "-18", "No"],
+  ["T-1004", "2026-08-31", "Hialeah", "Printer", "126", "No"],
+  ["T-1010", "2026-08-31", "Kendall", "Email", "123", "No"],
+  ["T-1055", "2026.09.02", "Hialeah", "Network", "65", "Yes"],
+  ["T-1113", "2026-09-07", "Hialeah, FL", "Network", "122", "Yes"],
+  ["T-1131", "2026-09-08", "Hileah", "Network", "396", "Yes"],
+  ["T-1146", "2026.09.10", "Doral", "Network", "25", "No"],
+  ["T-1161", "2026-09-11", "Hialeah ", "Software", "86", "Yes"],
+  ["T-1191", "2026.09.14", "Miami Gardens", "Printer", "111", "Yes"],
+  ["T-1243", "2026-09-17", "Hialeah ", "Printer", "179", "No"],
+  ["T-1146", "2026.09.10", "Doral", "Network", "25", "No"],
+  ["T-1260", "2026-09-18", "Hialeah", "Network", "150", "No"],
+  ["T-1277", "2026-09-21", "Doral", "Password", "37", "No"],
+  ["T-1309", "2026-09-23", "Hileah", "Printer", "15", "No"],
+  ["T-1333", "2026-09-24", "Miami Gardens", "Hardware", "", "No"],
+  ["T-1388", "2026-09-28", "Hialeah, FL", "Printer", "131", "No"],
+  ["T-1260", "2026-09-18", "Hialeah", "Network", "150", "No"],
+  ["T-1406", "2026-09-30", "Homestead", "Hardware", "239", "No"],
+  ["T-1498", "2026-10-07", "Miami Gardens", "Printer", "3855", "Yes"]];
+const TRUTH = {}; RAW.forEach(r => { TRUTH[r[0]] = {date: r[1].replace(/\./g, '-'), site: /^H(ia|i)leah/.test(r[2]) ? 'Hialeah' : r[2], min: r[4] === '' || +r[4] < 0 ? '' : r[4], cat: r[3], miss: r[5]}; });
+const SITES = ['Doral', 'Hialeah', 'Homestead', 'Kendall', 'Miami Gardens'];
+const copy = a => a.map(r => r.slice());
+const colL = c => 'ABCDEF'[c];
+
+// ---- the cleaned states: what the sheet looks like at the start of each round ----
+const FIX = {
+  dup: d => d.filter((r, i) => d.findIndex(q => q.join('|') === r.join('|')) === i),
+  spell: d => d.map(r => { const q = r.slice(); if (q[2] === 'Hileah' || q[2] === 'Hialeah, FL') q[2] = 'Hialeah'; return q; }),
+  space: d => d.map(r => r.map(v => v.trim())),
+  date: d => d.map(r => { const q = r.slice(); q[1] = q[1].replace(/\./g, '-'); return q; }),
+  neg: d => d.map(r => { const q = r.slice(); if (q[4] !== '' && +q[4] < 0) q[4] = ''; return q; })
+};
+const BASE = [copy(RAW)]; ['dup', 'spell', 'space', 'date', 'neg'].forEach(k => BASE.push(FIX[k](copy(BASE[BASE.length - 1])))); const CLEAN = BASE[5];
+const LAST = CLEAN.length + 1;
+function issues(d) {
+  const ids = d.map(r => r[0]);
+  return {Duplicates: ids.filter((v, i) => ids.indexOf(v) !== i).length, Spelling: d.filter(r => SITES.indexOf(String(r[2]).trim()) < 0).length, 'Hidden spaces': d.filter(r => r.some(v => String(v) !== String(v).trim())).length, 'Text dates': d.filter(r => !/^\d{4}-\d\d-\d\d$/.test(String(r[1]).trim())).length, 'Impossible times': d.filter(r => r[4] !== '' && !(+r[4] >= 0)).length,
+    'Guessed values': d.filter(r => { const t = TRUTH[r[0]]; return t && t.min === '' && r[4] !== '' && +r[4] >= 0; }).length};
+}
+const TOTAL = Object.values(issues(RAW)).reduce((a, b) => a + b, 0);
+
+// ---- a small formula engine for the functions of this week (the results are computed here, not by the grid library) ----
+function xl(f, d) {
+  const m = /^=\s*([A-Za-z]+)\s*\(([\s\S]*)\)\s*$/.exec(f.trim()); if (!f.trim()) return {e: ''}; if (f.trim()[0] !== '=') return {e: 'Start with ='}; if (!m) return {e: 'Write =NAME(range)'};
+  const fn = m[1].toUpperCase(), args = []; let cur = '', q = false; for (const ch of m[2]) { if (ch === '"') q = !q; if (ch === ',' && !q) { args.push(cur); cur = ''; } else cur += ch; } args.push(cur); if (q) return {e: 'Close the quotation marks'};
+  const FN = ['COUNTIF', 'COUNTBLANK', 'COUNTA', 'COUNT', 'AVERAGE', 'MEDIAN', 'MIN', 'MAX', 'SUM']; if (FN.indexOf(fn) < 0) return {e: '#NAME? Check the function name'};
+  const r = /^\s*\$?([A-Fa-f])\$?(\d*)\s*:\s*\$?([A-Fa-f])\$?(\d*)\s*$/.exec(args[0]); if (!r) return {e: 'Give a range such as C2:C' + (d.length + 1)};
+  if (r[1].toUpperCase() !== r[3].toUpperCase()) return {e: 'Use one column'};
+  const c = 'ABCDEF'.indexOf(r[1].toUpperCase()), a = r[2] ? +r[2] : 1, b = r[4] ? +r[4] : 1e3, all = [HEAD].concat(d), cells = all.slice(Math.max(0, Math.min(a, b) - 1), Math.max(a, b)).map(x => String(x[c]));
+  const nums = cells.filter(v => v !== '' && !isNaN(v)).map(Number), whole = !r[2] && !r[4];
+  let v; if (fn === 'COUNTIF') { if (args.length < 2 || !args[1].trim()) return {e: 'Add what to count, after a comma'}; let k = args[1].trim(); if (!/^".*"$/.test(k) && isNaN(k)) return {e: '#NAME? Put text in quotation marks'}; k = k.replace(/^"|"$/g, ''); v = cells.filter(x => x.toLowerCase() === k.toLowerCase()).length; }
+  else if (args.length > 1) return {e: 'Only one range is needed'};
+  else if (fn === 'COUNTBLANK') { if (whole) return {e: 'A whole column has about a million blank cells. Use E2:E' + (d.length + 1)}; v = Math.max(a, b) - Math.min(a, b) + 1 - cells.filter(x => x !== '').length; }
+  else if (fn === 'COUNTA') v = cells.filter(x => x !== '').length; else if (fn === 'COUNT') v = nums.length;
+  else if (!nums.length) return {e: '#DIV/0! No numbers in this range'};
+  else v = fn === 'AVERAGE' ? mean(nums) : fn === 'MEDIAN' ? median(nums) : fn === 'MIN' ? Math.min.apply(null, nums) : fn === 'MAX' ? Math.max.apply(null, nums) : nums.reduce((x, y) => x + y, 0);
+  return {v, fn, c, a, b, whole};
+}
+
+// ---- the sheet: Jspreadsheet when it loads, a plain table when it does not. SH is always the truth. ----
+let SH = copy(RAW), undo = [], cur = [1, 0], spaces = false, lock = false, changed = {};
+const Grid = (function () {
+  const host = $('#sheet'); let ws = null, busy = false;
+  const wide = Math.max(1, (host.clientWidth - 56) / 588), W = [88, 104, 128, 92, 80, 96].map(x => Math.floor(x * wide)), api = {lib: false};
+  function cls(td, r, c) {
+    if (!td) return; const v = r === 0 ? HEAD[c] : String(SH[r - 1][c]); ['hd', 'rt', 'lt', 'sp', 'chg', 'cur'].forEach(k => td.classList.remove(k)); td.removeAttribute('data-drop'); td.removeAttribute('title');
+    if (r === 0) { td.classList.add('hd', 'lt'); return; }
+    td.classList.add((c === 1 && /^\d{4}-\d\d-\d\d$/.test(v)) || (c === 4) ? 'rt' : 'lt'); if (spaces && v !== v.trim()) td.classList.add('sp'); if (changed[SH[r - 1][0] + c]) td.classList.add('chg');
+    if (cur[0] === r && cur[1] === c) td.classList.add('cur'); td.dataset.r = r; td.dataset.c = c;
+    if (R && R.dropCells && R.dropCells(r, c)) td.setAttribute('data-drop', 'cell:' + r + ':' + c);
+  }
+  api.cell = (r, c) => api.lib ? ws.getCellFromCoords(c, r) : host.querySelector('td[data-r="' + r + '"][data-c="' + c + '"]');
+  api.paint = () => { for (let r = 0; r <= SH.length; r++) for (let c = 0; c < 6; c++) cls(api.cell(r, c), r, c); };
+  api.render = () => {
+    const top = host.scrollTop, data = [HEAD.slice()].concat(copy(SH));
+    if (api.lib) { busy = true; ws.setData(data); if (ws.resetSelection) ws.resetSelection(true); busy = false; }
+    else host.innerHTML = '<table class="plain"><tr><th></th>' + HEAD.map((_, c) => '<th>' + colL(c) + '</th>').join('') + '</tr>' + data.map((row, r) => '<tr><th>' + (r + 1) + '</th>' + row.map((v, c) => '<td data-r="' + r + '" data-c="' + c + '">' + esc(v) + '</td>').join('') + '</tr>').join('') + '</table>';
+    api.paint(); host.scrollTop = top;
+  };
+  api.start = () => {
+    if (window.jspreadsheet) {
+      try {
+        ws = jspreadsheet(host, {contextMenu: () => false, parseFormulas: false, onchange: (w, td, x, y, v) => { if (!busy) setTimeout(() => edit(+y, +x, v == null ? '' : String(v)), 0); }, onselection: (w, x1, y1) => { if (!busy) select(+y1, +x1, true); },
+          worksheets: [{data: [HEAD.slice()].concat(copy(SH)), columns: HEAD.map((h, i) => ({type: 'text', width: W[i], wordWrap: false})), columnSorting: false, columnDrag: false, rowDrag: false, rowResize: false, allowInsertRow: false, allowManualInsertRow: false, allowInsertColumn: false, allowManualInsertColumn: false, allowDeleteRow: false, allowDeleteColumn: false, allowRenameColumn: false, selectionCopy: false}]})[0]; api.lib = true;
+      } catch (e) { ws = null; api.lib = false; host.innerHTML = ''; }
+    }
+    if (!api.lib) { $('#sheetbox').insertAdjacentHTML('afterbegin', '<p class="libnote">The spreadsheet library did not load, so you have a plain table. Every round still works: click a cell and edit it in the bar.</p>'); }
+    host.addEventListener('click', e => { if (api.lib) return; const t = e.target.closest('td[data-r]'); if (t) select(+t.dataset.r, +t.dataset.c, false); });
+    host.addEventListener('dblclick', e => { if (!api.lib && e.target.closest('td[data-r]')) $('#cellVal').focus(); });
+  };
+  return api;
+})();
+function select(r, c, fromLib) {
+  if (r < 0 || r > SH.length || c < 0 || c > 5) return; cur = [r, c]; $('#cellName').textContent = colL(c) + (r + 1); const v = r === 0 ? HEAD[c] : SH[r - 1][c], i = $('#cellVal'); i.value = v; i.disabled = r === 0 || lock;
+  if (fromLib) setTimeout(Grid.paint, 0); else Grid.paint();
+  if (spaces && r > 0) msg(colL(c) + (r + 1) + ' holds ' + String(v).length + ' characters' + (String(v) !== String(v).trim() ? ', and the last one is a space.' : '.'));
+}
+const msg = t => { $('#sheetMsg').textContent = t; };
+function commit(next, note) { undo.push(JSON.stringify([SH, changed])); SH = next; Grid.render(); select(Math.min(cur[0], SH.length), cur[1]); if (note) msg(note); refresh(); }
+function edit(r, c, v) {
+  if (r === 0 || lock) { Grid.render(); if (r === 0) msg('Row 1 holds the column names. Leave it as it is.'); return; }
+  if (String(SH[r - 1][c]) === v) { Grid.paint(); return; }
+  const n = copy(SH); n[r - 1][c] = v; changed[SH[r - 1][0] + c] = 1; cur = [r, c]; commit(n, colL(c) + (r + 1) + ' now holds ' + (v === '' ? 'nothing (blank).' : '"' + v + '".'));
+}
+function refresh() {
+  const q = issues(SH), left = Object.values(q).reduce((a, b) => a + b, 0), p = Math.max(0, Math.round(100 * (1 - left / TOTAL)));
+  $('#mPct').textContent = p + '%'; $('#mBar').style.width = p + '%'; $('#mBar').style.background = p === 100 ? '#2E9E63' : p < 40 ? '#D6473C' : '#E0B840'; $('#mList').innerHTML = Object.keys(q).map(k => '<li class="' + (q[k] ? '' : 'ok') + '"><span>' + k + '</span><span>' + (q[k] || '✓') + '</span></li>').join('');
+  $('#tUndo').disabled = !undo.length || lock; ['#tDel', '#tClear', '#tFR', '#cellSet'].forEach(s => { $(s).disabled = lock; }); if (R && R.live) R.live();
+}
+$('#tUndo').addEventListener('click', () => { if (!undo.length) return; const u = JSON.parse(undo.pop()); SH = u[0]; changed = u[1]; Grid.render(); select(Math.min(cur[0], SH.length), cur[1]); msg('Took back the last edit.'); refresh(); });
+$('#tDel').addEventListener('click', () => { if (cur[0] === 0) { msg('Row 1 holds the column names. Select a ticket row.'); return; } const id = SH[cur[0] - 1][0], n = copy(SH); n.splice(cur[0] - 1, 1); commit(n, 'Deleted row ' + (cur[0] + 1) + ', ticket ' + id + '. Press Undo if that was not what you wanted.'); });
+$('#tClear').addEventListener('click', () => edit(cur[0], cur[1], ''));
+$('#tFR').addEventListener('click', () => { const b = $('#frbox'); b.hidden = !b.hidden; $('#tFR').setAttribute('aria-expanded', String(!b.hidden)); if (!b.hidden) $('#frA').focus(); });
+$('#frGo').addEventListener('click', () => {
+  const a = $('#frA').value, b = $('#frB').value, c = +$('#frC').value; if (!a) { msg('Type what to find first.'); return; } let n = 0; const ch = Object.assign({}, changed), re = new RegExp(a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+  const next = SH.map(r => r.map((v, i) => { if (c >= 0 && i !== c) return v; const w = String(v).replace(re, () => { n++; return b; }); if (w !== v) ch[r[0] + i] = 1; return w; }));
+  if (!n) { msg('Nothing found for "' + a + '".'); return; } const keep = changed; commit(next, 'Made ' + n + ' replacement' + (n === 1 ? '' : 's') + '.'); undo[undo.length - 1] = JSON.stringify([JSON.parse(undo[undo.length - 1])[0], keep]); changed = ch; Grid.paint();
+});
+$('#tSp').addEventListener('click', () => { spaces = !spaces; $('#tSp').setAttribute('aria-pressed', String(spaces)); Grid.paint(); msg(spaces ? 'A gold dot marks a space at the end of a cell.' : 'Hidden spaces are invisible again, as in Excel.'); });
+const writeBar = () => edit(cur[0], cur[1], $('#cellVal').value);
+$('#cellSet').addEventListener('click', writeBar); $('#cellVal').addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); writeBar(); } });
+$$('#frbox input').forEach(i => i.addEventListener('keydown', e => e.stopPropagation()));
+
+// ---- rounds ----
+const ids = d => d.map(r => r[0]), row = id => SH.findIndex(r => r[0] === id) + 2;
+const lost = () => ids(CLEAN).filter(i => ids(SH).indexOf(i) < 0);
+// a repair in one round must not damage anything else; returns a message or null
+function damage(skip) {
+  const l = lost(); if (l.length) return 'Ticket ' + l[0] + ' is gone, and it was a real ticket. Press Undo to bring it back.';
+  for (const r of SH) { const b = B.find(q => q[0] === r[0]); if (!b) return 'Ticket number ' + r[0] + ' was not in this file. Press Undo.'; for (let c = 1; c < 6; c++) if (c !== skip && r[c] !== b[c]) return 'Cell ' + colL(c) + row(r[0]) + ' (' + HEAD[c] + ') also changed, and this round is not about it. Press Undo.'; } return null;
+}
+const PIECES = [['p', 'Site Hialeah spelled in four ways'], ['h', 'COUNTIF returned fewer rows than expected'], ['r', '6 rows'], ['f', 'Replace All, then delete the extra space'], ['w', 'So one city is counted as one group'], ['x1', 'Because it looked wrong'], ['x2', 'Some rows'], ['x3', 'I fixed the file']];
+const val = s => { const e = $(s); return e ? e.value : ''; };
+const avg = d => mean(d.filter(r => r[4] !== '').map(r => +r[4])), med = d => median(d.filter(r => r[4] !== '').map(r => +r[4]));
+let B = BASE[0], R = null, P = {};
+const ROUNDS = [
+  {t: 'Remove the duplicate rows', base: 0, q: 'A duplicate is a row that appears twice with every value the same. The export repeated two tickets. Find the extra copies and delete them. Careful: two tickets that look alike are not duplicates when their ticket_id is different.', now: 'Select any cell in a repeated row, then press <b>Delete row</b>. Two rows must go.',
+    ok: () => { const l = lost(); if (l.length) return 'Ticket ' + l[0] + ' is gone from the sheet completely. It was not a spare copy. Press Undo and compare the ticket_id values.'; const x = issues(SH).Duplicates; if (x) return 'There ' + (x === 1 ? 'is 1 extra copy' : 'are ' + x + ' extra copies') + ' left. Look down column A for a ticket_id that appears twice.'; return damage(-1); },
+    hint: 'The repeated numbers are T-1146 and T-1260.', show: ['T-1146', 'T-1260'], fix: 'dup', why: 'The sheet went from 20 rows to 18. Rows T-1003 and T-1004 look alike, but they are two different tickets.', x: 'click inside the table, open the Data tab, and press Remove Duplicates.', log: 'Duplicates: 2 rows removed, found by repeated ticket_id.'},
+  {t: 'Fix the spellings you can see', base: 1, q: 'Excel treats every different spelling as a different place. Column C should use exactly five names: Doral, Hialeah, Homestead, Kendall, and Miami Gardens. Repair every spelling that is not on that list.', now: 'Repair the wrong names in <b>column C</b>. Type over each one, or use <b>Find and replace</b>.',
+    ok: () => { const bad = SH.find(r => SITES.indexOf(r[2].trim()) < 0); if (bad) return 'Cell C' + row(bad[0]) + ' holds "' + bad[2] + '", which is not one of the five names.'; const w = SH.find(r => r[2].trim() !== TRUTH[r[0]].site); if (w) return 'Cell C' + row(w[0]) + ' now says ' + w[2] + ', but that ticket belongs to ' + TRUTH[w[0]].site + '. Press Undo.'; return damage(2); },
+    hint: 'Search column C for Hileah and for Hialeah, FL. There are two of each.', show: ['T-1113', 'T-1131', 'T-1309', 'T-1388'], col: 2, fix: 'spell', why: 'Four cells repaired. Find and replace is faster than typing when the same mistake repeats, and it never skips one.', x: 'open the Home tab, press Find & Select, then Replace (or press Ctrl+H). In the full file, select the site column first: one client is called Hialeah Family Clinic.', log: 'Spelling: 4 cells set to Hialeah with Find and replace.'},
+  {t: 'Find the mistake you cannot see', base: 2, pre: () => '<div class="fx" id="liveF"></div>', live: () => { const e = $('#liveF'); if (e) e.innerHTML = '=COUNTIF(C2:C' + (SH.length + 1) + ',"Hialeah") gives <b>' + xl('=COUNTIF(C2:C' + (SH.length + 1) + ',"Hialeah")', SH).v + '</b><small>Count the rows that say Hialeah yourself: there are 10.</small>'; },
+    q: 'Every Hialeah now looks right, but the formula below counts too few. Two cells end with a space that nobody can see. Excel compares every character, so "Hialeah" and "Hialeah " are two different values. Make the count reach 10.', now: 'Press <b>Show hidden spaces</b>, then delete the space at the end of each marked cell.',
+    ok: () => { const b = SH.find(r => r[2] !== r[2].trim()); if (b) return 'Cell C' + row(b[0]) + ' still ends with a space. Select it: the bar shows the cell, and the message under the sheet counts its characters.'; const w = SH.find(r => r[2] !== TRUTH[r[0]].site); if (w) return 'Cell C' + row(w[0]) + ' holds "' + w[2] + '". It should be ' + TRUTH[w[0]].site + '.'; return damage(2); },
+    hint: 'Select the marked cell and write Hialeah again without the space at the end. Or find "Hialeah " (with the space) and replace it with "Hialeah".', show: ['T-1161', 'T-1243'], col: 2, fix: 'space', why: 'The count is now 10. This is the error people miss most often, because the screen looks perfect.', x: 'write =TRIM(C2) in an empty column, fill it down, and paste the result back as values. TRIM removes the extra spaces.', log: 'Hidden spaces: 2 cells, found when COUNTIF gave 8 for 10 rows.'},
+  {t: 'Turn text back into dates', base: 3, q: 'Most dates in column B are real dates, which Excel places at the right side of the cell. Three were typed with dots, so Excel keeps them as text at the left side. Text cannot be sorted by day or counted by week. Write them the same way as the others.', now: 'Find the dates at the <b>left side</b> of column B and write them with dashes.',
+    ok: () => { const b = SH.find(r => r[1].indexOf('.') >= 0); if (b) return 'Cell B' + row(b[0]) + ' still uses dots: ' + b[1] + '.'; const f = SH.find(r => !/^\d{4}-\d\d-\d\d$/.test(r[1])); if (f) return 'Cell B' + row(f[0]) + ' holds "' + f[1] + '". Use the same pattern as the rest: year-month-day, such as 2026-09-02.'; const w = SH.find(r => r[1] !== TRUTH[r[0]].date); if (w) return 'Cell B' + row(w[0]) + ' is a date now, but not the same day. It was ' + B.find(q => q[0] === w[0])[1] + '.'; return damage(1); },
+    hint: 'With Find and replace: find a dot (.), replace it with a dash (-), in column B.', show: ['T-1055', 'T-1146', 'T-1191'], col: 1, fix: 'date', why: 'Three dates repaired. Changing only the separator keeps the day exactly as it was recorded.', x: 'select column B, press Ctrl+H, find . and replace with - and Excel turns the text into real dates.', log: 'Text dates: 3 cells, dots replaced by dashes.'},
+  {t: 'Deal with a time that cannot be true', base: 4, q: 'Ticket T-1003 says it was solved in -18 minutes. Nobody can finish before starting. You do not know the real time, and the technician does not remember it. Put the honest value in the cell.', now: 'Find <b>T-1003</b>, select its minutes, and decide what belongs there.',
+    ok: () => { const r = SH.find(q => q[0] === 'T-1003'); if (!r) return 'You deleted the ticket. The ticket is real and its other columns are fine; only the minutes are wrong. Press Undo.'; const v = r[4].trim(); if (v === '-18') return 'The impossible value is still there.'; if (v === '18') return 'You assumed the minus sign was a typing slip. Maybe it was, maybe it was not. That is a guess, and nobody will see that it was one.'; if (v !== '' && +v === 0) return 'Zero says the ticket was solved instantly. That is a new wrong fact, and it pulls the average down.'; if (v !== '' && Math.abs(+v - Math.round(avg(B))) < 400 && !isNaN(v)) return v + ' is a guess too. Averages and formulas will treat it as a real measurement.'; if (v !== '') return '"' + v + '" is text in a column of numbers. Use an empty cell to say that the value is unknown.'; return damage(4); },
+    hint: 'When you do not know a value, the honest entry is no value. Select the cell and press Clear cell.', show: ['T-1003'], col: 4, fix: 'neg', why: 'A blank says "we do not know". AVERAGE and MEDIAN skip blank cells, so it does no harm to the result.', x: 'use a filter on minutes to list the values below 0, then select those cells and press Delete.', log: 'Impossible times: 1 negative value cleared to blank, not guessed.'},
+  {t: 'Decide what to do with a blank', base: 5, q: 'Two tickets now have no minutes. People will ask you to "complete" the column. Drop a card on one of the blank cells to see what each choice does to the numbers. Try as many as you like, then leave your final choice in place.', now: 'Drop a card on a <b>blank cell in column E</b>, watch the three numbers, then press <b>Check my work</b>.',
+    dropCells: (r, c) => r > 0 && c === 4 && SH[r - 1] && TRUTH[SH[r - 1][0]] && TRUTH[SH[r - 1][0]].min === '',
+    pre: () => '<div class="cards"><button type="button" class="kchip" data-a="leave">Leave it blank</button><button type="button" class="kchip" data-a="zero">Type 0</button><button type="button" class="kchip" data-a="avg">Type the average</button><button type="button" class="kchip" data-a="del">Delete the row</button></div><div class="fx2" id="eff"></div>',
+    live: () => { const e = $('#eff'); if (e) e.innerHTML = '<div>Tickets in the sheet<b>' + SH.length + '</b></div><div>AVERAGE of minutes<b>' + avg(SH).toFixed(1) + '</b></div><div>Values nobody measured<b>' + issues(SH)['Guessed values'] + '</b></div>'; },
+    drop: (a, r) => { P.act = a; const keep = SH[r - 1] ? SH[r - 1][0] : null; SH = copy(CLEAN); changed = {}; const i = SH.findIndex(q => q[0] === keep); if (a === 'zero') { SH[i][4] = '0'; changed[keep + 4] = 1; } if (a === 'avg') { SH[i][4] = String(Math.round(avg(CLEAN))); changed[keep + 4] = 1; } if (a === 'del') SH.splice(i, 1); Grid.render(); refresh(); msg({leave: 'The cell stays blank. The average uses the 16 values you really have.', zero: 'The average fell, although no ticket got faster.', avg: 'The average barely moved, but the file now contains a time that nobody measured.', del: 'The average did not move, but Rosa lost a real ticket: every count by site or category is now one short.'}[a]); },
+    ok: () => { if (!P.act) return '~Drop a card on a blank cell first, so you can see what it does.'; if (P.act === 'zero') return 'Zero is a measurement, and nobody measured it. Look at the average: it fell to ' + avg(SH).toFixed(1) + '.'; if (P.act === 'avg') return 'The average looks safe, but it hides the gap. The next person will believe this ticket was timed.'; if (P.act === 'del') return 'The ticket happened. Deleting it changes every count by site, category, and technician.'; return null; },
+    hint: 'Which choice adds nothing false and loses nothing true?', fix: null, why: 'Leave the blank and report it: "14 of 1,200 tickets have no time." The reader can then judge the average.', x: 'nothing to do. COUNTBLANK tells you how many cells are empty, and you write that number in your report.', log: 'Blank times: left blank and reported.'},
+  {t: 'Count with formulas', base: 5, q: 'The sheet is clean. Prove it with two formulas. Type each one the way you would in Excel: an equal sign, the function name, and the range in parentheses. Tickets are in rows 2 to ' + LAST + '.', now: 'Type both <b>formulas</b>. The result appears at the right while you type.',
+    pre: () => '<div class="fgrid"><label class="frow"><span><b>How many tickets are from Hialeah?</b><br><span class="hint">COUNTIF needs a range and what to count, in quotation marks.</span></span><input type="text" id="f1" placeholder="=COUNTIF(" autocomplete="off" autocapitalize="off" spellcheck="false"><output id="o1"></output></label><label class="frow"><span><b>How many tickets have no minutes?</b><br><span class="hint">COUNTBLANK needs only a range.</span></span><input type="text" id="f2" placeholder="=COUNTBLANK(" autocomplete="off" autocapitalize="off" spellcheck="false"><output id="o2"></output></label></div>',
+    ok: () => { const a = xl(val('#f1'), SH), b = xl(val('#f2'), SH); if (a.v === undefined) return (val('#f1') ? '' : '~') + 'First formula: ' + (a.e || 'type it in the box') + '.'; if (a.fn !== 'COUNTIF' || a.c !== 2) return 'First formula: use COUNTIF on column C, where the sites are.'; if (a.v !== 10) return 'The first formula gives ' + a.v + '. Check that the range covers every ticket row, C2 to C' + LAST + ', and that the name is spelled Hialeah.'; if (b.v === undefined) return (val('#f2') ? '' : '~') + 'Second formula: ' + (b.e || 'type it in the box') + '.'; if (b.fn !== 'COUNTBLANK' || b.c !== 4) return 'Second formula: use COUNTBLANK on column E, where the minutes are.'; if (b.v !== 2) return 'The second formula gives ' + b.v + '. The range should start at E2 and stop at E' + LAST + ', the last ticket.'; return null; },
+    hint: 'The pattern is =COUNTIF(C2:C' + LAST + ',"Hialeah") and =COUNTBLANK(E2:E' + LAST + ').', fix: () => { $('#f1').value = '=COUNTIF(C2:C' + LAST + ',"Hialeah")'; $('#f2').value = '=COUNTBLANK(E2:E' + LAST + ')'; fout(); }, why: '10 tickets from Hialeah and 2 blank times. A formula is evidence: anyone can read it and check it.', x: 'type the same formulas in any empty cell.', log: 'Checks: COUNTIF for Hialeah gives 10, COUNTBLANK for minutes gives 2.'},
+  {t: 'Describe a typical ticket', base: 5, q: 'One ticket took 3,855 minutes, almost three days. A value far from the rest is called an outlier. Compute the mean (AVERAGE) and the median (MEDIAN) of column E, then drag the number that describes a typical ticket into the sentence for Rosa.', now: 'Type =AVERAGE and =MEDIAN for <b>E2:E' + LAST + '</b>, then drag one result into the sentence.',
+    pre: () => '<div class="fgrid"><label class="frow"><span><b>Mean</b><br><span class="hint">Adds all values and divides by how many there are.</span></span><input type="text" id="f1" placeholder="=AVERAGE(" autocomplete="off" autocapitalize="off" spellcheck="false"><output id="o1"></output></label><label class="frow"><span><b>Median</b><br><span class="hint">The middle value when you put them in order.</span></span><input type="text" id="f2" placeholder="=MEDIAN(" autocomplete="off" autocapitalize="off" spellcheck="false"><output id="o2"></output></label></div><div class="cards" id="mm"></div><p class="sent">"A typical ticket takes about <span class="kzone inz" data-drop="typ"><span class="hint">drop a number</span></span> minutes."</p>',
+    live: () => { const a = xl(val('#f1'), SH), b = xl(val('#f2'), SH), h = []; if (a.fn === 'AVERAGE' && a.c === 4) h.push(['mean', a.v]); if (b.fn === 'MEDIAN' && b.c === 4) h.push(['median', b.v]); const z = $('[data-drop="typ"]'); if (!z) return; $('#mm').innerHTML = h.filter(x => x[0] !== P.typ).map(x => '<button type="button" class="kchip" data-v="' + x[0] + '">' + x[1].toFixed(1) + ' (' + x[0] + ')</button>').join(''); const s = h.find(x => x[0] === P.typ); z.innerHTML = s ? '<button type="button" class="kchip" data-v="' + s[0] + '">' + s[1].toFixed(1) + '</button>' : '<span class="hint">drop a number</span>'; },
+    ok: () => { const a = xl(val('#f1'), SH), b = xl(val('#f2'), SH); if (a.fn !== 'AVERAGE' || a.c !== 4 || Math.abs(a.v - avg(CLEAN)) > .01) return 'The first box needs the AVERAGE of every time in column E: rows 2 to ' + LAST + '.' + (a.e ? ' ' + a.e + '.' : ''); if (b.fn !== 'MEDIAN' || b.c !== 4 || b.v !== med(CLEAN)) return 'The second box needs the MEDIAN of every time in column E: rows 2 to ' + LAST + '.' + (b.e ? ' ' + b.e + '.' : ''); if (!P.typ) return '~Both formulas are right. Now drag one of the two results into the sentence.'; if (P.typ === 'mean') return 'Look down column E. Only ' + CLEAN.filter(r => +r[4] > avg(CLEAN)).length + ' of the 16 times are above ' + avg(CLEAN).toFixed(1) + '. Is that typical?'; return null; },
+    hint: 'The single value of 3,855 pulls the mean up. The median does not care how large the largest value is.', fix: () => { $('#f1').value = '=AVERAGE(E2:E' + LAST + ')'; $('#f2').value = '=MEDIAN(E2:E' + LAST + ')'; P.typ = 'median'; fout(); R.live(); }, why: () => 'The median is ' + med(CLEAN) + ' minutes and the mean is ' + avg(CLEAN).toFixed(1) + '. One slow ticket created the difference. The slow ticket stays in the file: it is unusual, not wrong.', x: 'use =AVERAGE and =MEDIAN. In the full file they give 192.6 and 120.', log: 'Outlier: T-1498 (3,855 minutes) kept. Report the median.'},
+  {t: 'Write the cleaning log', base: 5, sheet: false, q: 'A coworker must be able to repeat your work from your notes. Build the log entry for the site column. Each box takes one piece, and three pieces are too vague to be useful.', now: 'Drag five pieces into the <b>log boxes</b>. Leave the vague ones out.',
+    pre: () => '<div class="cards" id="bag"></div><div class="logt">' + [['p', 'Problem'], ['h', 'How I found it'], ['r', 'Rows affected'], ['f', 'Fix'], ['w', 'Why']].map(s => '<div class="kzone inz" data-drop="' + s[0] + '"><span class="zk">' + s[1] + '</span><span class="in"></span></div>').join('') + '</div>',
+    live: () => { const b = $('#bag'); if (!b) return; const used = Object.values(P.log || {}), chip = k => '<button type="button" class="kchip wrapc" data-v="' + k + '">' + PIECES.find(p => p[0] === k)[1] + '</button>'; b.innerHTML = (P.bag = P.bag || shuffle(PIECES.map(p => p[0]))).filter(k => used.indexOf(k) < 0).map(chip).join(''); $$('.logt .kzone').forEach(z => { const k = (P.log || {})[z.dataset.drop]; z.querySelector('.in').innerHTML = k ? chip(k) : ''; z.classList.remove('good', 'badz'); }); },
+    ok: () => { const L = P.log || {}, n = ['p', 'h', 'r', 'f', 'w'], names = {p: 'Problem', h: 'How I found it', r: 'Rows affected', f: 'Fix', w: 'Why'}, empty = n.find(k => !L[k]); if (empty) return '~The box "' + names[empty] + '" is still empty.'; const bad = n.filter(k => L[k] !== k); bad.forEach(k => $('.logt [data-drop="' + k + '"]').classList.add('badz')); if (!bad.length) return null; const v = bad.find(k => L[k][0] === 'x'); return v ? '"' + PIECES.find(p => p[0] === L[v])[1] + '" does not tell your coworker anything exact. Replace it.' : 'The box "' + names[bad[0]] + '" holds the wrong kind of information. Ask what question that box answers.'; },
+    hint: 'Problem: what was wrong. How I found it: the test. Rows affected: a number. Fix: the action. Why: the benefit.', fix: () => { P.log = {p: 'p', h: 'h', r: 'r', f: 'f', w: 'w'}; R.live(); }, why: 'Exact numbers and exact actions. In assignment 1.2 your log has these same five columns, and it earns most of the points.', x: 'keep the log on its own sheet in the same workbook.', log: 'Log entry for the site column: 6 cells in this sample.'},
+  {t: 'Judge advice from Copilot', base: 5, q: 'Read the advice, then test it: the sheet below is a copy, so you can break it safely. Do what the advice says, watch the numbers, and decide.', now: 'Type 0 in <b>both blank cells</b> of column E, then place your verdict and your evidence.',
+    pre: () => '<div class="copilot"><small>Microsoft Copilot style answer, written for this exercise</small>"Two cells in the minutes column are empty. Fill them with 0 so the column is complete and your average is accurate."</div><div class="fx2" id="eff"></div>',
+    post: () => '<div class="two2c"><div class="cards">' + shuffle([['rej', 'Reject the advice'], ['acc', 'Accept the advice']]).map(v => '<button type="button" class="kchip" data-v="' + v[0] + '">' + v[1] + '</button>').join('') + '</div><div class="cards">' + shuffle([['e1', 'The average falls and no ticket got faster'], ['e2', 'AVERAGE gives an error when a cell is blank'], ['e3', 'Excel needs a value in every cell']]).map(v => '<button type="button" class="kchip wrapc" data-v="' + v[0] + '">' + v[1] + '</button>').join('') + '</div><p class="sent">My verdict: <span class="kzone inz" data-drop="ver"></span> Evidence: <span class="kzone inz" data-drop="evi"></span></p></div>',
+    live: () => { const e = $('#eff'); if (e) e.innerHTML = '<div>AVERAGE before<b>' + avg(CLEAN).toFixed(1) + '</b></div><div>AVERAGE now<b>' + avg(SH).toFixed(1) + '</b></div><div>MEDIAN now<b>' + med(SH) + '</b></div>'; if (issues(SH)['Guessed values'] === 2) P.tested = avg(SH); },
+    ok: () => { if (!P.tested) return '~Test before you judge. Select each blank cell in column E, type 0, and press Enter.'; if (!P.ver) return '~You have the numbers. Now place your verdict.'; if (P.ver === 'acc') return 'Look at your own test: the average went from ' + avg(CLEAN).toFixed(1) + ' to ' + P.tested.toFixed(1) + '. Did any ticket get faster?'; if (!P.evi) return '~Add the evidence for your verdict.'; if (P.evi === 'e2') return 'Check the first number: AVERAGE gave ' + avg(CLEAN).toFixed(1) + ' while two cells were blank. There was no error.'; if (P.evi === 'e3') return 'The sheet worked with two blank cells in it. Use what you saw change in your test.'; return null; },
+    hint: 'Compare AVERAGE before and AVERAGE now.', fix: () => { SH = copy(SH).map(r => { if (TRUTH[r[0]].min === '') r[4] = '0'; return r; }); Grid.render(); P.tested = avg(SH); putPost('ver', 'rej'); putPost('evi', 'e1'); refresh(); }, why: () => 'The advice sounds tidy and it is wrong: the average dropped from ' + avg(CLEAN).toFixed(1) + ' to ' + P.tested.toFixed(1) + ' minutes. Copilot can suggest; a test on a copy decides. That is checkpoint 1 in the lab.', x: 'try a suggestion on a copy of the sheet, and compare the formulas before and after.', log: 'Copilot advice to fill blanks with 0: tested on a copy and rejected.'}
+];
+const PTS = [10, 7, 4, 2];
+let r = 0, total = 0, log = [], tries = 0, solved = false;
+function fout() { [['#f1', '#o1'], ['#f2', '#o2']].forEach(p => { const i = $(p[0]); if (!i) return; const v = xl(i.value, SH), o = $(p[1]); o.className = v.v === undefined ? 'er' : ''; o.textContent = v.v === undefined ? v.e || '' : Math.round(v.v * 10) / 10; }); if (R.live) R.live(); }
+function progress() { $('#prog').innerHTML = ROUNDS.map((_, i) => { const l = log[i]; return '<i class="' + (l ? (l.p === 10 ? 'ok' : l.p > 0 ? 'part' : 'bad') : i === r ? 'now' : '') + '"></i>'; }).join(''); $('#score').textContent = total; }
+function load(n) {
+  r = n; R = ROUNDS[n]; B = BASE[R.base]; SH = copy(B); undo = []; changed = {}; P = {}; tries = 0; solved = false; lock = false; spaces = false; cur = [1, 0];
+  $('#tSp').setAttribute('aria-pressed', 'false'); $('#frbox').hidden = true; $('#tFR').setAttribute('aria-expanded', 'false'); $('#frA').value = ''; $('#frB').value = ''; $('#frC').value = '-1';
+  $('#qTitle').textContent = 'Round ' + (n + 1) + ' of 10: ' + R.t.charAt(0).toLowerCase() + R.t.slice(1); $('#qText').textContent = R.q; $('#pre').innerHTML = R.pre ? R.pre() : ''; $('#post').innerHTML = R.post ? R.post() : ''; $('#sheetbox').hidden = R.sheet === false; $('#fb').innerHTML = '';
+  $('#btnCheck').hidden = false; $('#btnShow').hidden = true; $('#btnNext').hidden = true; $('#btnRestart').hidden = false;
+  ['#f1', '#f2'].forEach(s => { const i = $(s); if (i) { i.addEventListener('input', fout); i.addEventListener('keydown', e => e.stopPropagation()); } });
+  Grid.render(); select(1, 0); msg('Select a cell, then change it in the bar above the sheet, or double-click the cell and type.'); $('#sheet').scrollTop = 0; refresh(); progress(); guide(1, R.now);
+}
+function finish(p, shown) {
+  solved = true; total += p; log[r] = {t: R.t, p, shown}; lock = true; const why = typeof R.why === 'function' ? R.why() : R.why;
+  $('#fb').innerHTML = '<div class="feedback ' + (p === 10 ? 'ok' : p ? 'info' : 'bad') + '"><b>' + (shown ? 'Here is the fix. 0 of 10 points.' : p + ' of 10 points.') + '</b> ' + why + '<span class="xl"><b>In Excel:</b> ' + R.x + '</span></div>';
+  $('#btnCheck').hidden = true; $('#btnShow').hidden = true; $('#btnRestart').hidden = true; $('#btnNext').hidden = false; $('#btnNext').textContent = r === 9 ? 'See my results' : 'Next round'; if (R.sheet !== false) { refresh(); select(cur[0], cur[1]); }
+  $$('#pre input, #pre .kchip, #post .kchip').forEach(x => { x.disabled = true; });
+  $('#mylog').innerHTML = log.map((l, i) => '<li>' + ROUNDS[i].log + '</li>').join(''); progress(); pop($('#score')); guide(4, r === 9 ? 'Press <b>See my results</b>.' : 'Read why, then press <b>Next round</b>.'); $('#btnNext').focus({preventScroll: true});
+}
+$('#btnCheck').addEventListener('click', () => {
+  if (solved) return; const bad = R.ok();
+  if (!bad) { finish(PTS[Math.min(tries, 3)]); return; }
+  if (bad[0] === '~') { $('#fb').innerHTML = '<div class="feedback info"><b>Almost there.</b> ' + esc(bad.slice(1)) + ' <span class="hint">This check did not cost any points.</span></div>'; return; }
+  tries++; const more = tries >= 2; $('#fb').innerHTML = '<div class="feedback bad"><b>Not yet.</b> ' + esc(bad) + (more ? '<br><b>Hint:</b> ' + esc(R.hint) : '') + '<br><span class="hint">A correct answer now earns ' + PTS[Math.min(tries, 3)] + ' points.</span></div>'; $('#btnShow').hidden = !more; shake($('#btnCheck'));
+  if (more && R.show) R.show.forEach(id => SH.forEach((q, i) => { if (q[0] === id) { const c = Grid.cell(i + 1, R.col || 0); if (c) c.classList.add('show'); } }));
+  guide(3, 'Read the message under the sheet, repair it, and press <b>Check my work</b> again.');
+});
+$('#btnShow').addEventListener('click', () => { if (typeof R.fix === 'function') R.fix(); else { SH = R.fix ? copy(BASE[R.base + 1]) : copy(CLEAN); changed = {}; B.forEach(q => { const n = SH.find(z => z[0] === q[0]); if (n) q.forEach((v, c) => { if (v !== n[c]) changed[q[0] + c] = 1; }); }); Grid.render(); } finish(0, true); });
+$('#btnRestart').addEventListener('click', () => { const t = tries; load(r); tries = t; if (t >= 2) $('#btnShow').hidden = false; msg('This round is back at its start. Your number of attempts stays the same.'); });
+$('#btnNext').addEventListener('click', () => { if (r < 9) { load(r + 1); $('#work').scrollIntoView({behavior: calm ? 'auto' : 'smooth', block: 'start'}); $('#qTitle').focus({preventScroll: true}); } else results(); });
+function results() {
+  $('#results').hidden = false; $('#btnNext').hidden = true; $('#resTable').innerHTML = '<tr><th>Round</th><th>Repair</th><th>Points</th></tr>' + log.map((l, i) => '<tr><td>' + (i + 1) + '</td><td>' + l.t + (l.shown ? ' (shown)' : '') + '</td><td>' + l.p + ' / 10</td></tr>').join('') + '<tr><td colspan="2"><b>Total</b></td><td><b>' + total + ' / 100</b></td></tr>';
+  $('#resSay').textContent = total >= 90 ? 'Excellent work. In assignment 1.2 you clean the full export of 1,212 rows with the same steps in the same order.' : total >= 70 ? 'Good work. Look at the rounds below 10 points, then try again from round 1 before you start assignment 1.2.' : 'Try again from round 1. The hints make more sense the second time, and assignment 1.2 uses these same steps.';
+  guide(5, 'Your score is <b>' + total + ' of 100</b>. Review the table, or press <b>Try again from round 1</b>.'); if (total >= 90 && window.confetti && !calm) confetti({particleCount: 130, spread: 75, origin: {y: .6}, colors: ['#E0B840', '#38B0E0', '#283068']}); $('#results').scrollIntoView({behavior: calm ? 'auto' : 'smooth', block: 'center'});
+}
+$('#btnAgain').addEventListener('click', () => { total = 0; log = []; $('#results').hidden = true; $('#mylog').innerHTML = '<li>Every repair you finish is written here.</li>'; load(0); $('#work').scrollIntoView({block: 'start'}); });
+function putPost(z, k) { P[z] = k; const Z = $('#post [data-drop="' + z + '"]'), c = $('#post .kchip[data-v="' + k + '"]'); const old = Z.querySelector('.kchip'); if (old && old !== c) $$('#post .cards')[z === 'ver' ? 0 : 1].appendChild(old); Z.appendChild(c); }
+DragKit($('#work'), {
+  accept: (c, z) => { if (lock) return false; const d = z.dataset.drop, v = c.dataset.v; if (c.dataset.a) return d.indexOf('cell:') === 0; if (d === 'ver') return v === 'rej' || v === 'acc'; if (d === 'evi') return v && v[0] === 'e'; return d.indexOf('cell:') < 0; },
+  onDrop: (c, z) => { const d = z.dataset.drop; if (c.dataset.a) { R.drop(c.dataset.a, +d.split(':')[1]); return; } if (d === 'ver' || d === 'evi') { putPost(d, c.dataset.v); return; } if (d === 'typ') { P.typ = c.dataset.v; R.live(); return; } P.log = P.log || {}; Object.keys(P.log).forEach(k => { if (P.log[k] === c.dataset.v) delete P.log[k]; }); P.log[d] = c.dataset.v; R.live(); }
+});
+window.__clean = {sh: () => SH, xl: f => xl(f, SH), CLEAN, RAW, r: () => r, total: () => total, lib: () => Grid.lib, avg, med, issues};
+Grid.start(); load(0);
+
+})();
+</script>
+</body>
+</html>
